@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joshua Pili — Senior Full-Stack &amp; AI Systems Engineer</title>
+  <meta name="description" content="Independent Senior Full-Stack & AI Systems Engineer (8+ yrs, B.S. CS). Python, TypeScript, Next.js, Supabase, Cloudflare Workers, AI Agents & B2B ERPs. Interactive zero-login demos & source code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Joshua Pili — Senior Full-Stack & AI Systems Engineer" />
+  <meta property="og:description" content="Interactive zero-login AI agent, B2B ERP, and reliability engineering demos. Daily US EST, UK GMT, and EU CET overlap." />
+  <meta property="og:url" content="https://jpili.github.io/" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-ai-triage.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #16191d;
+      --muted: #525b66;
+      --border: #e4e2dc;
+      --accent: #0f5132;
+      --accent-soft: #e9f3ee;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 14px;
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: #0b3f27; border-color: #0b3f27; }
+    section { margin-bottom: 36px; }
+    h2 {
+      font-size: 14px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .card-links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .card-links a:hover { text-decoration: underline; }
+    .stack-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .stack-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stack-box strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+    }
+    .stack-box span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Independent Solo Engineer · Available Immediately</div>
+      <h1>Joshua Pili</h1>
+      <p class="subtitle">
+        Senior Full-Stack &amp; AI Systems Engineer (B.S. CS, 8+ yrs) building production LLM agents,
+        idempotent webhook &amp; payment pipelines, checkout/web fixes, and B2B Order-to-Cash ERPs.
+      </p>
+      <div class="meta">
+        Manila, Philippines (UTC+8) · EU (Spanish) &amp; PH Citizen · Independent B2B Contractor ·
+        Daily US EST (08:00–12:00), UK GMT (09:00–16:00) &amp; EU CET (08:00–17:00) Overlap
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://drive.google.com/file/d/1DykXKI2p1Zt-04tCyEcYcCYfjgIcN1PG/view" target="_blank" rel="noopener">Resume (1-Page PDF)</a>
+        <a class="btn" href="https://github.com/JPili" target="_blank" rel="noopener">GitHub (JPili)</a>
+        <a class="btn" href="https://www.linkedin.com/in/joshua-pili" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Live Zero-Login Interactive Demos</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">LIVE LLM WORKER · VOICE / WEB / SMS / TCPA</span>
+            <h3>Meridian Multi-Channel AI Lead Ops</h3>
+            <p>
+              Serverless AI qualification console with server-enforced TCPA opt-out and prompt-injection
+              suppression, verified vs. inferred fact separation, calendar holds, automatic Gemini failover,
+              and n8n/Make/HubSpot webhook JSON.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener">Launch Live Demo &rarr;</a>
+            <a href="https://github.com/JPili/ai-lead-ops-agent" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">LIVE LLM WORKER · E-COMMERCE TRIAGE</span>
+            <h3>Northwind AI Support &amp; Order Triage Agent</h3>
+            <p>
+              Grounded SKU/order retrieval on Cloudflare Workers + Gemini 3.6 Flash (automatic 2.5 Flash Lite
+              failover), strict JSON <code>responseSchema</code> webhooks, Cache API edge rate limiting,
+              and prompt-injection refusal smoke tests.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener">Launch Live Demo &rarr;</a>
+            <a href="https://github.com/JPili/ecom-ai-triage-agent" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">ENTERPRISE UI/UX · 100+ USER WORKFLOW</span>
+            <h3>Crestline 5-Phase Commercial Intelligence UI</h3>
+            <p>
+              High-density multi-phase operational interface with Analyst vs. Admin RBAC toggles,
+              Field Diff / Raw JSON inspection, verified vs. inferred score meters, entitlement controls,
+              and live opt-out permission gating.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://jpili.github.io/demos/cre-intelligence-ui-preview.html" target="_blank" rel="noopener">Launch Interactive UI &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">PRODUCTION B2B ERP · $805K+/YR MIRROR</span>
+            <h3>LedgerCore Order-to-Cash ERP Sandbox</h3>
+            <p>
+              Brand-scrubbed 6-module mirror of a 17-module wholesale ERP processing 4,200+ orders/yr:
+              sequential invoice serial controls, 30/60/90-day overdue aging, 4-role views,
+              audit rollback logs, and live CSV/PDF exports.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://jpili.github.io/demos/ledgercore-erp-anonymized.html" target="_blank" rel="noopener">Launch ERP Mirror &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Production Backend &amp; Reliability Code</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">PYTHON 3 · WEBHOOKS · FINANCIAL LEDGER · CI</span>
+            <h3>Idempotent Webhook &amp; Integer-Cent Ledger Engine</h3>
+            <p>
+              Clean-room Python reference architecture enforcing raw-body constant-time HMAC-SHA256 verification,
+              transactional <code>UNIQUE(event_id)</code> idempotency, finalized-event allowlists, integer-cent
+              balance checks, and uncertain-write reconciliation after timeouts.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener">Inspect Python Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">PRIVATE PRODUCTION SYSTEMS · VERIFIED METRICS</span>
+            <h3>Real-Time Python AI Pipeline &amp; Edge QA Suite</h3>
+            <p>
+              Engineered a real-time Python 3 streaming multimodal AI pipeline (WebSockets, Pydantic, httpx,
+              automatic failover, 119 Pytest checks across 13 modules) and an edge diagnostics platform
+              backed by 91/91 GitHub Actions unit, integration, and Playwright E2E checks.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://drive.google.com/file/d/1DykXKI2p1Zt-04tCyEcYcCYfjgIcN1PG/view" target="_blank" rel="noopener">Read Full Breakdown (PDF) &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Engineering Stack</h2>
+      <div class="stack-list">
+        <div class="stack-box">
+          <strong>AI Agents &amp; Automation</strong>
+          <span>Claude, Gemini &amp; OpenAI APIs, Structured JSON Tool Calling, Custom MCP Tools, Guardrails &amp; Evals, n8n, Make, Zapier, CRM/Slack Webhooks</span>
+        </div>
+        <div class="stack-box">
+          <strong>Full-Stack &amp; Backend</strong>
+          <span>Python 3 (Pydantic, WebSockets, httpx, Pytest), TypeScript, JavaScript (Node.js), Next.js, React, PHP 8.3, Shopify, WooCommerce, Stripe</span>
+        </div>
+        <div class="stack-box">
+          <strong>Data, Cloud &amp; QA</strong>
+          <span>PostgreSQL, MySQL, Supabase (Auth, RLS), Cloudflare Workers &amp; KV, GCP, Vercel, Docker, GitHub Actions CI/CD, Playwright Chromium E2E</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>100% solo engineering delivery — no agencies, no junior handoffs. Open to remote contracts, part-time retainers (15–25h/wk), or scoped paid starter sprints.</span>
+      <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+    </footer>
+  </div>
+</body>
+</html>
