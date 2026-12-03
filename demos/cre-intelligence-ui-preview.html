@@ -4,117 +4,157 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Crestline Commercial OS | 5-Phase Commercial Financing Intelligence</title>
-<meta name="description" content="Interactive 5-phase B2B commercial financing intelligence workspace demonstrating high-density multi-role UI, entity/property normalization, explainable scoring, and controlled pilot telemetry." />
+<meta name="description" content="Interactive 5-phase B2B commercial financing intelligence workspace demonstrating high-density 3-tier RBAC, entity/property normalization, interactive connector entitlements, explainable scoring, and controlled pilot telemetry." />
+<link rel="canonical" href="https://jpili.github.io/demos/cre-intelligence-ui-preview.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102320'/%3E%3Cpath d='M16 6L6 11l10 5 10-5-10-5zM6 16l10 5 10-5M6 21l10 5 10-5' fill='none' stroke='%23E2B864' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jpili.github.io/demos/cre-intelligence-ui-preview.html" />
 <meta property="og:title" content="Crestline Commercial OS | 5-Phase B2B Intelligence Workspace" />
-<meta property="og:description" content="Interactive multi-tenant SaaS UI preview featuring Field Diff / Raw JSON inspection, explainable score meters, role permission gates, and pilot conversion telemetry." />
+<meta property="og:description" content="Interactive multi-tenant SaaS UI preview featuring 3-tier RBAC, interactive Connector Entitlements, Field Diff / Raw JSON inspection, explainable score meters, and live opt-out gating." />
 <meta property="og:image" content="https://jpili.github.io/demos/og-cre-os.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Crestline Commercial OS 5-phase B2B commercial intelligence interface" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Crestline Commercial OS | 5-Phase B2B Intelligence Workspace" />
-<meta name="twitter:description" content="Interactive 5-phase B2B financing intelligence UI preview built for 100+ user teams." />
+<meta name="twitter:description" content="Interactive 5-phase B2B commercial financing intelligence UI preview built for 100+ user teams." />
 <meta name="twitter:image" content="https://jpili.github.io/demos/og-cre-os.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    /* Committed Institutional Daylight Palette: Deep Pine Rail + Warm Alabaster Sheet */
-    --rail-bg: #0f241d;
-    --rail-surface: #163027;
-    --rail-hover: #1b3a30;
-    --rail-border: rgba(236, 232, 223, 0.12);
-    --rail-text: #f3f1eb;
-    --rail-muted: #98aea4;
-    --rail-brass: #d9a74a;
+    /* Operate Mode: Architectural Underwriting Dossier */
+    --rail-bg: #102320;
+    --rail-surface: #17302c;
+    --rail-hover: #1e3d38;
+    --rail-border: rgba(246, 245, 240, 0.14);
+    --rail-text: #f6f5f0;
+    --rail-muted: #a9bcb7;
+    --rail-accent: #e2b864;
 
-    --ground: #f5f3ee;
+    --ground: #f6f5f0;
     --sheet: #ffffff;
-    --sheet-tint: #faf8f4;
-    --sheet-hover: #f7f5ef;
-    --border: #e3ded4;
-    --border-strong: #cfc7b8;
+    --sheet-tint: #fbfbf8;
+    --sheet-hover: #f2f1eb;
+    --border: #d8d6ce;
+    --border-strong: #b9b6ab;
 
-    --ink: #161a18;
-    --ink-secondary: #4c5550;
-    --ink-muted: #69736d;
+    --ink: #131c19;
+    --ink-secondary: #34403c;
+    --ink-muted: #4d5954;
 
-    --brand: #14533e;
-    --brand-hover: #0f4030;
-    --brand-soft: #e9f4ef;
-    --brand-border: #b6d9c9;
+    --brand: #0e5a45;
+    --brand-hover: #094232;
+    --brand-soft: #ebf5f1;
+    --brand-border: #a7d4c2;
 
-    --verified-fg: #11623d;
-    --verified-bg: #eaf6f0;
-    --verified-bd: #b7dfc9;
+    --verified-fg: #0d583f;
+    --verified-bg: #ecf7f2;
+    --verified-bd: #a8d9c4;
 
-    --estimate-fg: #925309;
-    --estimate-bg: #fdf5e6;
-    --estimate-bd: #ebcc92;
+    --estimate-fg: #92400e;
+    --estimate-bg: #fef3c7;
+    --estimate-bd: #ebc474;
 
-    --blocked-fg: #a12034;
-    --blocked-bg: #fdf0f2;
-    --blocked-bd: #ecc0c8;
+    --blocked-fg: #b91c1c;
+    --blocked-bg: #fef2f2;
+    --blocked-bd: #f0b5b5;
 
-    --info-fg: #1e4b6e;
-    --info-bg: #edf5fa;
-    --info-bd: #bfd7e8;
+    --info-fg: #1d4b75;
+    --info-bg: #eff6fc;
+    --info-bd: #bad4eb;
 
     --radius-sm: 6px;
     --radius-md: 10px;
-    --shadow-sheet: 0 1px 2px rgba(22, 26, 24, 0.04), 0 4px 14px rgba(22, 26, 24, 0.03);
-    --shadow-pop: 0 12px 32px rgba(15, 36, 29, 0.22);
+    --shadow-sheet: 0 1px 2px rgba(19, 28, 25, 0.05), 0 4px 12px rgba(19, 28, 25, 0.03);
+    --shadow-pop: 0 12px 30px rgba(16, 35, 32, 0.28);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  ::selection { background: rgba(20, 83, 62, 0.16); color: var(--ink); }
+  ::selection { background: rgba(14, 90, 69, 0.18); color: var(--ink); }
+  html { font-size: 16px; }
   html, body {
     min-height: 100%;
     background: var(--ground);
     color: var(--ink);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 13.5px;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.84375rem;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     caret-color: var(--brand);
   }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: var(--ground); }
-  ::-webkit-scrollbar-thumb { background: #cfc7b8; border-radius: 999px; }
-  ::-webkit-scrollbar-thumb:hover { background: #b5ab99; }
 
-  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
   .tnum { font-variant-numeric: tabular-nums; }
-  button, input, select { font: inherit; color: inherit; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  button, input, select, a { font: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  .sidebar button:focus-visible, .sidebar select:focus-visible, .sidebar a:focus-visible {
+    outline-color: var(--rail-accent);
+  }
 
   .app-shell {
     display: grid;
-    grid-template-columns: 274px minmax(0, 1fr);
+    grid-template-columns: 280px minmax(0, 1fr);
     min-height: 100vh;
   }
 
-  /* Deep Pine Institutional Sidebar */
+  /* Deep Forest-Slate Navigation Rail */
   .sidebar {
     background: var(--rail-bg);
     color: var(--rail-text);
-    border-right: 1px solid #0a1914;
+    border-right: 1px solid #091714;
     display: flex;
     flex-direction: column;
-    padding: 18px 14px;
+    padding: 16px 14px;
     position: sticky;
     top: 0;
     height: 100vh;
     overflow-y: auto;
   }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rail-border);
+    background: rgba(246, 245, 240, 0.05);
+    color: var(--rail-text);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    min-height: 36px;
+    transition: background 150ms var(--ease), border-color 150ms var(--ease);
+  }
+  .back-link:hover {
+    background: var(--rail-hover);
+    border-color: rgba(226, 184, 100, 0.45);
+  }
+  .back-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+
   .brand-row {
     display: flex;
     align-items: center;
     gap: 11px;
-    padding: 2px 6px 16px;
+    padding: 4px 4px 14px;
     border-bottom: 1px solid var(--rail-border);
     margin-bottom: 14px;
   }
@@ -122,22 +162,22 @@
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background: linear-gradient(145deg, #1f5c47, #123b2d);
-    border: 1px solid rgba(217, 167, 74, 0.35);
+    background: #173a32;
+    border: 1px solid rgba(226, 184, 100, 0.4);
     display: grid;
     place-items: center;
-    color: var(--rail-brass);
+    color: var(--rail-accent);
     flex-shrink: 0;
   }
-  .brand-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
-  .brand-sub { font-size: 11.5px; color: var(--rail-muted); }
+  .brand-name { font-size: 0.9375rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+  .brand-sub { font-size: 0.75rem; color: var(--rail-muted); }
 
   .role-panel {
     background: var(--rail-surface);
     border: 1px solid var(--rail-border);
     border-radius: var(--radius-md);
     padding: 11px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .role-top {
     display: flex;
@@ -145,78 +185,81 @@
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 8px;
-    font-size: 11.5px;
+    font-size: 0.75rem;
     color: var(--rail-muted);
   }
   .role-select {
     width: 100%;
-    background: #0c1d17;
-    border: 1px solid rgba(236, 232, 223, 0.2);
+    background: #0b1b18;
+    border: 1px solid rgba(246, 245, 240, 0.24);
     border-radius: var(--radius-sm);
     padding: 7px 9px;
-    font-size: 12.2px;
+    font-size: 0.78rem;
     font-weight: 500;
     color: #ffffff;
     cursor: pointer;
+    min-height: 36px;
     transition: border-color 150ms var(--ease);
   }
-  .role-select:hover { border-color: rgba(217, 167, 74, 0.55); }
+  .role-select:hover { border-color: rgba(226, 184, 100, 0.6); }
   .role-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-top: 8px;
-    font-size: 11px;
+    font-size: 0.75rem;
     color: var(--rail-muted);
+    white-space: nowrap;
   }
+  .role-meta span { overflow: hidden; text-overflow: ellipsis; }
 
-  .nav-heading {
-    font-size: 11px;
+  .nav-label {
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--rail-muted);
-    padding: 4px 8px 6px;
-    letter-spacing: 0.02em;
+    padding: 2px 8px 6px;
   }
   .nav-list { display: flex; flex-direction: column; gap: 3px; }
   .nav-btn {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     padding: 9px 10px;
+    min-height: 40px;
     border-radius: 8px;
     border: 1px solid transparent;
     background: transparent;
-    color: #dce4df;
+    color: #e4ebe8;
     text-align: left;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 500;
     transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
   }
   .nav-btn:hover { background: var(--rail-hover); color: #ffffff; }
   .nav-btn.active {
-    background: rgba(217, 167, 74, 0.14);
-    border-color: rgba(217, 167, 74, 0.34);
+    background: rgba(226, 184, 100, 0.14);
+    border-color: rgba(226, 184, 100, 0.36);
     color: #ffffff;
     font-weight: 600;
   }
-  .nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.78; }
-  .nav-btn.active svg { color: var(--rail-brass); opacity: 1; }
+  .nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.82; }
+  .nav-btn.active svg { color: var(--rail-accent); opacity: 1; }
   .nav-badge {
     margin-left: auto;
-    font-size: 11px;
+    font-size: 0.75rem;
     padding: 2px 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #dbe5df;
+    background: rgba(246, 245, 240, 0.1);
+    color: #e4ebe8;
     white-space: nowrap;
     flex-shrink: 0;
   }
   .nav-btn.active .nav-badge {
-    background: rgba(217, 167, 74, 0.22);
-    color: #f5d89a;
+    background: rgba(226, 184, 100, 0.22);
+    color: #f9e1aa;
   }
 
   .sidebar-footer {
@@ -226,14 +269,14 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    font-size: 11.5px;
+    font-size: 0.75rem;
     color: var(--rail-muted);
   }
   .guard-live {
     display: flex;
     align-items: center;
     gap: 7px;
-    color: #9be0be;
+    color: #a7ebcd;
     font-weight: 600;
   }
   .live-dot {
@@ -241,7 +284,6 @@
     height: 7px;
     border-radius: 50%;
     background: #34d399;
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
     flex-shrink: 0;
   }
 
@@ -251,25 +293,25 @@
     min-height: 60px;
     background: var(--sheet);
     border-bottom: 1px solid var(--border);
-    padding: 10px 26px;
+    padding: 10px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     position: sticky;
     top: 0;
     z-index: 20;
   }
-  .topbar-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
   .page-title {
-    font-size: 16px;
+    font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink);
     white-space: nowrap;
   }
   .v-rule { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
-  .search-wrap { position: relative; width: 290px; max-width: 34vw; }
+  .search-wrap { position: relative; width: 310px; max-width: 36vw; }
   .search-wrap svg {
     position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
     width: 14px; height: 14px; color: var(--ink-muted); pointer-events: none;
@@ -279,13 +321,14 @@
     background: var(--ground);
     border: 1px solid var(--border);
     border-radius: 7px;
-    padding: 6px 10px 6px 32px;
-    font-size: 12.5px;
+    padding: 7px 10px 7px 32px;
+    min-height: 36px;
+    font-size: 0.8rem;
     color: var(--ink);
     transition: border-color 140ms var(--ease), background 140ms var(--ease);
   }
   .search-input::placeholder { color: var(--ink-muted); }
-  .search-input:focus { border-color: var(--brand); background: var(--sheet); outline: none; }
+  .search-input:focus { border-color: var(--brand); background: var(--sheet); }
 
   .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .meta-chip {
@@ -296,21 +339,22 @@
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--sheet-tint);
-    font-size: 11.5px;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: var(--ink-secondary);
     white-space: nowrap;
   }
 
   .content {
-    padding: 20px 26px 36px;
+    padding: 18px 24px 36px;
     display: flex;
     flex-direction: column;
     gap: 18px;
-    max-width: 1500px;
+    max-width: 1520px;
     width: 100%;
   }
 
-  /* Inline Architectural Ledger Strip (replaces generic KPI card grid) */
+  /* Architectural Ledger Ribbon */
   .ledger-ribbon {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -320,17 +364,20 @@
     box-shadow: var(--shadow-sheet);
     overflow: hidden;
   }
+  .ledger-ribbon.cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
   .ribbon-cell {
-    padding: 13px 16px;
+    padding: 13px 15px;
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
   .ribbon-cell:last-child { border-right: none; }
-  .ribbon-label { font-size: 11.5px; font-weight: 500; color: var(--ink-muted); }
-  .ribbon-val { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); line-height: 1.25; }
-  .ribbon-sub { font-size: 11.5px; color: var(--ink-secondary); }
+  .ribbon-label { font-size: 0.75rem; font-weight: 600; color: var(--ink-muted); }
+  .ribbon-val { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); line-height: 1.25; }
+  .ribbon-sub { font-size: 0.75rem; color: var(--ink-secondary); }
 
   /* Sheets & Layout */
   .sheet {
@@ -350,19 +397,19 @@
     flex-wrap: wrap;
     background: var(--sheet);
   }
-  .sheet-title { font-size: 14px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
-  .sheet-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .sheet-title { font-size: 0.9rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
+  .sheet-sub { font-size: 0.76rem; color: var(--ink-muted); margin-top: 2px; }
   .sheet-body { padding: 16px 18px; }
 
   .split-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+    grid-template-columns: minmax(0, 1.56fr) minmax(300px, 0.78fr);
     gap: 18px;
     align-items: start;
   }
   .split-equal {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.88fr);
     gap: 18px;
     align-items: start;
   }
@@ -372,7 +419,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11.2px;
+    font-size: 0.75rem;
     font-weight: 600;
     padding: 3px 9px;
     border-radius: 999px;
@@ -386,21 +433,22 @@
   .pill-blocked { background: var(--blocked-bg); border-color: var(--blocked-bd); color: var(--blocked-fg); }
   .pill-info { background: var(--info-bg); border-color: var(--info-bd); color: var(--info-fg); }
 
-  /* Rail-specific pills on dark pine */
+  /* Rail pills on dark forest */
   .rail-pill {
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 999px;
     white-space: nowrap;
   }
-  .rail-pill-ok { background: rgba(52, 211, 153, 0.16); color: #9be0be; border: 1px solid rgba(52, 211, 153, 0.34); }
-  .rail-pill-info { background: rgba(217, 167, 74, 0.16); color: #f5d89a; border: 1px solid rgba(217, 167, 74, 0.38); }
-  .rail-pill-lock { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+  .rail-pill-ok { background: rgba(52, 211, 153, 0.16); color: #a7ebcd; border: 1px solid rgba(52, 211, 153, 0.34); }
+  .rail-pill-info { background: rgba(226, 184, 100, 0.16); color: #f9e1aa; border: 1px solid rgba(226, 184, 100, 0.38); }
+  .rail-pill-lock { background: rgba(248, 113, 113, 0.18); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.38); }
 
-  /* Segmented Control */
+  /* Segmented Controls */
   .seg-bar {
     display: inline-flex;
+    flex-wrap: wrap;
     background: var(--ground);
     border: 1px solid var(--border);
     border-radius: 7px;
@@ -408,8 +456,9 @@
     gap: 2px;
   }
   .seg-btn {
-    padding: 5px 10px;
-    font-size: 12px;
+    padding: 5px 11px;
+    min-height: 32px;
+    font-size: 0.76rem;
     font-weight: 500;
     border: none;
     background: transparent;
@@ -422,8 +471,8 @@
   .seg-btn.active {
     background: var(--sheet);
     color: var(--ink);
-    font-weight: 600;
-    box-shadow: 0 1px 2px rgba(22, 26, 24, 0.08);
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(19, 28, 25, 0.08);
   }
 
   /* Buttons */
@@ -432,51 +481,126 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 7px 13px;
+    padding: 8px 13px;
+    min-height: 36px;
     border-radius: 7px;
     border: 1px solid var(--border-strong);
     background: var(--sheet);
     color: var(--ink);
-    font-size: 12.5px;
+    font-size: 0.79rem;
     font-weight: 600;
     cursor: pointer;
     transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
   }
-  .btn:hover:not(:disabled) { background: var(--sheet-hover); border-color: #a99f8d; }
+  .btn:hover:not(:disabled) { background: var(--sheet-hover); border-color: #969386; }
   .btn:active:not(:disabled) { transform: translateY(1px); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn:disabled { opacity: 0.52; cursor: not-allowed; }
   .btn-primary { background: var(--brand); border-color: var(--brand); color: #ffffff; }
   .btn-primary:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); }
   .btn-verified { background: var(--verified-bg); border-color: var(--verified-bd); color: var(--verified-fg); }
-  .btn-verified:hover:not(:disabled) { background: #dcf0e6; }
+  .btn-verified:hover:not(:disabled) { background: #daf0e6; border-color: #7cc4a7; }
   .btn-blocked { background: var(--blocked-bg); border-color: var(--blocked-bd); color: var(--blocked-fg); }
-  .btn-blocked:hover:not(:disabled) { background: #fae2e6; }
+  .btn-blocked:hover:not(:disabled) { background: #fde2e2; border-color: #e48f8f; }
+
+  /* Accessible Switch Controls (Connector Entitlements) */
+  .ent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ent-row:last-child { border-bottom: none; }
+  .ent-info { flex: 1 1 170px; min-width: 0; }
+  .ent-name { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+  .ent-desc { font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px; }
+  .ent-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .switch-btn {
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #d3d1c9;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 160ms var(--ease), border-color 160ms var(--ease);
+  }
+  .switch-btn[aria-checked="true"] {
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+  .switch-btn::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(19, 28, 25, 0.25);
+    transition: transform 160ms var(--ease);
+  }
+  .switch-btn[aria-checked="true"]::after { transform: translateX(18px); }
+  .switch-btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
   /* Tables */
   .table-wrap { width: 100%; overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; text-align: left; }
   th {
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 700;
     color: var(--ink-muted);
-    padding: 10px 16px;
+    padding: 10px 15px;
     border-bottom: 1px solid var(--border);
     background: var(--sheet-tint);
     white-space: nowrap;
   }
   td {
-    padding: 11px 16px;
+    padding: 11px 15px;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
-    font-size: 12.8px;
+    font-size: 0.8rem;
   }
   td.mono { white-space: nowrap; }
-  tbody tr { transition: background 130ms var(--ease); cursor: pointer; }
-  tbody tr:hover { background: var(--sheet-hover); }
-  tbody tr.selected { background: var(--brand-soft); }
+  tbody tr { transition: background 130ms var(--ease); }
+  .selectable-table tbody tr { cursor: pointer; }
+  .selectable-table tbody tr:hover { background: var(--sheet-hover); }
+  .selectable-table tbody tr.selected { background: var(--brand-soft); }
   tbody tr:last-child td { border-bottom: none; }
 
-  /* Signature Move 1: Visual Field-by-Field Provenance Diff */
+  .compact-table th {
+    padding: 9px 10px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .compact-table td {
+    padding: 10px 10px;
+    font-size: 0.78rem;
+  }
+  .compact-table .pill {
+    padding: 2px 7px;
+    font-size: 0.75rem;
+  }
+
+  .row-select-btn {
+    background: transparent;
+    border: none;
+    padding: 2px 0;
+    text-align: left;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .row-select-btn:hover { color: var(--brand); }
+
+  /* Field-by-Field Provenance Diff */
   .diff-ledger {
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -485,29 +609,30 @@
   }
   .diff-head {
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr) 26px minmax(0, 1.15fr) 120px;
+    grid-template-columns: 136px minmax(0, 1fr) 24px minmax(0, 1.15fr) 128px;
     gap: 10px;
     padding: 8px 12px;
     background: var(--sheet-tint);
     border-bottom: 1px solid var(--border);
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 700;
     color: var(--ink-muted);
   }
   .diff-row {
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr) 26px minmax(0, 1.15fr) 120px;
+    grid-template-columns: 136px minmax(0, 1fr) 24px minmax(0, 1.15fr) 128px;
     gap: 10px;
     align-items: center;
     padding: 9px 12px;
     border-bottom: 1px solid var(--border);
-    font-size: 12.3px;
+    font-size: 0.78rem;
     background: var(--sheet);
   }
   .diff-row:last-child { border-bottom: none; }
   .diff-field { font-weight: 600; color: var(--ink-secondary); }
-  .diff-raw { color: var(--ink-muted); font-family: 'IBM Plex Mono', monospace; font-size: 11.7px; word-break: break-word; }
-  .diff-arrow { color: var(--border-strong); text-align: center; font-weight: 600; }
+  .diff-raw { color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; word-break: break-word; }
+  .diff-arrow { color: var(--ink-muted); display: flex; justify-content: center; align-items: center; }
+  .diff-arrow svg { width: 14px; height: 14px; }
   .diff-norm { color: var(--ink); font-weight: 500; word-break: break-word; }
   .diff-tier { text-align: right; }
 
@@ -519,9 +644,9 @@
   }
   .json-drawer.open { display: grid; }
   .code-sheet {
-    background: #141c19;
-    color: #e6ece9;
-    border: 1px solid #26362f;
+    background: #131f1c;
+    color: #e9f0ed;
+    border: 1px solid #253b35;
     border-radius: 8px;
     overflow: hidden;
   }
@@ -531,33 +656,33 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    background: #0f1714;
-    border-bottom: 1px solid #26362f;
-    font-size: 11px;
-    color: #9bb0a7;
+    background: #0d1715;
+    border-bottom: 1px solid #253b35;
+    font-size: 0.75rem;
+    color: #a9bcb7;
   }
   .code-sheet pre {
     padding: 12px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11.5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
     line-height: 1.55;
     overflow-x: auto;
-    color: #dbe6e0;
+    color: #e2ece8;
   }
 
-  /* Notice Strips (full crisp border, zero left-bar gimmick) */
+  /* Notices (full crisp border, zero one-sided accent bar) */
   .notice {
     padding: 11px 14px;
     border-radius: 8px;
     border: 1px solid var(--estimate-bd);
     background: var(--estimate-bg);
-    color: #6b3d07;
-    font-size: 12.3px;
+    color: var(--estimate-fg);
+    font-size: 0.78rem;
     line-height: 1.48;
   }
-  .notice-verified { border-color: var(--verified-bd); background: var(--verified-bg); color: #0e4c30; }
-  .notice-blocked { border-color: var(--blocked-bd); background: var(--blocked-bg); color: #7e1928; }
-  .notice-info { border-color: var(--info-bd); background: var(--info-bg); color: #163a56; }
+  .notice-verified { border-color: var(--verified-bd); background: var(--verified-bg); color: var(--verified-fg); }
+  .notice-blocked { border-color: var(--blocked-bd); background: var(--blocked-bg); color: var(--blocked-fg); }
+  .notice-info { border-color: var(--info-bd); background: var(--info-bg); color: var(--info-fg); }
 
   /* Gate & Key-Value Rows */
   .gate-row {
@@ -567,13 +692,13 @@
     gap: 12px;
     padding: 10px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 12.6px;
-    transition: background 240ms var(--ease);
+    font-size: 0.79rem;
+    transition: background 220ms var(--ease);
   }
   .gate-row:last-child { border-bottom: none; }
   .gate-row.changed {
     background: var(--estimate-bg);
-    padding: 10px 10px;
+    padding: 10px;
     margin: 0 -10px;
     border-radius: 6px;
   }
@@ -590,10 +715,10 @@
     border-radius: 8px;
     background: var(--sheet-tint);
   }
-  .kv-k { font-size: 11px; font-weight: 500; color: var(--ink-muted); margin-bottom: 3px; }
-  .kv-v { font-size: 12.8px; font-weight: 600; color: var(--ink); }
+  .kv-k { font-size: 0.75rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 3px; }
+  .kv-v { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
 
-  /* Signature Move 2: Explainable Score Composition Meter */
+  /* Explainable Score Meter */
   .score-meter-wrap {
     margin: 12px 0 14px;
     padding: 12px;
@@ -605,24 +730,25 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 8px;
     margin-bottom: 8px;
-    font-size: 12px;
+    font-size: 0.76rem;
   }
   .score-track {
     height: 10px;
     border-radius: 999px;
-    background: #e5e0d6;
+    background: #e3e1d9;
     display: flex;
     overflow: hidden;
     gap: 2px;
   }
-  .score-seg-verified { background: var(--verified-fg); height: 100%; transition: width 260ms var(--ease); }
-  .score-seg-estimate { background: #d4891c; height: 100%; transition: width 260ms var(--ease); }
+  .score-seg-verified { background: var(--verified-fg); height: 100%; transition: width 240ms var(--ease); }
+  .score-seg-estimate { background: #c27803; height: 100%; transition: width 240ms var(--ease); }
   .score-legend {
     display: flex;
     gap: 16px;
     margin-top: 8px;
-    font-size: 11.5px;
+    font-size: 0.75rem;
     color: var(--ink-secondary);
     flex-wrap: wrap;
   }
@@ -635,9 +761,29 @@
     gap: 10px;
     padding: 8px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 12.4px;
+    font-size: 0.78rem;
   }
   .factor-row:last-child { border-bottom: none; }
+
+  .task-banner {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--verified-bd);
+    background: var(--verified-bg);
+    color: var(--verified-fg);
+    font-size: 0.76rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .task-banner.task-cancelled {
+    border-color: var(--blocked-bd);
+    background: var(--blocked-bg);
+    color: var(--blocked-fg);
+  }
 
   /* Timeline (Phase 3) */
   .timeline { display: flex; flex-direction: column; gap: 10px; }
@@ -647,6 +793,10 @@
     padding: 12px 14px;
     background: var(--sheet-tint);
   }
+  .tl-item.tl-blocked {
+    border-color: var(--blocked-bd);
+    background: var(--blocked-bg);
+  }
   .tl-head {
     display: flex;
     justify-content: space-between;
@@ -654,33 +804,41 @@
     gap: 10px;
     flex-wrap: wrap;
     margin-bottom: 6px;
-    font-size: 12px;
+    font-size: 0.76rem;
   }
-  .tl-body { font-size: 12.8px; color: var(--ink-secondary); line-height: 1.52; }
+  .tl-body { font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.52; }
 
   /* Cohort Funnel Bars (Phase 5) */
-  .bar-cell { display: flex; align-items: center; gap: 8px; }
-  .mini-track { width: 72px; height: 6px; border-radius: 999px; background: #e6e1d7; overflow: hidden; flex-shrink: 0; }
+  .bar-cell { display: flex; align-items: center; gap: 7px; }
+  .mini-track { width: 56px; height: 6px; border-radius: 999px; background: #e3e1d9; overflow: hidden; flex-shrink: 0; }
   .mini-fill { height: 100%; background: var(--brand); border-radius: 999px; }
 
   .action-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+  .rbac-hint { font-size: 0.75rem; color: var(--ink-muted); margin-top: 8px; }
 
   .phase-view { display: none; flex-direction: column; gap: 18px; }
   .phase-view.active { display: flex; animation: phaseIn 180ms var(--ease); }
   @keyframes phaseIn {
-    from { opacity: 0.4; transform: translateY(4px); }
+    from { opacity: 0.5; transform: translateY(3px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
+  .empty-state {
+    text-align: center;
+    color: var(--ink-muted);
+    padding: 24px 16px;
+    font-size: 0.8rem;
+  }
+
   .toast {
-    position: fixed; right: 22px; bottom: 22px;
+    position: fixed; right: 20px; bottom: 20px;
     background: var(--rail-bg);
     color: #ffffff;
-    border: 1px solid rgba(217, 167, 74, 0.35);
+    border: 1px solid rgba(226, 184, 100, 0.42);
     padding: 11px 16px;
     border-radius: 8px;
     box-shadow: var(--shadow-pop);
-    font-size: 12.6px;
+    font-size: 0.79rem;
     font-weight: 500;
     opacity: 0;
     transform: translateY(8px);
@@ -691,13 +849,25 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
-  @media (max-width: 1160px) {
+  @media (max-width: 1240px) {
+    .ledger-ribbon.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ledger-ribbon.cols-6 .ribbon-cell { border-bottom: 1px solid var(--border); }
+    .ledger-ribbon.cols-6 .ribbon-cell:nth-child(3n) { border-right: none; }
+    .ledger-ribbon.cols-6 .ribbon-cell:nth-child(n+4) { border-bottom: none; }
+  }
+
+  @media (max-width: 1100px) {
     .app-shell { grid-template-columns: 1fr; }
-    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid #0a1914; }
+    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid #091714; padding: 14px 16px; }
     .split-layout, .split-equal { grid-template-columns: 1fr; }
-    .ledger-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ribbon-cell { border-bottom: 1px solid var(--border); }
-    .topbar { flex-direction: column; align-items: stretch; position: static; padding: 14px 16px; gap: 10px; }
+    .ledger-ribbon:not(.cols-6) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger-ribbon:not(.cols-6) .ribbon-cell { border-bottom: 1px solid var(--border); }
+    .ledger-ribbon:not(.cols-6) .ribbon-cell:first-child { grid-column: 1 / -1; border-right: none; }
+    .ledger-ribbon:not(.cols-6) .ribbon-cell:nth-child(3),
+    .ledger-ribbon:not(.cols-6) .ribbon-cell:nth-child(5) { border-right: none; }
+    .ledger-ribbon:not(.cols-6) .ribbon-cell:nth-child(4),
+    .ledger-ribbon:not(.cols-6) .ribbon-cell:nth-child(5) { border-bottom: none; }
+    .topbar { flex-direction: column; align-items: stretch; position: static; padding: 12px 16px; gap: 10px; }
     .topbar-left { flex-direction: column; align-items: stretch; gap: 8px; }
     .page-title { white-space: normal; }
     .v-rule { display: none; }
@@ -710,14 +880,73 @@
     .json-drawer.open { grid-template-columns: 1fr; }
     .kv-grid { grid-template-columns: 1fr; }
   }
+
+  @media (max-width: 720px) {
+    .sidebar { padding: 12px; gap: 10px; }
+    .brand-row { padding: 0 0 10px; margin-bottom: 0; }
+    .back-link { margin-bottom: 4px; align-self: flex-start; }
+    .role-panel { margin-bottom: 0; padding: 10px; }
+    .nav-label { display: none; }
+    .nav-list {
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-btn {
+      width: auto;
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      white-space: nowrap;
+      border: 1px solid var(--rail-border);
+      background: var(--rail-surface);
+    }
+    .nav-badge { margin-left: 6px; }
+    .sidebar-footer { display: none; }
+    .ledger-ribbon.cols-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger-ribbon.cols-6 .ribbon-cell { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .ledger-ribbon.cols-6 .ribbon-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+    .ledger-ribbon.cols-6 .ribbon-cell:nth-child(2n) { border-right: none; }
+    .ledger-ribbon.cols-6 .ribbon-cell:nth-child(n+4) { border-bottom: 1px solid var(--border); }
+    .ledger-ribbon.cols-6 .ribbon-cell:nth-child(n+5) { border-bottom: none; }
+    .content { padding: 12px; gap: 14px; }
+    .sheet-head, .sheet-body { padding: 12px 14px; }
+    .action-row .btn { width: 100%; }
+    .toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media print {
+    .sidebar, .topbar-right, .search-wrap, .v-rule, .seg-bar, .action-row, .toast, .switch-btn { display: none !important; }
+    .app-shell { display: block; }
+    body, .sheet, .ledger-ribbon { background: #ffffff !important; box-shadow: none !important; }
+    .topbar { position: static; border-bottom: 2px solid #131c19; padding: 0 0 10px; }
+    .content { padding: 12px 0; max-width: 100%; }
+    .sheet, .table-wrap { overflow: visible !important; }
+    .split-layout, .split-equal { grid-template-columns: 1fr; }
+    tr { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
+    <a class="back-link" href="../index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      <span>Back to Portfolio</span>
+    </a>
+
     <div class="brand-row">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
       </div>
       <div>
         <div class="brand-name">Crestline Commercial</div>
@@ -727,53 +956,53 @@
 
     <div class="role-panel">
       <div class="role-top">
-        <span>Active Role (114 Users)</span>
+        <label for="roleSelect">Active Role (114 Users)</label>
         <span class="rail-pill rail-pill-ok" id="roleAccessTag">Full Access</span>
       </div>
-      <select id="roleSelect" class="role-select" aria-label="Switch user role">
-        <option value="vp">VP Operations (All Regions)</option>
+      <select id="roleSelect" class="role-select">
+        <option value="admin">Admin / VP Operations (All Regions)</option>
         <option value="lo">Loan Officer (Midwest Desk)</option>
         <option value="analyst">Analyst (Read-Only Scope)</option>
       </select>
       <div class="role-meta">
-        <span id="roleRegion">Scope: National Commercial</span>
+        <span id="roleRegion">Scope: National</span>
         <span class="mono">tenant: prod_01</span>
       </div>
     </div>
 
-    <div class="nav-heading">Platform Phases</div>
-    <nav class="nav-list" role="tablist" aria-label="Platform phases">
-      <button class="nav-btn active" data-phase="p1" role="tab" aria-selected="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+    <div class="nav-label" id="navPhasesLabel">Platform Phases</div>
+    <nav class="nav-list" role="tablist" aria-orientation="vertical" aria-labelledby="navPhasesLabel">
+      <button type="button" class="nav-btn active" id="tab-p1" data-phase="p1" role="tab" aria-selected="true" aria-controls="phase-p1" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
         <span>Data Foundation</span>
         <span class="nav-badge mono" id="badgeP1">3 rev</span>
       </button>
-      <button class="nav-btn" data-phase="p2" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <button type="button" class="nav-btn" id="tab-p2" data-phase="p2" role="tab" aria-selected="false" aria-controls="phase-p2" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         <span>Intelligence &amp; CRM</span>
-        <span class="nav-badge mono">4 opps</span>
+        <span class="nav-badge mono" id="badgeP2">4 opps</span>
       </button>
-      <button class="nav-btn" data-phase="p3" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <button type="button" class="nav-btn" id="tab-p3" data-phase="p3" role="tab" aria-selected="false" aria-controls="phase-p3" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>AI Communications</span>
         <span class="nav-badge mono" id="badgeP3">Gate ON</span>
       </button>
-      <button class="nav-btn" data-phase="p4" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <button type="button" class="nav-btn" id="tab-p4" data-phase="p4" role="tab" aria-selected="false" aria-controls="phase-p4" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <span>Website Inquiries</span>
-        <span class="nav-badge mono" id="badgeP4">3 new</span>
+        <span class="nav-badge mono" id="badgeP4">2 active</span>
       </button>
-      <button class="nav-btn" data-phase="p5" role="tab" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <button type="button" class="nav-btn" id="tab-p5" data-phase="p5" role="tab" aria-selected="false" aria-controls="phase-p5" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span>Analytics &amp; Scale</span>
-        <span class="nav-badge mono">96.4%</span>
+        <span class="nav-badge mono" id="badgeP5">97.2%</span>
       </button>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="guard-live"><span class="live-dot"></span>Business-Purpose Guard Active</div>
+      <div class="guard-live"><span class="live-dot" aria-hidden="true"></span>Business-Purpose Guard Active</div>
       <div>Consumer residential, FHA, VA, and owner-occupied filings are hard-blocked at ingest.</div>
-      <div class="mono" style="padding-top:4px;opacity:0.8;">Synthetic Concept · Joshua Pili</div>
+      <div class="mono" style="padding-top:4px;">Synthetic Concept · Built by Joshua Pili</div>
     </div>
   </aside>
 
@@ -781,10 +1010,11 @@
     <header class="topbar">
       <div class="topbar-left">
         <h1 class="page-title" id="topbarTitle">Data Foundation &amp; Ingestion</h1>
-        <div class="v-rule"></div>
+        <div class="v-rule" aria-hidden="true"></div>
         <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="globalSearch" class="search-input" type="search" placeholder="Filter entities, LLCs, or addresses..." />
+          <label class="sr-only" for="globalSearch">Filter active phase records</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="globalSearch" class="search-input" type="search" placeholder="Filter entities, LLCs, addresses, or IDs..." />
         </div>
       </div>
       <div class="topbar-right">
@@ -795,49 +1025,49 @@
 
     <div class="content">
       <!-- PHASE 1 -->
-      <section id="phase-p1" class="phase-view active">
-        <div class="ledger-ribbon tnum">
+      <section id="phase-p1" class="phase-view active" role="tabpanel" aria-labelledby="tab-p1" tabindex="0">
+        <div class="ledger-ribbon tnum" aria-label="Ingestion reconciliation totals">
           <div class="ribbon-cell">
-            <div class="ribbon-label">Imports Processed (30d)</div>
-            <div class="ribbon-val">14,820</div>
+            <div class="ribbon-label">Raw Imports (30d)</div>
+            <div class="ribbon-val" id="p1RawMetric">14,820</div>
             <div class="ribbon-sub">PropertyRadar + Reonomy CSV/XLSX</div>
           </div>
           <div class="ribbon-cell">
             <div class="ribbon-label">Normalized Entities</div>
-            <div class="ribbon-val">9,412</div>
+            <div class="ribbon-val" id="p1NormMetric">12,459</div>
             <div class="ribbon-sub">Raw source preserved immutably</div>
           </div>
           <div class="ribbon-cell">
-            <div class="ribbon-label">Duplicates Resolved</div>
-            <div class="ribbon-val">1,946</div>
+            <div class="ribbon-label">Duplicates Merged</div>
+            <div class="ribbon-val" id="p1DedupeMetric">1,946</div>
             <div class="ribbon-sub">Owner + LLC + parcel matching</div>
           </div>
           <div class="ribbon-cell">
-            <div class="ribbon-label">Auto-Excluded Consumer</div>
-            <div class="ribbon-val" style="color:var(--blocked-fg);">412</div>
-            <div class="ribbon-sub">Owner-occ / FHA / VA blocked</div>
+            <div class="ribbon-label">Excluded &amp; Suppressed</div>
+            <div class="ribbon-val" id="p1ExcludedMetric" style="color:var(--blocked-fg);">412</div>
+            <div class="ribbon-sub">Owner-occ / FHA / VA + rejected</div>
           </div>
           <div class="ribbon-cell">
             <div class="ribbon-label">Human Review Queue</div>
             <div class="ribbon-val" id="p1PendingMetric" style="color:var(--estimate-fg);">3</div>
-            <div class="ribbon-sub">Exceptions awaiting approval</div>
+            <div class="ribbon-sub">Reconciled: sum equals 14,820</div>
           </div>
         </div>
 
         <div class="sheet">
           <div class="sheet-head">
             <div>
-              <div class="sheet-title">Ingestion Exceptions &amp; Normalization Queue</div>
-              <div class="sheet-sub">Click any row to compare the immutable raw source record against the normalized commercial work product below.</div>
+              <h2 class="sheet-title">Ingestion Exceptions &amp; Normalization Queue</h2>
+              <div class="sheet-sub">Select any row to compare the immutable raw source record against the normalized commercial work product below.</div>
             </div>
-            <div class="seg-bar" id="p1FilterBar">
-              <button class="seg-btn active" data-filter="all">All Exceptions</button>
-              <button class="seg-btn" data-filter="pending">Pending Review</button>
-              <button class="seg-btn" data-filter="excluded">Policy Blocked</button>
+            <div class="seg-bar" id="p1FilterBar" role="group" aria-label="Filter ingestion exceptions">
+              <button type="button" class="seg-btn active" data-filter="all" aria-pressed="true">All Exceptions</button>
+              <button type="button" class="seg-btn" data-filter="pending" aria-pressed="false">Pending Review</button>
+              <button type="button" class="seg-btn" data-filter="excluded" aria-pressed="false">Policy Blocked</button>
             </div>
           </div>
           <div class="table-wrap">
-            <table>
+            <table class="selectable-table">
               <thead>
                 <tr>
                   <th>Import ID</th>
@@ -856,14 +1086,14 @@
           <div class="sheet">
             <div class="sheet-head">
               <div>
-                <div class="sheet-title" id="p1InspTitle">IMP-9041 - Harborview Holdings LLC</div>
+                <h2 class="sheet-title" id="p1InspTitle">IMP-9041 | Harborview Holdings LLC</h2>
                 <div class="sheet-sub" id="p1InspSub">PropertyRadar XLSX · Source record isolated from derived work product</div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="pill pill-info mono" id="p1SourceTag">PR-MI-884120</span>
-                <div class="seg-bar" id="p1ViewMode">
-                  <button class="seg-btn active" data-mode="visual">Field Diff</button>
-                  <button class="seg-btn" data-mode="json">Raw JSON</button>
+                <div class="seg-bar" id="p1ViewMode" role="group" aria-label="Inspection view format">
+                  <button type="button" class="seg-btn active" data-mode="visual" aria-pressed="true">Field Diff</button>
+                  <button type="button" class="seg-btn" data-mode="json" aria-pressed="false">Raw JSON</button>
                 </div>
               </div>
             </div>
@@ -884,38 +1114,25 @@
               </div>
 
               <div class="action-row">
-                <button class="btn btn-primary" id="btnP1Approve">Approve &amp; Merge to Normalized Graph</button>
-                <button class="btn btn-blocked" id="btnP1Reject">Reject to Suppression Log</button>
+                <button type="button" class="btn btn-primary" id="btnP1Approve">Approve &amp; Merge to Normalized Graph</button>
+                <button type="button" class="btn btn-blocked" id="btnP1Reject">Reject to Suppression Log</button>
               </div>
+              <div class="rbac-hint" id="p1RbacHint"></div>
             </div>
           </div>
 
           <div class="sheet">
             <div class="sheet-head">
               <div>
-                <div class="sheet-title">Connector Entitlements &amp; Guardrails</div>
-                <div class="sheet-sub">Live API syncs remain gated behind verified provider licensing.</div>
+                <h2 class="sheet-title">Connector Entitlements &amp; Guardrails</h2>
+                <div class="sheet-sub">Admin-controlled provider switches; live APIs remain gated behind verified licensing.</div>
               </div>
+              <span class="pill pill-verified mono" id="entSummaryPill">2 of 4 Active</span>
             </div>
             <div class="sheet-body">
-              <div class="gate-row">
-                <span>PropertyRadar CSV / XLSX + Mapping Preview</span>
-                <span class="pill pill-verified">Active (Phase 1)</span>
-              </div>
-              <div class="gate-row">
-                <span>Reonomy CSV / XLSX + Provenance Hash</span>
-                <span class="pill pill-verified">Active (Phase 1)</span>
-              </div>
-              <div class="gate-row">
-                <span>PropertyRadar / Reonomy Live REST APIs</span>
-                <span class="pill pill-estimate">Entitlement-Gated</span>
-              </div>
-              <div class="gate-row">
-                <span>County Records, UCC &amp; Permits Feeds</span>
-                <span class="pill pill-blocked">Change Order Req.</span>
-              </div>
+              <div id="entitlementList"></div>
               <div class="notice notice-info" style="margin-top:14px;">
-                <strong>Audit Guarantee:</strong> Uploaded raw files never overwrite in place. Every normalized entity, dedupe merge, and score links back to its original Import ID and hash.
+                <strong>Audit Guarantee:</strong> Uploaded raw files never overwrite in place. Every normalized entity, dedupe merge, and score links back to its original Import ID and SHA-256 hash.
               </div>
             </div>
           </div>
@@ -923,18 +1140,18 @@
       </section>
 
       <!-- PHASE 2 -->
-      <section id="phase-p2" class="phase-view">
+      <section id="phase-p2" class="phase-view" role="tabpanel" aria-labelledby="tab-p2" tabindex="0">
         <div class="split-equal">
           <div class="sheet">
             <div class="sheet-head">
               <div>
-                <div class="sheet-title">Commercial Opportunities &amp; CRM Routing</div>
+                <h2 class="sheet-title">Commercial Opportunities &amp; CRM Routing</h2>
                 <div class="sheet-sub">Business-purpose lending only: Multifamily, Bridge, DSCR, Construction, Debt Restructuring.</div>
               </div>
               <span class="pill pill-verified">CRM API Connected</span>
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="selectable-table compact-table">
                 <thead>
                   <tr>
                     <th>Owner &amp; Borrowing Entity</th>
@@ -949,29 +1166,29 @@
             </div>
           </div>
 
-          <div class="sheet">
+          <div class="sheet" id="p2DetailSheet">
             <div class="sheet-head">
               <div>
-                <div class="sheet-title" id="p2DetailTitle">Opportunity Provenance</div>
+                <h2 class="sheet-title" id="p2DetailTitle">Opportunity Provenance</h2>
                 <div class="sheet-sub" id="p2DetailSub">Explainable score separating verified facts from AI estimates</div>
               </div>
               <span class="pill pill-info mono" id="p2ScorePill">Score 89/100</span>
             </div>
-            <div class="sheet-body">
-              <div class="notice" id="p2PayoffWarning"></div>
+            <div class="sheet-body" id="p2DetailBody">
+              <div id="p2PayoffWarning"></div>
 
               <div class="score-meter-wrap">
                 <div class="score-meter-head">
                   <strong>Score Composition Breakdown</strong>
                   <span class="mono" id="p2MeterRatio">51 verified · 38 inferred</span>
                 </div>
-                <div class="score-track">
+                <div class="score-track" role="img" aria-label="Score split between verified facts and AI estimates">
                   <div class="score-seg-verified" id="p2BarVerified" style="width:51%;"></div>
                   <div class="score-seg-estimate" id="p2BarEstimate" style="width:38%;"></div>
                 </div>
                 <div class="score-legend">
                   <span><span class="legend-dot" style="background:var(--verified-fg);"></span>County / Title Verified Facts</span>
-                  <span><span class="legend-dot" style="background:#d4891c;"></span>AI Estimates &amp; Derived Signals</span>
+                  <span><span class="legend-dot" style="background:#c27803;"></span>AI Estimates &amp; Derived Signals</span>
                 </div>
               </div>
 
@@ -994,25 +1211,28 @@
                 </div>
               </div>
 
-              <div style="font-size:12px;font-weight:700;margin:12px 0 6px;color:var(--ink-secondary);">Explainable Scoring Factors</div>
+              <div id="p2TaskContainer"></div>
+
+              <div style="font-size:0.78rem;font-weight:700;margin:14px 0 6px;color:var(--ink-secondary);">Explainable Scoring Factors</div>
               <div id="p2Factors"></div>
 
               <div class="action-row">
-                <button class="btn btn-primary" id="btnP2Route">Sync &amp; Assign to Authorized CRM Officer</button>
-                <button class="btn" id="btnP2Task">Create Payoff Verification Task</button>
+                <button type="button" class="btn btn-primary" id="btnP2Route">Sync &amp; Assign to Authorized CRM Officer</button>
+                <button type="button" class="btn" id="btnP2Task">Create Payoff Verification Task</button>
               </div>
+              <div class="rbac-hint" id="p2RbacHint"></div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- PHASE 3 -->
-      <section id="phase-p3" class="phase-view">
+      <section id="phase-p3" class="phase-view" role="tabpanel" aria-labelledby="tab-p3" tabindex="0">
         <div class="split-equal">
           <div class="sheet">
             <div class="sheet-head">
               <div>
-                <div class="sheet-title">Shared AI Voice, SMS &amp; Email Thread</div>
+                <h2 class="sheet-title">Shared AI Voice, SMS &amp; Email Thread</h2>
                 <div class="sheet-sub">Marcus Bell · Harborview Holdings LLC · Unified history with human handoff</div>
               </div>
               <span class="pill pill-verified" id="p3ThreadStatus">Active · Permitted</span>
@@ -1020,23 +1240,24 @@
             <div class="sheet-body">
               <div class="timeline" id="p3Timeline"></div>
               <div class="action-row">
-                <button class="btn btn-primary" id="btnP3Handoff">Trigger Human Loan Officer Handoff</button>
-                <button class="btn btn-blocked" id="btnP3OptOut">Simulate Borrower "STOP" Opt-Out</button>
+                <button type="button" class="btn btn-primary" id="btnP3Handoff">Trigger Human Loan Officer Handoff</button>
+                <button type="button" class="btn btn-blocked" id="btnP3OptOut">Simulate Borrower "STOP" Opt-Out</button>
               </div>
+              <div class="rbac-hint" id="p3RbacHint"></div>
             </div>
           </div>
 
           <div class="sheet">
             <div class="sheet-head">
               <div>
-                <div class="sheet-title">Centralized Permission Gate &amp; Suppression</div>
+                <h2 class="sheet-title">Centralized Permission Gate &amp; Suppression</h2>
                 <div class="sheet-sub">Every outbound voice call, SMS, and email clears all 5 policy checks prior to dispatch.</div>
               </div>
             </div>
             <div class="sheet-body">
               <div id="p3GateCallout"></div>
               <div id="p3GateList" style="margin-top:12px;"></div>
-              <div style="font-size:12px;font-weight:700;margin:16px 0 8px;color:var(--ink-secondary);">Immutable Audit Trail</div>
+              <div style="font-size:0.78rem;font-weight:700;margin:16px 0 8px;color:var(--ink-secondary);">Immutable Audit Trail</div>
               <div class="code-sheet">
                 <pre id="p3AuditLog"></pre>
               </div>
@@ -1046,14 +1267,15 @@
       </section>
 
       <!-- PHASE 4 -->
-      <section id="phase-p4" class="phase-view">
+      <section id="phase-p4" class="phase-view" role="tabpanel" aria-labelledby="tab-p4" tabindex="0">
+        <div id="p4ScopeBanner"></div>
         <div class="sheet">
           <div class="sheet-head">
             <div>
-              <div class="sheet-title">Existing Website Inquiry Ingestion &amp; Attribution</div>
+              <h2 class="sheet-title">Existing Website Inquiry Ingestion &amp; Attribution</h2>
               <div class="sheet-sub">Preserves exact landing source and consent timestamp; routes qualified commercial leads straight to CRM.</div>
             </div>
-            <button class="btn btn-primary" id="btnP4Sim">Simulate New Commercial Inquiry</button>
+            <button type="button" class="btn btn-primary" id="btnP4Sim">Simulate New Commercial Inquiry</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -1073,32 +1295,37 @@
       </section>
 
       <!-- PHASE 5 -->
-      <section id="phase-p5" class="phase-view">
-        <div class="ledger-ribbon tnum">
+      <section id="phase-p5" class="phase-view" role="tabpanel" aria-labelledby="tab-p5" tabindex="0">
+        <div class="ledger-ribbon cols-6 tnum" aria-label="Controlled pilot performance metrics">
           <div class="ribbon-cell">
             <div class="ribbon-label">Import Quality Pass</div>
-            <div class="ribbon-val" style="color:var(--verified-fg);">96.4%</div>
-            <div class="ribbon-sub">Schema + address normalized</div>
+            <div class="ribbon-val" id="p5QualityPass" style="color:var(--verified-fg);">97.2%</div>
+            <div class="ribbon-sub">Normalized + deduped of 14,820</div>
           </div>
           <div class="ribbon-cell">
             <div class="ribbon-label">Conflict / Dedupe Rate</div>
-            <div class="ribbon-val">3.1%</div>
-            <div class="ribbon-sub">Routed to Phase 1 review</div>
+            <div class="ribbon-val" id="p5DedupeRate">13.2%</div>
+            <div class="ribbon-sub" id="p5DedupeSub">1,946 dedupes + 3 review flags</div>
           </div>
           <div class="ribbon-cell">
             <div class="ribbon-label">Eligible Outreach Pool</div>
-            <div class="ribbon-val">81.2%</div>
-            <div class="ribbon-sub">Cleared permission + DNC gate</div>
+            <div class="ribbon-val" id="p5EligiblePool">915</div>
+            <div class="ribbon-sub">81.2% cleared DNC + policy gate</div>
           </div>
           <div class="ribbon-cell">
-            <div class="ribbon-label">Qualified Response Rate</div>
-            <div class="ribbon-val">18.4%</div>
-            <div class="ribbon-sub">Voice + SMS + Email coordinated</div>
+            <div class="ribbon-label">Weighted Response Rate</div>
+            <div class="ribbon-val" id="p5WeightedResp">18.0%</div>
+            <div class="ribbon-sub">Exact weighted cohort average</div>
           </div>
           <div class="ribbon-cell">
             <div class="ribbon-label">Verified Appointments</div>
-            <div class="ribbon-val" style="color:var(--brand);">42</div>
+            <div class="ribbon-val" id="p5ApptsTotal" style="color:var(--brand);">42</div>
             <div class="ribbon-sub">19 Qualified Financing Opps</div>
+          </div>
+          <div class="ribbon-cell">
+            <div class="ribbon-label">Weighted Handoff SLA</div>
+            <div class="ribbon-val" id="p5AvgSla">1m 58s</div>
+            <div class="ribbon-sub">AI intent to live officer queue</div>
           </div>
         </div>
 
@@ -1106,48 +1333,24 @@
           <div class="sheet">
             <div class="sheet-head">
               <div>
-                <div class="sheet-title">Controlled Pilot Telemetry (30-Day Cohorts)</div>
+                <h2 class="sheet-title">Controlled Pilot Telemetry (30-Day Cohorts)</h2>
                 <div class="sheet-sub">Workflow reliability, duplicate prevention, and handoff latency prior to wider rollout.</div>
               </div>
+              <span class="pill pill-info mono">Bar scale: 0-25% target ceiling</span>
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="compact-table">
                 <thead>
                   <tr>
                     <th>Pilot Cohort</th>
                     <th>Eligible</th>
                     <th>Duplicate Lock</th>
-                    <th>Response Rate</th>
+                    <th>Response Rate<br><span style="font-weight:500;">(0-25% scale)</span></th>
                     <th>Appts</th>
                     <th>Handoff SLA</th>
                   </tr>
                 </thead>
-                <tbody class="tnum">
-                  <tr>
-                    <td><strong>Pilot A - Multifamily Refi</strong><div class="sheet-sub">AI Voice + SMS Follow-Up</div></td>
-                    <td>420</td>
-                    <td><span class="pill pill-verified">100% (14 blocked)</span></td>
-                    <td><div class="bar-cell"><div class="mini-track"><div class="mini-fill" style="width:85%;"></div></div><span class="mono">21.2%</span></div></td>
-                    <td class="mono"><strong>24</strong></td>
-                    <td class="mono">1m 42s</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Pilot B - Bridge / Fix-and-Flip</strong><div class="sheet-sub">Email + Website Inquiry Sync</div></td>
-                    <td>310</td>
-                    <td><span class="pill pill-verified">100% (9 blocked)</span></td>
-                    <td><div class="bar-cell"><div class="mini-track"><div class="mini-fill" style="width:63%;"></div></div><span class="mono">15.8%</span></div></td>
-                    <td class="mono"><strong>13</strong></td>
-                    <td class="mono">2m 15s</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Pilot C - 1-4 Unit DSCR Rental</strong><div class="sheet-sub">Strict Non-Owner-Occ Filter</div></td>
-                    <td>185</td>
-                    <td><span class="pill pill-verified">100% (38 FHA blocked)</span></td>
-                    <td><div class="bar-cell"><div class="mini-track"><div class="mini-fill" style="width:58%;"></div></div><span class="mono">14.6%</span></div></td>
-                    <td class="mono"><strong>5</strong></td>
-                    <td class="mono">2m 08s</td>
-                  </tr>
-                </tbody>
+                <tbody id="p5CohortBody" class="tnum"></tbody>
               </table>
             </div>
           </div>
@@ -1155,7 +1358,7 @@
           <div class="sheet">
             <div class="sheet-head">
               <div>
-                <div class="sheet-title">Multi-Tenant Readiness Blueprint</div>
+                <h2 class="sheet-title">Multi-Tenant Readiness Blueprint</h2>
                 <div class="sheet-sub">Clean tenant separation today; external SaaS billing deferred post-Phase 5.</div>
               </div>
             </div>
@@ -1190,29 +1393,96 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+function escapeHtml(val) {
+  return String(val == null ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isoDateDaysAgo(days) {
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+const TODAY_ISO = isoDateDaysAgo(0);
+const RECENT_PR_DATE = isoDateDaysAgo(2);
+const RECENT_RN_DATE = isoDateDaysAgo(3);
+
 const state = {
   phase: 'p1',
-  role: 'vp',
+  role: 'admin',
   auditCount: 184,
+  nextTaskNum: 701,
+  p1BaseRaw: 14820,
+  p1BaseNorm: 12459,
+  p1BaseDedupe: 1946,
+  p1BaseExcluded: 411, // Plus 1 initial excluded row (IMP-9043) = 412; 12459 + 1946 + 412 + 3 = 14820
   p1Filter: 'all',
   p1Selected: 'IMP-9041',
   p1ViewMode: 'visual',
   p2Selected: 'OPP-301',
   p3OptedOut: false,
   p3HandedOff: false,
+  p3EntityBlocked: false,
   p3LastChanged: null,
+  p4SimIndex: 0,
+  entitlements: [
+    {
+      id: 'ent-pr-csv',
+      name: 'PropertyRadar CSV / XLSX + Mapping Preview',
+      desc: 'Batch import schema validation & SHA-256 staging',
+      enabled: true,
+      onLabel: 'Active (Phase 1)',
+      offLabel: 'Paused (Admin)'
+    },
+    {
+      id: 'ent-rn-csv',
+      name: 'Reonomy CSV / XLSX + Provenance Hash',
+      desc: 'Entity resolution and immutable source archive',
+      enabled: true,
+      onLabel: 'Active (Phase 1)',
+      offLabel: 'Paused (Admin)'
+    },
+    {
+      id: 'ent-live-api',
+      name: 'PropertyRadar / Reonomy Live REST APIs',
+      desc: 'Direct provider sync gated behind active API license',
+      enabled: false,
+      onLabel: 'Live API Active',
+      offLabel: 'Entitlement-Gated'
+    },
+    {
+      id: 'ent-county',
+      name: 'County Records, UCC & Permits Feeds',
+      desc: 'Municipal filings enabled via executed Change Order',
+      enabled: false,
+      onLabel: 'Change Order Active',
+      offLabel: 'Change Order Req.'
+    }
+  ],
   p1Rows: [
     {
       id: 'IMP-9041',
+      linkedOppId: 'OPP-301',
       feed: 'PropertyRadar XLSX',
       entity: 'Harborview Holdings LLC · 418 Oakwood Ave, Detroit MI',
       finding: 'Duplicate entity match (94% conf.) + unverified historical payoff',
       status: 'pending',
       diffs: [
-        { field: 'Owner Entity', raw: 'HARBORVIEW HLDGS L.L.C.', norm: 'Harborview Holdings LLC (Merge -> ENT-4410)', tier: 'verified', tierLabel: 'Verified Match' },
-        { field: 'Property Address', raw: '418 OAKWOOD AVE DETROIT MI', norm: '418 Oakwood Ave, Detroit, MI 48217 (USPS)', tier: 'verified', tierLabel: 'Normalized' },
+        { field: 'Owner Entity', raw: 'HARBORVIEW HLDGS L.L.C.', norm: 'Harborview Holdings LLC (Merge into ENT-4410)', tier: 'verified', tierLabel: 'Verified Match' },
+        { field: 'Property Address', raw: '418 OAKWOOD AVE DETROIT MI 48217', norm: '418 Oakwood Ave, Detroit, MI 48217 (USPS)', tier: 'verified', tierLabel: 'Normalized' },
         { field: 'Use Class', raw: 'MULTIFAMILY_24_UNITS', norm: 'Commercial Multifamily (Eligible)', tier: 'verified', tierLabel: 'Policy Pass' },
-        { field: 'Recorded Mortgage', raw: '$4,200,000 (2021-06-14)', norm: 'Historical Recording Only (Not Verified Payoff)', tier: 'estimate', tierLabel: 'Unverified Payoff' }
+        { field: 'Recorded Mortgage', raw: '$4,200,000 (2021-06-14)', norm: 'Historical Recording Only (Not Verified Payoff)', tier: 'estimate', tierLabel: 'Unverified Payoff' },
+        { field: 'Review Status', raw: 'PENDING_HUMAN_REVIEW', norm: 'Awaiting Phase 1 Governance Decision', tier: 'info', tierLabel: 'Pending Review' }
       ],
       raw: {
         source_id: 'PR-MI-884120',
@@ -1230,12 +1500,14 @@ const state = {
         financing_eligible: true,
         recorded_mortgage_note: 'HISTORICAL_RECORD_NOT_VERIFIED_PAYOFF',
         dedupe_action: 'MERGE_INTO_ENT_4410',
+        verification_status: 'PENDING_HUMAN_REVIEW',
         e164_phone: '+13135550194'
       },
       note: 'Historical mortgage recording is flagged as an unverified current balance before entering Phase 2 scoring.'
     },
     {
       id: 'IMP-9042',
+      linkedOppId: 'OPP-302',
       feed: 'Reonomy CSV',
       entity: 'Northstar Industrial Partners · 902 Commerce Pkwy, Toledo OH',
       finding: '2 linked parent LLCs + upcoming balloon maturity signal',
@@ -1243,19 +1515,22 @@ const state = {
       diffs: [
         { field: 'Sponsor Entity', raw: 'NORTHSTAR IND PARTNERS LP', norm: 'Northstar Industrial Partners LP (2 Linked LLCs)', tier: 'verified', tierLabel: 'Graph Linked' },
         { field: 'Asset Class', raw: 'LIGHT_INDUSTRIAL_42K_SF', norm: '42,000 SF Light Industrial (Commercial Eligible)', tier: 'verified', tierLabel: 'Policy Pass' },
+        { field: 'Mailing Address', raw: 'PO BOX 1402 TOLEDO OH 43603', norm: 'PO Box 1402, Toledo, OH 43603 (USPS Standardized)', tier: 'verified', tierLabel: 'USPS Match' },
         { field: 'Maturity Window', raw: 'maturity_est: 2027-Q2', norm: 'Estimated Q2 2027 Balloon (0.78 AI Confidence)', tier: 'estimate', tierLabel: 'AI Estimate' },
-        { field: 'Review Gate', raw: 'PO BOX 1402 TOLEDO OH', norm: 'Queued for Human Exception Sign-Off', tier: 'info', tierLabel: 'Human Review' }
+        { field: 'Review Status', raw: 'PENDING_HUMAN_REVIEW', norm: 'Queued for Human Exception Sign-Off', tier: 'info', tierLabel: 'Pending Review' }
       ],
       raw: {
         source_id: 'RN-OH-229104',
         owner_raw: 'NORTHSTAR IND PARTNERS LP',
+        site_address: '902 COMMERCE PKWY TOLEDO OH 43604',
         asset_class: 'LIGHT_INDUSTRIAL_42K_SF',
         maturity_est: '2027-Q2',
-        mailing_addr: 'PO BOX 1402 TOLEDO OH'
+        mailing_addr: 'PO BOX 1402 TOLEDO OH 43603'
       },
       norm: {
         canonical_entity_id: 'ENT-4488',
         linked_entities: ['ENT-4488', 'ENT-1209'],
+        mailing_usps: 'PO Box 1402, Toledo, OH 43603',
         financing_eligible: true,
         maturity_tier: 'AI_INFERRED_ESTIMATE (0.78 conf)',
         verification_status: 'PENDING_HUMAN_REVIEW'
@@ -1264,6 +1539,7 @@ const state = {
     },
     {
       id: 'IMP-9043',
+      linkedOppId: null,
       feed: 'PropertyRadar CSV',
       entity: 'J. Morales · 112 Maple Ct, Ann Arbor MI',
       finding: 'Owner-occupied single-family FHA mortgage detected',
@@ -1282,12 +1558,14 @@ const state = {
       norm: {
         financing_eligible: false,
         policy_block_code: 'EXCLUDED_CONSUMER_RESIDENTIAL_FHA',
+        verification_status: 'AUTO_EXCLUDED_POLICY',
         outbound_permitted: false
       },
       note: 'Hard Policy Block: Consumer residential, owner-occupied, and FHA records are excluded automatically before scoring or outreach.'
     },
     {
       id: 'IMP-9044',
+      linkedOppId: 'OPP-304',
       feed: 'Reonomy CSV',
       entity: 'Midtown Mixed-Use Group · 220 Grand River Ave, Lansing MI',
       finding: 'Address normalized; matched existing CRM relationship',
@@ -1295,7 +1573,8 @@ const state = {
       diffs: [
         { field: 'Borrowing Entity', raw: 'MIDTOWN MIXED USE GRP LLC', norm: 'Midtown Mixed-Use Group LLC (ENT-4502)', tier: 'verified', tierLabel: 'Normalized' },
         { field: 'CRM Overlap Check', raw: '517.555.0148', norm: 'Matched CRM-8821 (Existing Officer: R. Chen)', tier: 'verified', tierLabel: 'CRM Match' },
-        { field: 'Duplicate Guard', raw: 'Auto-routing check', norm: 'Locked to R. Chen (Zero Duplicate Outreach)', tier: 'info', tierLabel: 'Protected' }
+        { field: 'Duplicate Guard', raw: 'Auto-routing check', norm: 'Locked to R. Chen (Zero Duplicate Outreach)', tier: 'info', tierLabel: 'Protected' },
+        { field: 'Review Status', raw: 'PENDING_HUMAN_REVIEW', norm: 'Awaiting Phase 1 Governance Confirmation', tier: 'info', tierLabel: 'Pending Review' }
       ],
       raw: {
         source_id: 'RN-MI-661982',
@@ -1307,6 +1586,7 @@ const state = {
         canonical_entity_id: 'ENT-4502',
         crm_contact_match: 'CRM-8821 (Existing Officer: R. Chen)',
         financing_eligible: true,
+        verification_status: 'PENDING_HUMAN_REVIEW',
         duplicate_contact_guard: 'PRESERVE_EXISTING_RELATIONSHIP'
       },
       note: 'Existing CRM relationship detected. Routing is locked to R. Chen so no second loan officer contacts this sponsor.'
@@ -1315,6 +1595,7 @@ const state = {
   p2Rows: [
     {
       id: 'OPP-301',
+      region: 'Midwest',
       owner: 'Marcus Bell · Harborview Holdings LLC',
       asset: '64-Unit Multifamily · Refi / Cash-Out',
       score: 89,
@@ -1325,10 +1606,15 @@ const state = {
       entity: 'Harborview Holdings LLC (MI · 3 Linked Entities)',
       props: '3 Multifamily Assets · 64 Units · Detroit Metro',
       routeRule: 'Midwest · Multifamily · Authorized · 62% Load',
-      crmState: 'Synced (CRM-Deal #4821)',
+      crmState: 'Staged for Live Sync (CRM-Deal #4821)',
+      locked: false,
+      lockedOwner: null,
+      suppressed: false,
+      taskId: null,
+      taskStatus: null,
       payoff: 'Recorded original mortgage ($4,200,000 on 2021-06-14) is stored strictly as a historical recording and is never shown as a verified current payoff balance.',
       factors: [
-        { label: 'Verified Commercial Ownership (PropertyRadar 2026-11-28)', pts: '+32', type: 'verified' },
+        { label: `Verified Commercial Ownership (PropertyRadar ${RECENT_PR_DATE})`, pts: '+32', type: 'verified' },
         { label: '5-Year Rate Reset Window (Derived from 2021 Recording)', pts: '+28', type: 'estimate' },
         { label: 'Multi-Property Equity Depth (3 Parcels Normalized)', pts: '+19', type: 'verified' },
         { label: 'Estimated LTV Band 58-64% (AI Inference · 0.79 conf)', pts: '+10', type: 'estimate' }
@@ -1336,6 +1622,7 @@ const state = {
     },
     {
       id: 'OPP-302',
+      region: 'Midwest',
       owner: 'Elena Vance · Northstar Industrial Partners',
       asset: '42k SF Warehouse · Bridge / Restructuring',
       score: 84,
@@ -1347,15 +1634,21 @@ const state = {
       props: '2 Industrial Assets · Toledo & Cleveland OH',
       routeRule: 'Midwest · Industrial Bridge · Authorized · 54% Load',
       crmState: 'Ready for CRM Assignment',
+      locked: false,
+      lockedOwner: null,
+      suppressed: false,
+      taskId: null,
+      taskStatus: null,
       payoff: 'Estimated Q2 2027 balloon maturity (0.78 confidence) is flagged for officer verification prior to quoting loan terms.',
       factors: [
-        { label: 'Verified Commercial Industrial Title (Reonomy 2026-11-27)', pts: '+34', type: 'verified' },
+        { label: `Verified Commercial Industrial Title (Reonomy ${RECENT_RN_DATE})`, pts: '+34', type: 'verified' },
         { label: 'Estimated Balloon Maturity Window (AI Inference · 0.78 conf)', pts: '+26', type: 'estimate' },
         { label: 'Clean Business-Purpose Eligibility (Zero Consumer Overlap)', pts: '+24', type: 'verified' }
       ]
     },
     {
       id: 'OPP-303',
+      region: 'Midwest',
       owner: 'David Okafor · Crestwood Rentals LLC',
       asset: '4-Unit Non-Owner-Occ · DSCR Rental Refi',
       score: 78,
@@ -1367,6 +1660,11 @@ const state = {
       props: '4 Non-Owner-Occupied 1-4 Unit Rentals (DSCR Eligible)',
       routeRule: 'Midwest · DSCR Commercial · Authorized · 48% Load',
       crmState: 'Synced (CRM-Deal #4829)',
+      locked: false,
+      lockedOwner: null,
+      suppressed: false,
+      taskId: null,
+      taskStatus: null,
       payoff: 'Non-owner-occupied business-purpose DSCR verified via LLC title; transaction-level compliance audit logged.',
       factors: [
         { label: 'Verified LLC Title & Non-Owner Occupancy (PropertyRadar)', pts: '+35', type: 'verified' },
@@ -1376,6 +1674,7 @@ const state = {
     },
     {
       id: 'OPP-304',
+      region: 'Midwest',
       owner: 'Rachel Kim · Midtown Mixed-Use Group',
       asset: '12-Unit Mixed-Use · Construction / Rehab',
       score: 74,
@@ -1386,8 +1685,13 @@ const state = {
       entity: 'Midtown Mixed-Use Group LLC (MI)',
       props: '1 Mixed-Use Retail + Multifamily · Lansing MI',
       routeRule: 'Locked to Existing Officer (R. Chen)',
-      crmState: 'Synced (Protected Existing Lead)',
-      payoff: 'Routing locked to existing relationship owner to prevent duplicate outreach across the 100+ employee organization.',
+      crmState: 'Protected Existing Lead (CRM-8821)',
+      locked: true,
+      lockedOwner: 'R. Chen',
+      suppressed: false,
+      taskId: null,
+      taskStatus: null,
+      payoff: 'Routing is locked to existing relationship owner R. Chen to prevent duplicate outreach across the 100+ employee organization.',
       factors: [
         { label: 'Verified Existing CRM Contact Match (CRM-8821)', pts: '+30', type: 'verified' },
         { label: 'Commercial Rehab Eligibility Confirmed', pts: '+26', type: 'verified' },
@@ -1396,14 +1700,24 @@ const state = {
     }
   ],
   p3Messages: [
-    { channel: 'AI Voice Agent', ts: 'Today · 09:14 EST', tag: 'Ownership Confirmed', text: 'Introduced via approved commercial script. Confirmed Marcus Bell is managing member of Harborview Holdings LLC and evaluating a 64-unit multifamily refinance in Q1 ($3.5M-$4.0M approximate request).' },
-    { channel: 'AI SMS Follow-Up', ts: 'Today · 09:17 EST', tag: 'Frequency Cap 1/3', text: 'Sent permitted calendar confirmation link with clear opt-out instructions ("Reply STOP to opt out"). Contact counter incremented atomically.' },
-    { channel: 'Inbound SMS Reply', ts: 'Today · 09:29 EST', tag: 'Qualified Intent', text: '"Thursday 10 AM EST works. Would prefer to speak with a senior commercial officer who knows Detroit multifamily."' }
+    { channel: 'AI Voice Agent', ts: `${TODAY_ISO} · 09:14 EST`, tag: 'Ownership Confirmed', tagType: 'info', text: 'Introduced via approved commercial script. Confirmed Marcus Bell is managing member of Harborview Holdings LLC and evaluating a 64-unit multifamily refinance in Q1 ($3.5M-$4.0M approximate request).' },
+    { channel: 'AI SMS Follow-Up', ts: `${TODAY_ISO} · 09:17 EST`, tag: 'Frequency Cap 1/3', tagType: 'info', text: 'Sent permitted calendar confirmation link with clear opt-out instructions ("Reply STOP to opt out"). Contact counter incremented atomically.' },
+    { channel: 'Inbound SMS Reply', ts: `${TODAY_ISO} · 09:29 EST`, tag: 'Qualified Intent', tagType: 'verified', text: '"Thursday 10 AM EST works. Would prefer to speak with a senior commercial officer who knows Detroit multifamily."' }
   ],
   p4Rows: [
-    { ts: '14m ago', contact: 'T. Alvarez · Summit Builders LLC', req: '$2.4M Ground-Up Commercial Construction (TX)', src: 'website:/commercial-construction · Consent 2026-11-30 14:11 EST', status: 'Qualified -> Southwest Desk (M. Brooks)', ok: true },
-    { ts: '47m ago', contact: 'L. Nguyen · Metro Storage Partners', req: '$1.8M Bridge Acquisition · Self-Storage (MI)', src: 'website:/bridge-loans · Consent 2026-11-30 13:38 EST', status: 'Qualified -> Midwest Desk (S. Jenkins)', ok: true },
-    { ts: '1h ago', contact: 'K. Miller · Individual', req: 'Primary Home FHA Refinance ($320K)', src: 'website:/contact · Consent 2026-11-30 13:02 EST', status: 'Auto-Blocked (Consumer FHA Excluded)', ok: false }
+    { id: 'INQ-101', region: 'Southwest', ts: '14m ago', contact: 'T. Alvarez · Summit Builders LLC', req: '$2.4M Ground-Up Commercial Construction (TX)', src: `website:/commercial-construction · Consent ${TODAY_ISO} 10:11 EST`, status: 'Qualified: Southwest Desk (M. Brooks)', ok: true },
+    { id: 'INQ-102', region: 'Midwest', ts: '47m ago', contact: 'L. Nguyen · Metro Storage Partners', req: '$1.8M Bridge Acquisition · Self-Storage (MI)', src: `website:/bridge-loans · Consent ${TODAY_ISO} 09:38 EST`, status: 'Qualified: Midwest Desk (S. Jenkins)', ok: true },
+    { id: 'INQ-103', region: 'Midwest', ts: '1h ago', contact: 'K. Miller · Individual', req: 'Primary Home FHA Refinance ($320K, MI)', src: `website:/contact · Consent ${TODAY_ISO} 09:02 EST`, status: 'Auto-Blocked (Consumer FHA Excluded)', ok: false }
+  ],
+  p4SimPool: [
+    { id: 'INQ-201', region: 'Midwest', ts: 'Just now', contact: 'A. Carter · Great Lakes Logistics LLC', req: '$3.1M Industrial Refinance + Expansion (OH)', src: `website:/commercial-refi · Consent ${TODAY_ISO} Live`, status: 'Qualified: Midwest Desk (S. Jenkins)', ok: true },
+    { id: 'INQ-202', region: 'Midwest', ts: 'Just now', contact: 'M. Delgado · Lakefront Multifamily Partners', req: '$4.6M 38-Unit Value-Add Bridge Loan (IL)', src: `website:/multifamily-bridge · Consent ${TODAY_ISO} Live`, status: 'Qualified: Midwest Desk (D. Patel)', ok: true },
+    { id: 'INQ-203', region: 'Midwest', ts: 'Just now', contact: 'S. Patel · Hoosier Cold Storage LLC', req: '$2.9M Refrigerated Warehouse Term Loan (IN)', src: `website:/industrial-term · Consent ${TODAY_ISO} Live`, status: 'Qualified: Midwest Desk (S. Jenkins)', ok: true }
+  ],
+  p5Cohorts: [
+    { name: 'Pilot A: Multifamily Refi', sub: 'AI Voice + SMS Follow-Up', eligible: 420, lock: '100% (14 blocked)', responseRate: 21.2, appts: 24, slaSec: 102, slaLabel: '1m 42s' },
+    { name: 'Pilot B: Bridge / Fix-and-Flip', sub: 'Email + Website Inquiry Sync', eligible: 310, lock: '100% (9 blocked)', responseRate: 15.8, appts: 13, slaSec: 135, slaLabel: '2m 15s' },
+    { name: 'Pilot C: 1-4 Unit DSCR Rental', sub: 'Strict Non-Owner-Occ Filter', eligible: 185, lock: '100% (38 FHA blocked)', responseRate: 14.6, appts: 5, slaSec: 128, slaLabel: '2m 08s' }
   ]
 };
 
@@ -1415,73 +1729,199 @@ const phaseTitles = {
   p5: 'Operational Analytics & Scale'
 };
 
-function toast(msg) {
+const searchPlaceholders = {
+  p1: 'Filter Phase 1 entities, LLCs, feeds, or IDs...',
+  p2: 'Filter Phase 2 owners, assets, entities, or officers...',
+  p3: 'Filter Phase 3 transcript messages or gates...',
+  p4: 'Filter Phase 4 website inquiries, states, or sources...',
+  p5: 'Filter Phase 5 pilot cohorts or SLAs...'
+};
+
+function isAdmin() { return state.role === 'admin'; }
+function isLO() { return state.role === 'lo'; }
+function isAnalyst() { return state.role === 'analyst'; }
+function canOperateDesk() { return state.role === 'admin' || state.role === 'lo'; }
+
+function captureFocusAttr(container, attrName) {
+  const active = document.activeElement;
+  if (!active || !container || typeof container.contains !== 'function' || !container.contains(active)) return null;
+  const val = typeof active.getAttribute === 'function' ? active.getAttribute(attrName) : null;
+  return val ? `[${attrName}="${val.replace(/"/g, '\\"')}"]` : null;
+}
+
+function restoreFocusAttr(container, selector) {
+  if (!selector || !container || typeof container.querySelector !== 'function') return;
+  const nextEl = container.querySelector(selector);
+  if (nextEl && !nextEl.disabled && typeof nextEl.focus === 'function') {
+    nextEl.focus({ preventScroll: true });
+  }
+}
+
+function toast(msg, recordAudit = false) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
-  state.auditCount += 1;
-  document.getElementById('auditCountPill').textContent = `Audit Events: ${state.auditCount}`;
+  if (recordAudit) {
+    state.auditCount += 1;
+    document.getElementById('auditCountPill').textContent = `Audit Events: ${state.auditCount}`;
+  }
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+  toast._t = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
-function canMutate() { return state.role !== 'analyst'; }
+function getPhase1Metrics() {
+  const approvedCount = state.p1Rows.filter(r => r.status === 'approved').length;
+  const excludedCount = state.p1Rows.filter(r => r.status === 'excluded').length;
+  const pendingCount = state.p1Rows.filter(r => r.status === 'pending').length;
+  const normalized = state.p1BaseNorm + approvedCount;
+  const excludedTotal = state.p1BaseExcluded + excludedCount;
+  const deduped = state.p1BaseDedupe;
+  const raw = state.p1BaseRaw; // normalized + deduped + excludedTotal + pendingCount === 14820
+  return { raw, normalized, deduped, excludedTotal, pendingCount };
+}
 
 function renderRole() {
   const tag = document.getElementById('roleAccessTag');
   const reg = document.getElementById('roleRegion');
-  if (state.role === 'vp') {
-    tag.className = 'rail-pill rail-pill-ok'; tag.textContent = 'Full Access';
-    reg.textContent = 'Scope: National Commercial';
-  } else if (state.role === 'lo') {
-    tag.className = 'rail-pill rail-pill-info'; tag.textContent = 'Authorized LO';
-    reg.textContent = 'Scope: Midwest Only';
+  if (isAdmin()) {
+    tag.className = 'rail-pill rail-pill-ok';
+    tag.textContent = 'Full Access';
+    reg.textContent = 'Scope: National';
+  } else if (isLO()) {
+    tag.className = 'rail-pill rail-pill-info';
+    tag.textContent = 'Midwest LO';
+    reg.textContent = 'Scope: MI/OH/IL/IN';
   } else {
-    tag.className = 'rail-pill rail-pill-lock'; tag.textContent = 'Read-Only';
-    reg.textContent = 'Scope: Mutations Locked';
+    tag.className = 'rail-pill rail-pill-lock';
+    tag.textContent = 'Read-Only';
+    reg.textContent = 'Scope: Locked';
   }
-  renderP1();
-  renderP2();
-  renderP3();
+  renderAll();
+}
+
+function renderEntitlements() {
+  const activeCount = state.entitlements.filter(e => e.enabled).length;
+  document.getElementById('entSummaryPill').textContent = `${activeCount} of ${state.entitlements.length} Active`;
+  const list = document.getElementById('entitlementList');
+  const prevFocus = captureFocusAttr(list, 'data-ent');
+  const lockReason = isAnalyst()
+    ? 'Blocked by RBAC: Read-Only Analyst role cannot modify connector entitlements.'
+    : isLO()
+      ? 'Blocked by RBAC: Only Admin / VP Operations can modify global connector entitlements.'
+      : '';
+
+  list.innerHTML = state.entitlements.map(ent => {
+    const pillCls = ent.enabled ? 'pill-verified' : ent.id === 'ent-county' ? 'pill-blocked' : 'pill-estimate';
+    const label = ent.enabled ? ent.onLabel : ent.offLabel;
+    return `<div class="ent-row">
+      <div class="ent-info">
+        <div class="ent-name" id="label-${escapeHtml(ent.id)}">${escapeHtml(ent.name)}</div>
+        <div class="ent-desc">${escapeHtml(ent.desc)}</div>
+      </div>
+      <div class="ent-controls">
+        <span class="pill ${pillCls}">${escapeHtml(label)}</span>
+        <button type="button"
+          class="switch-btn"
+          role="switch"
+          aria-checked="${ent.enabled ? 'true' : 'false'}"
+          aria-labelledby="label-${escapeHtml(ent.id)}"
+          data-ent="${escapeHtml(ent.id)}"
+          ${!isAdmin() ? `disabled title="${escapeHtml(lockReason)}"` : `title="Toggle ${escapeHtml(ent.name)}"`}
+        ></button>
+      </div>
+    </div>`;
+  }).join('');
+
+  list.querySelectorAll('button[data-ent]').forEach(btn => {
+    btn.onclick = () => {
+      if (!isAdmin()) return;
+      const item = state.entitlements.find(x => x.id === btn.dataset.ent);
+      if (!item) return;
+      item.enabled = !item.enabled;
+      renderEntitlements();
+      toast(`${item.name}: ${item.enabled ? item.onLabel : item.offLabel} (governance event logged).`, true);
+    };
+  });
+  restoreFocusAttr(list, prevFocus);
 }
 
 function renderP1() {
   const q = document.getElementById('globalSearch').value.trim().toLowerCase();
-  const tbody = document.getElementById('p1TableBody');
+  const m = getPhase1Metrics();
+  document.getElementById('p1RawMetric').textContent = m.raw.toLocaleString('en-US');
+  document.getElementById('p1NormMetric').textContent = m.normalized.toLocaleString('en-US');
+  document.getElementById('p1DedupeMetric').textContent = m.deduped.toLocaleString('en-US');
+  document.getElementById('p1ExcludedMetric').textContent = m.excludedTotal.toLocaleString('en-US');
+  document.getElementById('p1PendingMetric').textContent = m.pendingCount;
+  document.getElementById('badgeP1').textContent = `${m.pendingCount} rev`;
+
   const filtered = state.p1Rows.filter(r => {
     if (state.p1Filter === 'pending' && r.status !== 'pending') return false;
     if (state.p1Filter === 'excluded' && r.status !== 'excluded') return false;
-    if (q && !(r.entity + r.finding + r.feed + r.id).toLowerCase().includes(q)) return false;
+    if (q) {
+      const hay = `${r.id} ${r.feed} ${r.entity} ${r.finding} ${r.status} ${r.raw.source_id} ${r.raw.site_address || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
-  const pendingCount = state.p1Rows.filter(r => r.status === 'pending').length;
-  document.getElementById('p1PendingMetric').textContent = pendingCount;
-  document.getElementById('badgeP1').textContent = `${pendingCount} rev`;
 
+  if (filtered.length > 0 && !filtered.some(r => r.id === state.p1Selected)) {
+    state.p1Selected = filtered[0].id;
+  }
+
+  const tbody = document.getElementById('p1TableBody');
+  const prevP1Focus = captureFocusAttr(tbody, 'data-select-p1');
   tbody.innerHTML = filtered.map(r => {
-    const badge = r.status === 'approved' ? '<span class="pill pill-verified">Approved &amp; Merged</span>'
-      : r.status === 'excluded' ? '<span class="pill pill-blocked">Policy Blocked</span>'
-      : '<span class="pill pill-estimate">Pending Review</span>';
-    return `<tr class="${r.id === state.p1Selected ? 'selected' : ''}" data-id="${r.id}">
-      <td class="mono">${r.id}</td>
-      <td>${r.feed}</td>
-      <td><strong>${r.entity}</strong></td>
-      <td style="color:var(--ink-secondary);">${r.finding}</td>
+    const isSel = r.id === state.p1Selected;
+    const badge = r.status === 'approved'
+      ? '<span class="pill pill-verified">Approved &amp; Merged</span>'
+      : r.status === 'excluded'
+        ? '<span class="pill pill-blocked">Policy Blocked</span>'
+        : '<span class="pill pill-estimate">Pending Review</span>';
+    return `<tr class="${isSel ? 'selected' : ''}" data-id="${escapeHtml(r.id)}">
+      <td class="mono"><button type="button" class="row-select-btn mono" data-select-p1="${escapeHtml(r.id)}" aria-pressed="${isSel ? 'true' : 'false'}">${escapeHtml(r.id)}</button></td>
+      <td>${escapeHtml(r.feed)}</td>
+      <td><strong>${escapeHtml(r.entity)}</strong></td>
+      <td style="color:var(--ink-secondary);">${escapeHtml(r.finding)}</td>
       <td>${badge}</td>
     </tr>`;
-  }).join('') || '<tr><td colspan="5" style="color:var(--ink-muted);text-align:center;padding:24px;">No matching ingestion records. Clear your filter to inspect all rows.</td></tr>';
+  }).join('') || '<tr><td colspan="5" class="empty-state">No matching ingestion records. Clear your search or status filter to inspect all records.</td></tr>';
 
   tbody.querySelectorAll('tr[data-id]').forEach(tr => {
     tr.onclick = () => { state.p1Selected = tr.dataset.id; renderP1(); };
   });
+  tbody.querySelectorAll('button[data-select-p1]').forEach(btn => {
+    btn.onclick = e => { e.stopPropagation(); state.p1Selected = btn.dataset.selectP1; renderP1(); };
+  });
+  restoreFocusAttr(tbody, prevP1Focus);
 
-  const sel = state.p1Rows.find(r => r.id === state.p1Selected) || state.p1Rows[0];
-  document.getElementById('p1InspTitle').textContent = `${sel.id} - ${sel.entity}`;
+  const sel = filtered.find(r => r.id === state.p1Selected) || null;
+  const approveBtn = document.getElementById('btnP1Approve');
+  const rejectBtn = document.getElementById('btnP1Reject');
+  const hintEl = document.getElementById('p1RbacHint');
+
+  if (!sel) {
+    document.getElementById('p1InspTitle').textContent = 'No Record Selected';
+    document.getElementById('p1InspSub').textContent = 'Adjust search or filter criteria to inspect field provenance.';
+    document.getElementById('p1SourceTag').textContent = '0 matches';
+    document.getElementById('p1GuardCallout').innerHTML = '<div class="notice notice-info">No ingestion records match the current filter query.</div>';
+    const emptyDiff = document.getElementById('p1VisualDiff');
+    emptyDiff.innerHTML = '';
+    emptyDiff.style.display = 'none';
+    document.getElementById('p1JsonDrawer').classList.remove('open');
+    approveBtn.disabled = true;
+    rejectBtn.disabled = true;
+    hintEl.textContent = '';
+    renderEntitlements();
+    return;
+  }
+
+  document.getElementById('p1InspTitle').textContent = `${sel.id} | ${sel.entity}`;
   document.getElementById('p1InspSub').textContent = `${sel.feed} · Raw source preserved separately from derived work product`;
   document.getElementById('p1SourceTag').textContent = sel.raw.source_id;
 
   const calloutClass = sel.status === 'excluded' ? 'notice notice-blocked' : sel.status === 'approved' ? 'notice notice-verified' : 'notice';
-  document.getElementById('p1GuardCallout').innerHTML = `<div class="${calloutClass}">${sel.note}</div>`;
+  document.getElementById('p1GuardCallout').innerHTML = `<div class="${calloutClass}">${escapeHtml(sel.note)}</div>`;
 
   const diffEl = document.getElementById('p1VisualDiff');
   const jsonEl = document.getElementById('p1JsonDrawer');
@@ -1499,11 +1939,11 @@ function renderP1() {
       ${sel.diffs.map(d => {
         const cls = d.tier === 'verified' ? 'pill-verified' : d.tier === 'blocked' ? 'pill-blocked' : d.tier === 'info' ? 'pill-info' : 'pill-estimate';
         return `<div class="diff-row">
-          <div class="diff-field">${d.field}</div>
-          <div class="diff-raw">${d.raw}</div>
-          <div class="diff-arrow" aria-hidden="true">-&gt;</div>
-          <div class="diff-norm">${d.norm}</div>
-          <div class="diff-tier"><span class="pill ${cls}">${d.tierLabel}</span></div>
+          <div class="diff-field">${escapeHtml(d.field)}</div>
+          <div class="diff-raw">${escapeHtml(d.raw)}</div>
+          <div class="diff-arrow" aria-hidden="true">${ARROW_SVG}</div>
+          <div class="diff-norm">${escapeHtml(d.norm)}</div>
+          <div class="diff-tier"><span class="pill ${cls}">${escapeHtml(d.tierLabel)}</span></div>
         </div>`;
       }).join('')}
     `;
@@ -1514,33 +1954,120 @@ function renderP1() {
     document.getElementById('p1NormJson').textContent = JSON.stringify(sel.norm, null, 2);
   }
 
-  const approveBtn = document.getElementById('btnP1Approve');
-  const rejectBtn = document.getElementById('btnP1Reject');
-  approveBtn.disabled = !canMutate() || sel.status === 'excluded' || sel.status === 'approved';
-  rejectBtn.disabled = !canMutate() || sel.status === 'excluded';
-  approveBtn.title = !canMutate() ? 'Blocked by RBAC: Read-Only Analyst role cannot approve merges.' : '';
+  const canP1Decision = isAdmin() && sel.status === 'pending';
+  approveBtn.disabled = !canP1Decision;
+  rejectBtn.disabled = !canP1Decision;
+
+  if (!isAdmin()) {
+    const reason = isAnalyst()
+      ? 'Read-Only Analyst scope: Phase 1 merge approvals, rejections, and connector switches are locked.'
+      : 'Loan Officer (Midwest Desk) scope: Only Admin / VP Operations can override Phase 1 ingestion exceptions or connector entitlements.';
+    approveBtn.title = reason;
+    rejectBtn.title = reason;
+    hintEl.textContent = reason;
+  } else if (sel.status === 'approved') {
+    approveBtn.title = 'Already approved and merged into the normalized entity graph.';
+    rejectBtn.title = 'Merged records are immutable in Phase 1; use audit governance to amend.';
+    hintEl.textContent = 'Record finalized as Approved & Merged. Both actions are locked to protect graph integrity.';
+  } else if (sel.status === 'excluded') {
+    approveBtn.title = 'Blocked by policy or suppression lock.';
+    rejectBtn.title = 'Already logged in the global suppression log.';
+    hintEl.textContent = 'Record is locked in the Suppression Log.';
+  } else {
+    approveBtn.title = 'Approve and merge normalized entity';
+    rejectBtn.title = 'Reject entity and propagate downstream suppression';
+    hintEl.textContent = sel.linkedOppId
+      ? `Governance note: Rejecting ${sel.id} automatically suppresses downstream opportunity ${sel.linkedOppId}${sel.id === 'IMP-9041' ? ' and locks Phase 3 AI communications.' : '.'}`
+      : '';
+  }
+
+  renderEntitlements();
 }
 
 function renderP2() {
   const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+  const scoped = state.p2Rows.filter(r => !isLO() || r.region === 'Midwest');
+  const rows = scoped.filter(r => {
+    if (!q) return true;
+    const hay = `${r.id} ${r.owner} ${r.asset} ${r.entity} ${r.props} ${r.officer} ${r.routeRule} ${r.crmState} ${r.tier}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  document.getElementById('badgeP2').textContent = `${scoped.filter(r => !r.suppressed).length} opps`;
+
+  if (rows.length > 0 && !rows.some(r => r.id === state.p2Selected)) {
+    state.p2Selected = rows[0].id;
+  }
+
   const tbody = document.getElementById('p2TableBody');
-  const rows = state.p2Rows.filter(r => !q || (r.owner + r.asset + r.officer).toLowerCase().includes(q));
-  tbody.innerHTML = rows.map(r => `<tr class="${r.id === state.p2Selected ? 'selected' : ''}" data-id="${r.id}">
-    <td><strong>${r.owner}</strong><div class="sheet-sub mono">${r.id}</div></td>
-    <td>${r.asset}</td>
-    <td class="mono" style="font-weight:700;color:var(--brand);">${r.score}</td>
-    <td><span class="pill ${r.tier.includes('Mixed') ? 'pill-estimate' : 'pill-verified'}">${r.tier}</span></td>
-    <td>${r.officer}</td>
-  </tr>`).join('');
+  const prevP2Focus = captureFocusAttr(tbody, 'data-select-p2');
+  tbody.innerHTML = rows.map(r => {
+    const isSel = r.id === state.p2Selected;
+    const tierCls = r.suppressed ? 'pill-blocked' : r.tier.includes('Mixed') ? 'pill-estimate' : 'pill-verified';
+    const taskTag = r.taskId
+      ? (r.taskStatus === 'cancelled'
+          ? ` <span class="pill pill-blocked mono" style="margin-left:4px;">${escapeHtml(r.taskId)} Cancelled</span>`
+          : ` <span class="pill pill-info mono" style="margin-left:4px;">${escapeHtml(r.taskId)}</span>`)
+      : '';
+    return `<tr class="${isSel ? 'selected' : ''}" data-id="${escapeHtml(r.id)}">
+      <td>
+        <button type="button" class="row-select-btn" data-select-p2="${escapeHtml(r.id)}" aria-pressed="${isSel ? 'true' : 'false'}">${escapeHtml(r.owner)}</button>
+        <div class="sheet-sub mono">${escapeHtml(r.id)}${taskTag}</div>
+      </td>
+      <td>${escapeHtml(r.asset)}</td>
+      <td class="mono" style="font-weight:700;color:${r.suppressed ? 'var(--blocked-fg)' : 'var(--brand)'};">${r.suppressed ? 'BLK' : r.score}</td>
+      <td><span class="pill ${tierCls}">${escapeHtml(r.tier)}</span></td>
+      <td>${escapeHtml(r.officer)}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" class="empty-state">No commercial opportunities match your filter.</td></tr>';
+
   tbody.querySelectorAll('tr[data-id]').forEach(tr => {
     tr.onclick = () => { state.p2Selected = tr.dataset.id; renderP2(); };
   });
+  tbody.querySelectorAll('button[data-select-p2]').forEach(btn => {
+    btn.onclick = e => { e.stopPropagation(); state.p2Selected = btn.dataset.selectP2; renderP2(); };
+  });
+  restoreFocusAttr(tbody, prevP2Focus);
 
-  const sel = state.p2Rows.find(r => r.id === state.p2Selected) || state.p2Rows[0];
+  const sel = rows.find(r => r.id === state.p2Selected) || null;
+  const routeBtn = document.getElementById('btnP2Route');
+  const taskBtn = document.getElementById('btnP2Task');
+  const hintEl = document.getElementById('p2RbacHint');
+  const scorePill = document.getElementById('p2ScorePill');
+
+  if (!sel) {
+    document.getElementById('p2DetailTitle').textContent = 'No Opportunity Selected';
+    document.getElementById('p2DetailSub').textContent = 'Clear your search filter to inspect opportunity provenance.';
+    scorePill.className = 'pill mono';
+    scorePill.textContent = '0 matches';
+    document.getElementById('p2PayoffWarning').innerHTML = '<div class="notice notice-info">No opportunity matches the current filter.</div>';
+    document.getElementById('p2MeterRatio').textContent = '0 verified · 0 inferred';
+    document.getElementById('p2BarVerified').style.width = '0%';
+    document.getElementById('p2BarEstimate').style.width = '0%';
+    document.getElementById('p2Entity').textContent = 'N/A';
+    document.getElementById('p2Props').textContent = 'N/A';
+    document.getElementById('p2RouteRule').textContent = 'N/A';
+    document.getElementById('p2CrmState').textContent = 'N/A';
+    document.getElementById('p2TaskContainer').innerHTML = '';
+    document.getElementById('p2Factors').innerHTML = '';
+    routeBtn.disabled = true;
+    routeBtn.textContent = 'Sync & Assign';
+    routeBtn.title = 'Clear filter to select an opportunity';
+    taskBtn.disabled = true;
+    taskBtn.textContent = 'Create Payoff Verification Task';
+    taskBtn.title = 'Clear filter to select an opportunity';
+    hintEl.textContent = '';
+    return;
+  }
+
   document.getElementById('p2DetailTitle').textContent = sel.owner;
   document.getElementById('p2DetailSub').textContent = sel.asset;
-  document.getElementById('p2ScorePill').textContent = `Score ${sel.score}/100`;
-  document.getElementById('p2PayoffWarning').innerHTML = `<strong>Fact vs. Inference Guard:</strong> ${sel.payoff}`;
+  scorePill.className = sel.suppressed ? 'pill pill-blocked mono' : 'pill pill-info mono';
+  scorePill.textContent = sel.suppressed ? 'Suppressed' : `Score ${sel.score}/100`;
+
+  const warnClass = sel.suppressed ? 'notice notice-blocked' : sel.locked ? 'notice notice-info' : 'notice';
+  document.getElementById('p2PayoffWarning').innerHTML = `<div class="${warnClass}"><strong>${sel.suppressed ? 'Cross-Phase Suppression Lock:' : 'Fact vs. Inference Guard:'}</strong> ${escapeHtml(sel.payoff)}</div>`;
+
   document.getElementById('p2MeterRatio').textContent = `${sel.verifiedPts} verified · ${sel.estimatePts} inferred`;
   document.getElementById('p2BarVerified').style.width = `${sel.verifiedPts}%`;
   document.getElementById('p2BarEstimate').style.width = `${sel.estimatePts}%`;
@@ -1548,42 +2075,106 @@ function renderP2() {
   document.getElementById('p2Props').textContent = sel.props;
   document.getElementById('p2RouteRule').textContent = sel.routeRule;
   document.getElementById('p2CrmState').textContent = sel.crmState;
+
+  if (sel.taskId && sel.taskStatus === 'cancelled') {
+    document.getElementById('p2TaskContainer').innerHTML = `<div class="task-banner task-cancelled">
+        <span><strong>Verification Task Cancelled (${escapeHtml(sel.taskId)}):</strong> Automatically closed because the parent entity was suppressed in Phase 1.</span>
+        <span class="pill pill-blocked">Cancelled</span>
+      </div>`;
+  } else if (sel.taskId) {
+    document.getElementById('p2TaskContainer').innerHTML = `<div class="task-banner">
+        <span><strong>Active Verification Task (${escapeHtml(sel.taskId)}):</strong> Payoff &amp; title confirmation queued for ${escapeHtml(sel.officer)}.</span>
+        <span class="pill pill-verified">Open · SLA 48h</span>
+      </div>`;
+  } else {
+    document.getElementById('p2TaskContainer').innerHTML = '';
+  }
+
   document.getElementById('p2Factors').innerHTML = sel.factors.map(f => `<div class="factor-row">
-    <span>${f.label}</span>
+    <span>${escapeHtml(f.label)}</span>
     <span style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
       <span class="pill ${f.type === 'verified' ? 'pill-verified' : 'pill-estimate'}">${f.type === 'verified' ? 'Verified Fact' : 'AI Estimate'}</span>
-      <span class="mono" style="font-weight:600;">${f.pts}</span>
+      <span class="mono" style="font-weight:700;">${escapeHtml(f.pts)}</span>
     </span>
   </div>`).join('');
 
-  document.getElementById('btnP2Route').disabled = !canMutate();
-  document.getElementById('btnP2Task').disabled = !canMutate();
+  const alreadySynced = sel.crmState === 'Synced Live (API 200 OK)';
+  if (sel.suppressed) {
+    routeBtn.disabled = true;
+    routeBtn.textContent = 'Suppressed (Entity Blocked)';
+    routeBtn.title = 'Blocked: parent entity was rejected in Phase 1 Suppression Log.';
+    taskBtn.disabled = true;
+    taskBtn.textContent = sel.taskId ? `Verification Task Cancelled (${sel.taskId})` : 'Verification Blocked (Entity Suppressed)';
+    taskBtn.title = 'Blocked: cannot create payoff verification tasks for suppressed entities.';
+    hintEl.textContent = 'Cross-phase suppression active from Phase 1 rejection.';
+  } else if (sel.locked) {
+    routeBtn.disabled = true;
+    routeBtn.textContent = `Locked to Existing Relationship Owner (${sel.lockedOwner})`;
+    routeBtn.title = `Protected relationship lock: ${sel.owner} belongs to ${sel.lockedOwner}. Reassignment is prohibited.`;
+    taskBtn.disabled = !canOperateDesk() || Boolean(sel.taskId);
+    taskBtn.textContent = sel.taskId ? `Verification Task Active (${sel.taskId})` : 'Create Payoff Verification Task';
+    taskBtn.title = !canOperateDesk() ? 'Blocked by RBAC: Analyst role is read-only.' : sel.taskId ? 'Payoff verification task already active for this opportunity.' : 'Queue payoff verification task for existing relationship owner';
+    hintEl.textContent = isAnalyst()
+      ? 'Read-Only Analyst scope: CRM assignment and task creation are locked.'
+      : `Duplicate-contact guard: ${sel.id} stays locked to existing officer ${sel.lockedOwner}.`;
+  } else {
+    routeBtn.disabled = !canOperateDesk() || alreadySynced;
+    routeBtn.textContent = alreadySynced ? 'Synced Live (API 200 OK)' : 'Sync & Assign to Authorized CRM Officer';
+    routeBtn.title = !canOperateDesk()
+      ? 'Blocked by RBAC: Analyst role is read-only.'
+      : alreadySynced
+        ? 'Opportunity is already synced live to CRM.'
+        : 'Sync opportunity and assign authorized officer';
+    taskBtn.disabled = !canOperateDesk() || Boolean(sel.taskId);
+    taskBtn.textContent = sel.taskId ? `Verification Task Active (${sel.taskId})` : 'Create Payoff Verification Task';
+    taskBtn.title = !canOperateDesk()
+      ? 'Blocked by RBAC: Analyst role is read-only.'
+      : sel.taskId
+        ? 'Payoff verification task already active for this opportunity.'
+        : 'Create payoff verification task for assigned officer';
+    hintEl.textContent = isAnalyst() ? 'Read-Only Analyst scope: CRM sync and verification task creation are locked.' : '';
+  }
 }
 
 function renderP3() {
+  const q = document.getElementById('globalSearch').value.trim().toLowerCase();
   const tl = document.getElementById('p3Timeline');
-  tl.innerHTML = state.p3Messages.map(m => `<div class="tl-item">
-    <div class="tl-head">
-      <strong>${m.channel}</strong>
-      <span style="display:flex;align-items:center;gap:8px;"><span class="pill pill-info">${m.tag}</span><span class="mono" style="color:var(--ink-muted);">${m.ts}</span></span>
-    </div>
-    <div class="tl-body">${m.text}</div>
-  </div>`).join('');
+  const msgs = state.p3Messages.filter(m => !q || `${m.channel} ${m.tag} ${m.text} ${m.ts}`.toLowerCase().includes(q));
+
+  tl.innerHTML = msgs.map(m => {
+    const tagCls = m.tagType === 'blocked' ? 'pill-blocked' : m.tagType === 'verified' ? 'pill-verified' : 'pill-info';
+    return `<div class="tl-item ${m.tagType === 'blocked' ? 'tl-blocked' : ''}">
+      <div class="tl-head">
+        <strong>${escapeHtml(m.channel)}</strong>
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span class="pill ${tagCls}">${escapeHtml(m.tag)}</span>
+          <span class="mono" style="color:var(--ink-muted);">${escapeHtml(m.ts)}</span>
+        </span>
+      </div>
+      <div class="tl-body">${escapeHtml(m.text)}</div>
+    </div>`;
+  }).join('') || '<div class="empty-state">No thread messages match your search query.</div>';
 
   const statusEl = document.getElementById('p3ThreadStatus');
   const gateCallout = document.getElementById('p3GateCallout');
   const badgeP3 = document.getElementById('badgeP3');
+  const blockedAll = state.p3EntityBlocked || state.p3OptedOut;
 
-  if (state.p3OptedOut) {
+  if (state.p3EntityBlocked) {
+    statusEl.className = 'pill pill-blocked';
+    statusEl.textContent = 'Suppressed · Entity Blocked';
+    badgeP3.textContent = 'BLOCKED';
+    gateCallout.innerHTML = '<div class="notice notice-blocked"><strong>CROSS-PHASE SUPPRESSION:</strong> IMP-9041 (Harborview Holdings LLC) was rejected in Phase 1. All Voice, SMS, and Email orchestrators are permanently locked for this entity.</div>';
+  } else if (state.p3OptedOut) {
     statusEl.className = 'pill pill-blocked';
     statusEl.textContent = 'Suppressed · Opt-Out Locked';
     badgeP3.textContent = 'BLOCKED';
-    gateCallout.innerHTML = '<div class="notice notice-blocked"><strong>SUPPRESSION ACTIVE:</strong> Borrower opt-out recognized. Voice, SMS, and Email orchestrators are hard-blocked across all 114 users and written to the global suppression table.</div>';
+    gateCallout.innerHTML = '<div class="notice notice-blocked"><strong>SUPPRESSION ACTIVE:</strong> Borrower STOP opt-out recognized. Voice, SMS, and Email orchestrators are hard-blocked across all 114 users and written to the global suppression table.</div>';
   } else if (state.p3HandedOff) {
     statusEl.className = 'pill pill-info';
     statusEl.textContent = 'Handed Off · Human Officer';
     badgeP3.textContent = 'Human LO';
-    gateCallout.innerHTML = '<div class="notice notice-verified"><strong>HUMAN HANDOFF COMPLETE:</strong> AI automation paused cleanly. Full transcript, ownership check, and verified provenance delivered to Sarah Jenkins (Authorized Midwest LO).</div>';
+    gateCallout.innerHTML = '<div class="notice notice-verified"><strong>HUMAN HANDOFF COMPLETE:</strong> AI automation paused cleanly. Full transcript, ownership verification, and provenance delivered to Sarah Jenkins (Authorized Midwest LO).</div>';
   } else {
     statusEl.className = 'pill pill-verified';
     statusEl.textContent = 'Active · Permitted';
@@ -1591,67 +2182,213 @@ function renderP3() {
     gateCallout.innerHTML = '<div class="notice notice-verified"><strong>PERMISSION GATE CLEAR:</strong> Business purpose verified, weekly frequency within cap (1/3), zero duplicate internal outreach, zero opt-out flags.</div>';
   }
 
+  const handoffState = blockedAll
+    ? { cls: 'pill-blocked', text: 'BLOCKED' }
+    : isAnalyst()
+      ? { cls: 'pill-blocked', text: 'LOCKED (RO)' }
+      : state.p3HandedOff
+        ? { cls: 'pill-info', text: 'HANDED OFF' }
+        : { cls: 'pill-verified', text: 'PASS' };
+
   const gates = [
-    ['Commercial / Business-Purpose Policy', true, 'policy'],
-    ['Duplicate-Contact Prevention Lock', true, 'dedupe'],
-    ['Weekly Contact Frequency Cap (1 / 3)', true, 'freq'],
-    ['Global Opt-Out / Suppression Table', !state.p3OptedOut, 'optout'],
-    ['Authorized Loan Officer Role Check', canMutate(), 'rbac']
-  ];
-  document.getElementById('p3GateList').innerHTML = gates.map(([name, ok, key]) => `<div class="gate-row ${state.p3LastChanged === key ? 'changed' : ''}">
-    <span>${name}</span>
-    <span class="pill ${ok ? 'pill-verified' : 'pill-blocked'}">${ok ? 'PASS' : 'BLOCKED'}</span>
-  </div>`).join('');
+    { name: 'Commercial / Business-Purpose Policy', key: 'policy', cls: state.p3EntityBlocked ? 'pill-blocked' : 'pill-verified', text: state.p3EntityBlocked ? 'BLOCKED' : 'PASS' },
+    { name: 'Duplicate-Contact Prevention Lock', key: 'dedupe', cls: 'pill-verified', text: 'PASS' },
+    { name: 'Weekly Contact Frequency Cap (1 / 3)', key: 'freq', cls: 'pill-verified', text: 'PASS' },
+    { name: 'Global Opt-Out / Suppression Table', key: 'optout', cls: blockedAll ? 'pill-blocked' : 'pill-verified', text: blockedAll ? 'BLOCKED' : 'PASS' },
+    { name: 'AI Handoff & Authorized Officer Gate', key: 'handoff', cls: handoffState.cls, text: handoffState.text }
+  ].filter(g => !q || g.name.toLowerCase().includes(q) || g.text.toLowerCase().includes(q));
+
+  document.getElementById('p3GateList').innerHTML = gates.map(g => `<div class="gate-row ${state.p3LastChanged === g.key ? 'changed' : ''}">
+    <span>${escapeHtml(g.name)}</span>
+    <span class="pill ${g.cls}">${escapeHtml(g.text)}</span>
+  </div>`).join('') || '<div class="empty-state">No permission gates match your search query.</div>';
 
   const auditLines = [
-    '[09:14:02 EST] GATE_CHECK  entity=ENT-4410 channel=VOICE result=ALLOW policy=v2.4',
-    '[09:17:19 EST] GATE_CHECK  entity=ENT-4410 channel=SMS   result=ALLOW freq=1/3',
-    '[09:29:44 EST] INBOUND_SMS entity=ENT-4410 intent=QUALIFIED_APPT conf=0.94'
+    `[${TODAY_ISO} 09:14:02 EST] GATE_CHECK  entity=ENT-4410 channel=VOICE result=ALLOW policy=v2.4`,
+    `[${TODAY_ISO} 09:17:19 EST] GATE_CHECK  entity=ENT-4410 channel=SMS   result=ALLOW freq=1/3`,
+    `[${TODAY_ISO} 09:29:44 EST] INBOUND_SMS entity=ENT-4410 intent=QUALIFIED_APPT conf=0.94`
   ];
-  if (state.p3HandedOff) auditLines.push('[LIVE]         HANDOFF     entity=ENT-4410 officer=s.jenkins ai_paused=true');
-  if (state.p3OptedOut) auditLines.push('[LIVE]         SUPPRESSION entity=ENT-4410 trigger=OPT_OUT_STOP all_channels=LOCKED');
+  if (state.p3HandedOff) auditLines.push(`[LIVE]                  HANDOFF     entity=ENT-4410 officer=s.jenkins ai_paused=true`);
+  if (state.p3OptedOut) auditLines.push(`[LIVE]                  SUPPRESSION entity=ENT-4410 trigger=OPT_OUT_STOP all_channels=LOCKED`);
+  if (state.p3EntityBlocked) auditLines.push(`[LIVE]                  SUPPRESSION entity=ENT-4410 trigger=PHASE1_REJECT_IMP_9041 all_channels=LOCKED`);
   document.getElementById('p3AuditLog').textContent = auditLines.join('\n');
 
-  document.getElementById('btnP3Handoff').disabled = !canMutate() || state.p3OptedOut || state.p3HandedOff;
-  document.getElementById('btnP3OptOut').textContent = state.p3OptedOut ? 'Reset Opt-Out Simulation' : 'Simulate Borrower "STOP" Opt-Out';
+  const handoffBtn = document.getElementById('btnP3Handoff');
+  const optOutBtn = document.getElementById('btnP3OptOut');
+  const hintEl = document.getElementById('p3RbacHint');
+
+  handoffBtn.disabled = !canOperateDesk() || blockedAll || state.p3HandedOff;
+  handoffBtn.textContent = state.p3HandedOff ? 'Handed Off to Sarah Jenkins' : 'Trigger Human Loan Officer Handoff';
+  handoffBtn.title = isAnalyst()
+    ? 'Blocked by RBAC: Analyst role cannot trigger officer handoff.'
+    : blockedAll
+      ? 'Blocked: entity or borrower suppression is active.'
+      : state.p3HandedOff
+        ? 'Thread has already been handed off to Sarah Jenkins.'
+        : 'Pause AI automation and transfer thread to authorized Midwest LO';
+
+  const canToggleOptOut = !state.p3EntityBlocked && (isAdmin() || (isLO() && !state.p3OptedOut));
+  optOutBtn.disabled = !canToggleOptOut;
+  optOutBtn.textContent = state.p3OptedOut ? 'Reset Opt-Out Simulation' : 'Simulate Borrower "STOP" Opt-Out';
+  optOutBtn.title = state.p3EntityBlocked
+    ? 'Locked by Phase 1 entity suppression.'
+    : isAnalyst()
+      ? 'Blocked by RBAC: Analyst role is read-only and cannot simulate opt-out events.'
+      : (isLO() && state.p3OptedOut)
+        ? 'Only Admin / VP Operations can reset an active opt-out suppression simulation.'
+        : 'Toggle borrower STOP opt-out suppression';
+
+  if (isAnalyst()) {
+    hintEl.textContent = 'Read-Only Analyst scope: Human handoff and opt-out simulation controls are locked.';
+  } else if (state.p3EntityBlocked) {
+    hintEl.textContent = 'Entity ENT-4410 was rejected in Phase 1; outbound and simulation actions are permanently locked.';
+  } else if (isLO() && state.p3OptedOut) {
+    hintEl.textContent = 'Compliance lock: Switch to Admin / VP Operations to reset an active opt-out simulation.';
+  } else {
+    hintEl.textContent = '';
+  }
 }
 
 function renderP4() {
-  const tbody = document.getElementById('p4TableBody');
-  document.getElementById('badgeP4').textContent = `${state.p4Rows.length} new`;
-  tbody.innerHTML = state.p4Rows.map(r => `<tr>
-    <td class="mono" style="color:var(--ink-muted);">${r.ts}</td>
-    <td><strong>${r.contact}</strong></td>
-    <td>${r.req}</td>
-    <td class="mono" style="font-size:11.5px;color:var(--ink-secondary);">${r.src}</td>
-    <td><span class="pill ${r.ok ? 'pill-verified' : 'pill-blocked'}">${r.status}</span></td>
-  </tr>`).join('');
+  const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+  const hiddenByRegion = isLO() ? state.p4Rows.filter(r => r.region !== 'Midwest').length : 0;
+  const scoped = state.p4Rows.filter(r => !isLO() || r.region === 'Midwest');
+  const activeCount = scoped.filter(r => r.ok).length;
+  document.getElementById('badgeP4').textContent = `${activeCount} active`;
+
+  const banner = document.getElementById('p4ScopeBanner');
+  banner.innerHTML = isLO()
+    ? `<div class="notice notice-info"><strong>Regional RBAC Scope Active (Loan Officer - Midwest Desk):</strong> Showing MI, OH, IL, and IN website inquiries only. ${hiddenByRegion} Southwest (TX) commercial inquiry is hidden by geography permissions.</div>`
+    : '';
+
+  const filtered = scoped.filter(r => {
+    if (!q) return true;
+    const hay = `${r.contact} ${r.req} ${r.src} ${r.status} ${r.region}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  document.getElementById('p4TableBody').innerHTML = filtered.map(r => `<tr>
+    <td class="mono" style="color:var(--ink-muted);">${escapeHtml(r.ts)}</td>
+    <td><strong>${escapeHtml(r.contact)}</strong><div class="sheet-sub">${escapeHtml(r.region)} Region</div></td>
+    <td>${escapeHtml(r.req)}</td>
+    <td class="mono" style="font-size: 0.75rem;color:var(--ink-secondary);">${escapeHtml(r.src)}</td>
+    <td><span class="pill ${r.ok ? 'pill-verified' : 'pill-blocked'}">${escapeHtml(r.status)}</span></td>
+  </tr>`).join('') || '<tr><td colspan="5" class="empty-state">No website inquiries match your current search or regional scope.</td></tr>';
+
+  const simBtn = document.getElementById('btnP4Sim');
+  const remaining = state.p4SimPool.length - state.p4SimIndex;
+  simBtn.disabled = !canOperateDesk() || remaining <= 0;
+  simBtn.textContent = remaining > 0
+    ? `Simulate New Commercial Inquiry (${remaining} left)`
+    : 'All 3 Sample Inquiries Ingested';
+  simBtn.title = isAnalyst()
+    ? 'Blocked by RBAC: Analyst role is read-only and cannot ingest simulated inquiries.'
+    : remaining <= 0
+      ? 'All 3 distinct sample commercial inquiries have been ingested.'
+      : 'Ingest next distinct commercial website inquiry fixture';
 }
 
-document.querySelectorAll('.nav-btn[data-phase]').forEach(btn => {
-  btn.onclick = () => {
-    state.phase = btn.dataset.phase;
-    document.querySelectorAll('.nav-btn').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
-    document.querySelectorAll('.phase-view').forEach(v => v.classList.toggle('active', v.id === `phase-${state.phase}`));
-    document.getElementById('topbarTitle').textContent = phaseTitles[state.phase];
+function renderP5() {
+  const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+  const m = getPhase1Metrics();
+  const qualityPassPct = (((m.normalized + m.deduped) / m.raw) * 100).toFixed(1);
+  const dedupeConflictPct = (((m.deduped + m.pendingCount) / m.raw) * 100).toFixed(1);
+
+  const totalEligible = state.p5Cohorts.reduce((acc, c) => acc + c.eligible, 0);
+  const weightedResp = (state.p5Cohorts.reduce((acc, c) => acc + (c.eligible * c.responseRate), 0) / totalEligible).toFixed(1);
+  const totalAppts = state.p5Cohorts.reduce((acc, c) => acc + c.appts, 0);
+  const weightedSlaSec = Math.round(state.p5Cohorts.reduce((acc, c) => acc + (c.eligible * c.slaSec), 0) / totalEligible);
+  const slaMin = Math.floor(weightedSlaSec / 60);
+  const slaRem = String(weightedSlaSec % 60).padStart(2, '0');
+
+  document.getElementById('p5QualityPass').textContent = `${qualityPassPct}%`;
+  document.getElementById('badgeP5').textContent = `${qualityPassPct}%`;
+  document.getElementById('p5DedupeRate').textContent = `${dedupeConflictPct}%`;
+  document.getElementById('p5DedupeSub').textContent = `${m.deduped.toLocaleString('en-US')} dedupes + ${m.pendingCount} review flags`;
+  document.getElementById('p5EligiblePool').textContent = totalEligible.toLocaleString('en-US');
+  document.getElementById('p5WeightedResp').textContent = `${weightedResp}%`;
+  document.getElementById('p5ApptsTotal').textContent = totalAppts;
+  document.getElementById('p5AvgSla').textContent = `${slaMin}m ${slaRem}s`;
+
+  const cohorts = state.p5Cohorts.filter(c => !q || `${c.name} ${c.sub} ${c.lock} ${c.slaLabel}`.toLowerCase().includes(q));
+  document.getElementById('p5CohortBody').innerHTML = cohorts.map(c => {
+    const pctWidth = Math.min(100, ((c.responseRate / 25) * 100)).toFixed(1);
+    return `<tr>
+      <td><strong>${escapeHtml(c.name)}</strong><div class="sheet-sub">${escapeHtml(c.sub)}</div></td>
+      <td>${c.eligible}</td>
+      <td><span class="pill pill-verified">${escapeHtml(c.lock)}</span></td>
+      <td>
+        <div class="bar-cell" title="${c.responseRate}% response rate on 0-25% scale">
+          <div class="mini-track" role="progressbar" aria-valuenow="${c.responseRate}" aria-valuemin="0" aria-valuemax="25" aria-label="${escapeHtml(c.name)} response rate">
+            <div class="mini-fill" style="width:${pctWidth}%;"></div>
+          </div>
+          <span class="mono">${c.responseRate.toFixed(1)}%</span>
+        </div>
+      </td>
+      <td class="mono"><strong>${c.appts}</strong></td>
+      <td class="mono">${escapeHtml(c.slaLabel)}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" class="empty-state">No pilot cohorts match your filter query.</td></tr>';
+}
+
+function renderAll() {
+  renderP1();
+  renderP2();
+  renderP3();
+  renderP4();
+  renderP5();
+}
+
+function activatePhase(phaseId) {
+  state.phase = phaseId;
+  const tabs = Array.from(document.querySelectorAll('.nav-btn[data-phase]'));
+  tabs.forEach(b => {
+    const active = b.dataset.phase === phaseId;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+    b.setAttribute('tabindex', active ? '0' : '-1');
+  });
+  document.querySelectorAll('.phase-view').forEach(v => v.classList.toggle('active', v.id === `phase-${phaseId}`));
+  document.getElementById('topbarTitle').textContent = phaseTitles[phaseId];
+  document.getElementById('globalSearch').placeholder = searchPlaceholders[phaseId];
+}
+
+const navTabs = Array.from(document.querySelectorAll('.nav-btn[data-phase]'));
+navTabs.forEach((btn, idx) => {
+  btn.onclick = () => activatePhase(btn.dataset.phase);
+  btn.onkeydown = e => {
+    let nextIdx = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIdx = (idx + 1) % navTabs.length;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIdx = (idx - 1 + navTabs.length) % navTabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = navTabs.length - 1;
+    if (nextIdx !== null) {
+      e.preventDefault();
+      activatePhase(navTabs[nextIdx].dataset.phase);
+      navTabs[nextIdx].focus();
+    }
   };
 });
 
 document.getElementById('roleSelect').onchange = e => {
   state.role = e.target.value;
-  state.p3LastChanged = 'rbac';
   renderRole();
-  toast(state.role === 'analyst'
-    ? 'Switched to Analyst (Read-Only): merge approvals and CRM assignments are now locked.'
-    : `Switched active workspace role to ${e.target.options[e.target.selectedIndex].text}.`);
+  const label = e.target.options[e.target.selectedIndex].text;
+  toast(isAnalyst()
+    ? 'Switched to Analyst (Read-Only): all workspace mutations are now locked.'
+    : `Active workspace role switched to ${label}.`, false);
 };
 
-document.getElementById('globalSearch').oninput = () => { renderP1(); renderP2(); };
+document.getElementById('globalSearch').oninput = () => renderAll();
 
 document.querySelectorAll('#p1FilterBar .seg-btn').forEach(btn => {
   btn.onclick = () => {
     state.p1Filter = btn.dataset.filter;
-    document.querySelectorAll('#p1FilterBar .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('#p1FilterBar .seg-btn').forEach(b => {
+      const act = b === btn;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
     renderP1();
   };
 });
@@ -1659,80 +2396,141 @@ document.querySelectorAll('#p1FilterBar .seg-btn').forEach(btn => {
 document.querySelectorAll('#p1ViewMode .seg-btn').forEach(btn => {
   btn.onclick = () => {
     state.p1ViewMode = btn.dataset.mode;
-    document.querySelectorAll('#p1ViewMode .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('#p1ViewMode .seg-btn').forEach(b => {
+      const act = b === btn;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
     renderP1();
   };
 });
 
 document.getElementById('btnP1Approve').onclick = () => {
+  if (!isAdmin()) return;
   const row = state.p1Rows.find(r => r.id === state.p1Selected);
   if (row && row.status === 'pending') {
     row.status = 'approved';
+    row.norm.verification_status = 'VERIFIED_MERGED';
+    row.note = 'Approved & merged into canonical entity graph. Immutable raw source hash preserved.';
+    const statusDiff = row.diffs.find(d => d.field === 'Review Status');
+    if (statusDiff) {
+      statusDiff.norm = 'Approved & Merged to Canonical Graph';
+      statusDiff.tier = 'verified';
+      statusDiff.tierLabel = 'Approved & Merged';
+    }
     renderP1();
-    toast(`${row.id} approved and merged into normalized entity graph (raw record preserved).`);
+    renderP5();
+    toast(`${row.id} approved and merged into normalized entity graph (raw source preserved).`, true);
   }
 };
 
 document.getElementById('btnP1Reject').onclick = () => {
+  if (!isAdmin()) return;
   const row = state.p1Rows.find(r => r.id === state.p1Selected);
-  if (row) {
+  if (row && row.status === 'pending') {
     row.status = 'excluded';
-    renderP1();
-    toast(`${row.id} moved to suppression and exception log.`);
+    row.norm.verification_status = 'REJECTED_SUPPRESSED';
+    row.norm.financing_eligible = false;
+    row.norm.outbound_permitted = false;
+    row.note = 'Rejected to global suppression log. Linked Phase 2 opportunity and outbound channels have been locked.';
+    const statusDiff = row.diffs.find(d => d.field === 'Review Status');
+    if (statusDiff) {
+      statusDiff.norm = 'Suppressed in Global Exclusion Log';
+      statusDiff.tier = 'blocked';
+      statusDiff.tierLabel = 'Suppressed';
+    }
+    if (row.linkedOppId) {
+      const opp = state.p2Rows.find(o => o.id === row.linkedOppId);
+      if (opp) {
+        opp.suppressed = true;
+        opp.locked = true;
+        opp.tier = 'Entity Blocked';
+        opp.officer = 'Suppressed (Phase 1 Block)';
+        opp.crmState = 'Suppressed (Entity Blocked)';
+        opp.payoff = `Downstream lock enforced: ${row.id} was rejected to the Phase 1 Suppression Log.`;
+        if (opp.taskId) {
+          opp.taskStatus = 'cancelled';
+        }
+      }
+    }
+    if (row.id === 'IMP-9041') {
+      state.p3EntityBlocked = true;
+      state.p3LastChanged = 'policy';
+    }
+    renderAll();
+    toast(`${row.id} rejected to suppression log; downstream records locked cleanly.`, true);
   }
 };
 
 document.getElementById('btnP2Route').onclick = () => {
+  if (!canOperateDesk()) return;
   const row = state.p2Rows.find(r => r.id === state.p2Selected);
-  if (row) {
+  if (!row || row.locked || row.suppressed || row.crmState === 'Synced Live (API 200 OK)') return;
+  if (row.officer.startsWith('Unassigned')) {
     row.officer = 'Sarah Jenkins (Midwest · Auth)';
-    row.crmState = 'Synced Live (API 200 OK)';
-    renderP2();
-    toast(`${row.id} synced to CRM and assigned to authorized Midwest officer.`);
   }
+  row.crmState = 'Synced Live (API 200 OK)';
+  renderP2();
+  toast(`${row.id} synced live to CRM (API 200 OK) under ${row.officer}.`, true);
 };
 
 document.getElementById('btnP2Task').onclick = () => {
-  toast(`Payoff verification task created for ${state.p2Selected} (assigned officer notified).`);
+  if (!canOperateDesk()) return;
+  const row = state.p2Rows.find(r => r.id === state.p2Selected);
+  if (!row || row.suppressed || row.taskId) return;
+  row.taskId = `TSK-${state.nextTaskNum++}`;
+  row.taskStatus = 'active';
+  renderP2();
+  toast(`Payoff verification task ${row.taskId} created for ${row.id} (${row.officer} notified).`, true);
 };
 
 document.getElementById('btnP3Handoff').onclick = () => {
+  if (!canOperateDesk() || state.p3OptedOut || state.p3EntityBlocked || state.p3HandedOff) return;
   state.p3HandedOff = true;
-  state.p3LastChanged = 'policy';
+  state.p3LastChanged = 'handoff';
   state.p3Messages.push({
     channel: 'Human Handoff Packet',
     ts: 'Just now',
     tag: 'AI Paused',
+    tagType: 'verified',
     text: 'Escalated to Sarah Jenkins (Midwest Senior LO) with verified ownership, Q1 $3.5M-$4.0M request summary, and Thursday 10 AM EST slot.'
   });
   renderP3();
-  toast('Human handoff packet sent to authorized officer; AI automation paused.');
+  toast('Human handoff packet sent to Sarah Jenkins; AI automation paused.', true);
 };
 
 document.getElementById('btnP3OptOut').onclick = () => {
+  if (state.p3EntityBlocked || isAnalyst()) return;
+  if (state.p3OptedOut && !isAdmin()) return;
   state.p3OptedOut = !state.p3OptedOut;
   state.p3LastChanged = 'optout';
+  if (state.p3OptedOut) {
+    state.p3Messages.push({
+      channel: 'Inbound SMS Reply',
+      ts: 'Just now',
+      tag: 'STOP Opt-Out',
+      tagType: 'blocked',
+      text: '"STOP. Please remove Harborview Holdings from further calls and texts."',
+      isOptOutSim: true
+    });
+  } else {
+    state.p3Messages = state.p3Messages.filter(m => !m.isOptOutSim);
+  }
   renderP3();
   toast(state.p3OptedOut
     ? 'Borrower STOP recognized: centralized permission gate locked across all channels.'
-    : 'Opt-out simulation reset; permission gate restored.');
+    : 'Opt-out simulation reset by Admin; permission gate restored.', true);
 };
 
 document.getElementById('btnP4Sim').onclick = () => {
-  state.p4Rows.unshift({
-    ts: 'Just now',
-    contact: 'A. Carter · Great Lakes Logistics LLC',
-    req: '$3.1M Industrial Refinance + Expansion (OH)',
-    src: 'website:/commercial-refi · Consent Logged Just Now',
-    status: 'Qualified -> Midwest Desk (S. Jenkins)',
-    ok: true
-  });
+  if (!canOperateDesk() || state.p4SimIndex >= state.p4SimPool.length) return;
+  const nextFixture = state.p4SimPool[state.p4SimIndex++];
+  state.p4Rows.unshift({ ...nextFixture });
   renderP4();
-  toast('New commercial website inquiry qualified, consent logged, and routed to Midwest CRM desk.');
+  toast(`Ingested ${nextFixture.contact}: consent logged and routed to Midwest CRM desk.`, true);
 };
 
 renderRole();
-renderP4();
 </script>
 </body>
 </html>

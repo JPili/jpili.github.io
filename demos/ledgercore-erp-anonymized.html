@@ -4,189 +4,259 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>LedgerCore ERP | Anonymized Multi-Warehouse Distribution &amp; Billing System</title>
-<meta name="description" content="Brand-scrubbed interactive 6-module B2B wholesale distribution and billing ERP mirror from a live $805K+/yr, 4,200+ order deployment with RBAC, invoice serials, PDC clearing, and CSV/PDF export." />
+<meta name="description" content="Brand-scrubbed interactive 6-module B2B wholesale distribution and billing ERP mirror from a 17-module, $805K+/yr, 4,200+ order deployment with 4-role RBAC, sequential invoice serials, PDC clearing, JSON rollback, and CSV/PDF export." />
+<link rel="canonical" href="https://jpili.github.io/demos/ledgercore-erp-anonymized.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='%231D4ED8'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='%2360A5FA'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='%2360A5FA'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1.5' fill='%2334D399'/%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jpili.github.io/demos/ledgercore-erp-anonymized.html" />
 <meta property="og:title" content="LedgerCore ERP | Multi-Warehouse Distribution &amp; Billing Mirror" />
-<meta property="og:description" content="Interactive 6-module B2B Order-to-Cash ERP demo with dynamic role-based access, 30/60/90-day Statements of Account, post-dated check tracking, and 1-click exports." />
+<meta property="og:description" content="Interactive 6-module B2B Order-to-Cash ERP demo with 4-role departmental RBAC, 30/60/90-day Statements of Account, post-dated check tracking, reversible JSON rollback, and context-aware exports." />
 <meta property="og:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="LedgerCore Order-to-Cash ERP sandbox interface" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="LedgerCore ERP | Multi-Warehouse Distribution &amp; Billing Mirror" />
-<meta name="twitter:description" content="Brand-scrubbed 6-module B2B wholesale ERP mirror from a live $805K+/yr deployment." />
+<meta name="twitter:description" content="Brand-scrubbed 6-module B2B wholesale ERP mirror from a live 17-module, $805K+/yr deployment." />
 <meta name="twitter:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg-canvas: #f4f6fa;
+    /* Operate Mode: Institutional Clearinghouse Ledger */
+    --bg-canvas: #f1f5f9;
     --bg-card: #ffffff;
-    --bg-subtle: #eef2f7;
-    --sidebar-bg: #141b29;
-    --sidebar-hover: #1e293d;
-    --sidebar-active: rgba(59, 130, 246, 0.22);
-    --sidebar-border: #253147;
-    --sidebar-text: #d6dfee;
-    --sidebar-muted: #8b9bb6;
-    --border: #dce3ee;
-    --border-strong: #c4cfdf;
-    --text-primary: #111827;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --emerald: #059669;
-    --emerald-bg: #ecfdf5;
-    --emerald-border: #a7f3d0;
-    --amber: #b45309;
-    --amber-bg: #fffbeb;
-    --amber-border: #fde68a;
-    --rose: #be123c;
-    --rose-bg: #fff1f2;
-    --rose-border: #fecdd3;
+    --bg-subtle: #e8eef5;
+    --bg-row-hover: #f8fafc;
+
+    --sidebar-bg: #0f172a;
+    --sidebar-surface: #17233a;
+    --sidebar-hover: #1e2d4a;
+    --sidebar-active: rgba(59, 130, 246, 0.24);
+    --sidebar-border: #25344f;
+    --sidebar-text: #e2e8f0;
+    --sidebar-muted: #94a3b8;
+
+    --border: #cbd5e1;
+    --border-subtle: #e2e8f0;
+    --border-strong: #94a3b8;
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
     --blue-bg: #eff6ff;
     --blue-border: #bfdbfe;
+
+    --emerald: #047857;
+    --emerald-bg: #ecfdf5;
+    --emerald-hover: #d1fae5;
+    --emerald-border: #86efac;
+
+    --amber: #92400e;
+    --amber-bg: #fef3c7;
+    --amber-hover: #fde68a;
+    --amber-border: #eab354;
+
+    --rose: #b91c1c;
+    --rose-bg: #fef2f2;
+    --rose-hover: #fee2e2;
+    --rose-border: #fca5a5;
+
     --radius-sm: 6px;
-    --radius-md: 8px;
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --shadow-pop: 0 10px 28px rgba(15, 23, 42, 0.16);
+    --radius-md: 9px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 3px 10px rgba(15, 23, 42, 0.03);
+    --shadow-pop: 0 12px 28px rgba(15, 23, 42, 0.24);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  ::selection { background: rgba(37, 99, 235, 0.18); color: #0f172a; }
+  ::selection { background: rgba(29, 78, 216, 0.18); color: #0f172a; }
+  html { font-size: 16px; }
   html, body {
-    height: 100%;
+    min-height: 100%;
     background: var(--bg-canvas);
     color: var(--text-primary);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 13.5px;
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.84375rem;
     line-height: 1.48;
     -webkit-font-smoothing: antialiased;
     caret-color: var(--accent);
   }
-  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
   .tnum { font-variant-numeric: tabular-nums; }
-  button, input, select { font: inherit; color: inherit; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button, input, select, a { font: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .sidebar button:focus-visible, .sidebar select:focus-visible, .sidebar a:focus-visible {
+    outline-color: #93c5fd;
+  }
 
   .app-shell {
     display: grid;
-    grid-template-columns: 266px minmax(0, 1fr);
+    grid-template-columns: 274px minmax(0, 1fr);
     min-height: 100vh;
   }
 
-  /* Dark Slate Sidebar (faithful to production LedgerCore ERP architecture) */
+  /* Institutional Clearinghouse Navy Sidebar */
   .sidebar {
     background: var(--sidebar-bg);
     color: var(--sidebar-text);
     border-right: 1px solid var(--sidebar-border);
     display: flex;
     flex-direction: column;
-    padding: 16px 12px;
+    padding: 15px 13px;
     position: sticky;
     top: 0;
     height: 100vh;
     overflow-y: auto;
   }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--sidebar-border);
+    background: rgba(226, 232, 240, 0.05);
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    min-height: 36px;
+    transition: background 150ms var(--ease), border-color 150ms var(--ease);
+  }
+  .back-link:hover { background: var(--sidebar-hover); border-color: #60a5fa; color: #ffffff; }
+  .back-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+
   .brand-row {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 4px 8px 14px;
+    padding: 2px 6px 14px;
     border-bottom: 1px solid var(--sidebar-border);
     margin-bottom: 12px;
   }
   .brand-mark {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 7px;
     background: var(--accent);
     display: grid;
     place-items: center;
-    color: #fff;
+    color: #ffffff;
     flex-shrink: 0;
   }
-  .brand-title { font-weight: 600; font-size: 14.5px; color: #fff; letter-spacing: -0.02em; }
-  .brand-sub { font-size: 11px; color: var(--sidebar-muted); }
+  .brand-title { font-weight: 700; font-size: 0.9375rem; color: #ffffff; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 0.75rem; color: var(--sidebar-muted); }
 
   .role-box {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--sidebar-surface);
     border: 1px solid var(--sidebar-border);
     border-radius: var(--radius-md);
-    padding: 9px 10px;
+    padding: 10px;
     margin-bottom: 14px;
   }
   .role-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11px;
+    gap: 8px;
+    font-size: 0.75rem;
     color: var(--sidebar-muted);
     margin-bottom: 6px;
   }
   .role-select {
     width: 100%;
-    background: #0f1521;
-    border: 1px solid #33415c;
+    background: #0b1222;
+    border: 1px solid #354666;
     border-radius: var(--radius-sm);
-    padding: 6px 8px;
-    font-size: 12.2px;
-    color: #fff;
+    padding: 7px 8px;
+    min-height: 36px;
+    font-size: 0.77rem;
+    font-weight: 500;
+    color: #ffffff;
     cursor: pointer;
   }
-  .role-caps { margin-top: 6px; font-size: 11px; color: var(--sidebar-muted); }
+  .role-select:hover { border-color: #60a5fa; }
+  .role-caps { margin-top: 7px; font-size: 0.75rem; color: var(--sidebar-muted); line-height: 1.4; }
 
-  .nav-group { font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sidebar-muted); padding: 8px 10px 4px; }
-  .nav-list { display: flex; flex-direction: column; gap: 2px; }
+  .nav-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sidebar-muted);
+    padding: 4px 8px 6px;
+  }
+  .nav-list { display: flex; flex-direction: column; gap: 3px; }
   .nav-btn {
     width: 100%;
     display: flex;
     align-items: center;
     gap: 9px;
     padding: 8px 10px;
+    min-height: 38px;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
     background: transparent;
     color: var(--sidebar-text);
     text-align: left;
     cursor: pointer;
-    font-size: 13px;
-    transition: background 150ms var(--ease), color 150ms var(--ease);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
   }
-  .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
-  .nav-btn.active { background: var(--sidebar-active); border-color: rgba(96, 165, 250, 0.4); color: #fff; font-weight: 500; }
+  .nav-btn:hover { background: var(--sidebar-hover); color: #ffffff; }
+  .nav-btn.active { background: var(--sidebar-active); border-color: rgba(96, 165, 250, 0.45); color: #ffffff; font-weight: 600; }
   .nav-btn svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.85; }
   .nav-btn.active svg { color: #93c5fd; opacity: 1; }
   .nav-btn.hidden-role { display: none; }
   .nav-badge {
     margin-left: auto;
-    font-size: 11px;
-    padding: 1px 7px;
+    font-size: 0.75rem;
+    padding: 2px 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
     white-space: nowrap;
     flex-shrink: 0;
   }
   .nav-divider { border: none; border-top: 1px solid var(--sidebar-border); margin: 8px 4px; }
+  .nav-divider.hidden-role { display: none; }
 
   .sidebar-footer {
     margin-top: auto;
     padding-top: 12px;
     border-top: 1px solid var(--sidebar-border);
-    font-size: 11px;
+    font-size: 0.75rem;
     color: var(--sidebar-muted);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
   }
 
-  /* Main Light Enterprise Surface */
+  /* Main Daylight Surface */
   .main { display: flex; flex-direction: column; min-width: 0; }
   .topbar {
-    min-height: 56px;
+    min-height: 58px;
     background: var(--bg-card);
     border-bottom: 1px solid var(--border);
     padding: 10px 22px;
@@ -198,51 +268,63 @@
     top: 0;
     z-index: 20;
   }
-  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .page-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.015em; }
-  .search-wrap { position: relative; width: 270px; max-width: 36vw; }
+  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+  .page-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); white-space: nowrap; }
+  .search-wrap { position: relative; width: 290px; max-width: 38vw; }
   .search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--text-muted); pointer-events: none; }
   .search-input {
     width: 100%;
     background: var(--bg-canvas);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    padding: 6px 10px 6px 30px;
-    font-size: 12.5px;
+    padding: 7px 10px 7px 31px;
+    min-height: 36px;
+    font-size: 0.79rem;
+    color: var(--text-primary);
+    transition: border-color 140ms var(--ease), background 140ms var(--ease);
   }
-  .search-input:focus { border-color: var(--accent); background: #fff; outline: none; }
+  .search-input::placeholder { color: var(--text-muted); }
+  .search-input:focus { border-color: var(--accent); background: #ffffff; }
   .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-  .content { padding: 18px 22px 28px; display: flex; flex-direction: column; gap: 16px; max-width: 1480px; }
+  .content { padding: 18px 22px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 1500px; width: 100%; }
 
+  /* Buttons with dedicated semantic hovers */
   .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    padding: 6px 11px;
+    padding: 7px 12px;
+    min-height: 36px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-    background: #fff;
+    background: #ffffff;
     color: var(--text-primary);
-    font-size: 12.5px;
-    font-weight: 500;
+    font-size: 0.78rem;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: var(--shadow-sm);
-    transition: background 140ms var(--ease), border-color 140ms var(--ease);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 110ms var(--ease);
   }
-  .btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: #64748b; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn-sm { padding: 5px 10px; min-height: 32px; font-size: 0.75rem; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
   .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
   .btn-emerald { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald); }
+  .btn-emerald:hover:not(:disabled) { background: var(--emerald-hover); border-color: #34d399; }
   .btn-rose { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
+  .btn-rose:hover:not(:disabled) { background: var(--rose-hover); border-color: #f87171; }
+  .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 0.75rem;
+    font-weight: 600;
     padding: 2px 8px;
     border-radius: 999px;
     border: 1px solid var(--border);
@@ -255,20 +337,23 @@
   .pill-overdue { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
   .pill-blue { background: var(--blue-bg); border-color: var(--blue-border); color: var(--accent); }
 
+  /* Symmetric 6-Cell Financial & 4-Cell Warehouse KPI Strips */
   .metric-strip {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     overflow: hidden;
   }
-  .metric-cell { padding: 12px 15px; border-right: 1px solid var(--border); }
+  .metric-strip.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metric-strip.hidden-strip { display: none; }
+  .metric-cell { padding: 12px 14px; border-right: 1px solid var(--border-subtle); }
   .metric-cell:last-child { border-right: none; }
-  .metric-k { font-size: 11.5px; color: var(--text-muted); margin-bottom: 3px; }
-  .metric-v { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
-  .metric-s { font-size: 11.5px; color: var(--text-secondary); margin-top: 2px; }
+  .metric-k { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 3px; }
+  .metric-v { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+  .metric-s { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
 
   .panel {
     background: var(--bg-card);
@@ -278,25 +363,27 @@
     overflow: hidden;
   }
   .panel-header {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--border);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
   }
-  .panel-title { font-size: 13.8px; font-weight: 600; }
-  .panel-sub { font-size: 12px; color: var(--text-muted); }
-  .panel-body { padding: 14px 16px; }
+  .panel-title { font-size: 0.89rem; font-weight: 700; color: var(--text-primary); }
+  .panel-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .panel-body { padding: 15px 16px; }
 
-  .split-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr); gap: 16px; align-items: start; }
+  .split-grid { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(275px, 0.82fr); gap: 16px; align-items: start; }
 
   .table-wrap { width: 100%; overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; text-align: left; }
+  .soa-table th { padding: 9px 10px; white-space: normal; line-height: 1.25; }
+  .soa-table td { padding: 10px 10px; font-size: 0.78rem; }
   th {
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 700;
     color: var(--text-muted);
     padding: 9px 14px;
     border-bottom: 1px solid var(--border);
@@ -305,125 +392,236 @@
   }
   td {
     padding: 10px 14px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-    font-size: 12.8px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    font-size: 0.8rem;
   }
   td.mono { white-space: nowrap; }
-  tbody tr { transition: background 130ms var(--ease); }
-  tbody tr:hover { background: #f8fafd; }
+  tbody tr { transition: background 120ms var(--ease); }
+  tbody tr:hover { background: var(--bg-row-hover); }
   tbody tr:last-child td { border-bottom: none; }
 
-  .seg-bar { display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
-  .seg-btn { padding: 4px 9px; font-size: 12px; border: none; background: transparent; color: var(--text-secondary); border-radius: 4px; cursor: pointer; }
-  .seg-btn.active { background: #fff; color: var(--text-primary); font-weight: 600; box-shadow: var(--shadow-sm); }
+  .seg-bar { display: inline-flex; flex-wrap: wrap; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
+  .seg-btn { padding: 5px 10px; min-height: 32px; font-size: 0.76rem; font-weight: 500; border: none; background: transparent; color: var(--text-secondary); border-radius: 4px; cursor: pointer; }
+  .seg-btn:hover { color: var(--text-primary); }
+  .seg-btn.active { background: #ffffff; color: var(--text-primary); font-weight: 700; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 
   .view-panel { display: none; flex-direction: column; gap: 16px; }
   .view-panel.active { display: flex; }
 
-  .form-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-  .field label { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-secondary); margin-bottom: 4px; }
-  .field input, .field select { width: 100%; padding: 6px 9px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: #fff; font-size: 12.5px; }
+  .form-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; margin-bottom: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+  .field label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%;
+    padding: 7px 9px;
+    min-height: 36px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    font-size: 0.79rem;
+    color: var(--text-primary);
+  }
+  .field input.input-error { border-color: var(--rose); background: var(--rose-bg); }
+
+  .inline-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .inline-select {
+    padding: 6px 9px;
+    min-height: 36px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
 
   .bar-track { width: 100%; height: 7px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; margin-top: 5px; }
-  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 220ms var(--ease); }
+  .bar-fill.warn { background: var(--amber); }
+  .bar-fill.full { background: var(--rose); }
 
-  .callout { padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--blue-border); background: var(--blue-bg); color: #1e3a8a; font-size: 12.2px; }
+  .callout {
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--blue-border);
+    background: var(--blue-bg);
+    color: #1e3a8a;
+    font-size: 0.78rem;
+    line-height: 1.48;
+  }
+  .callout-error {
+    border-color: var(--rose-border);
+    background: var(--rose-bg);
+    color: var(--rose);
+    margin-bottom: 12px;
+  }
+  .callout-warn {
+    border-color: var(--amber-border);
+    background: var(--amber-bg);
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .action-pair { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .empty-state { text-align: center; color: var(--text-muted); padding: 22px 14px; font-size: 0.8rem; }
 
   .toast {
     position: fixed; right: 20px; bottom: 20px;
-    background: #111827; color: #fff;
-    padding: 10px 14px; border-radius: var(--radius-md);
-    box-shadow: var(--shadow-pop); font-size: 12.5px;
+    background: #0f172a; color: #ffffff;
+    border: 1px solid #334155;
+    padding: 11px 15px; border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop); font-size: 0.79rem; font-weight: 500;
     opacity: 0; transform: translateY(8px); pointer-events: none;
     transition: opacity 180ms var(--ease), transform 180ms var(--ease);
-    z-index: 50;
+    z-index: 50; max-width: 440px;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1280px) {
+    .metric-strip:not(.cols-4) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .metric-strip:not(.cols-4) .metric-cell { border-bottom: 1px solid var(--border-subtle); }
+    .metric-strip:not(.cols-4) .metric-cell:nth-child(3n) { border-right: none; }
+    .metric-strip:not(.cols-4) .metric-cell:nth-child(n+4) { border-bottom: none; }
+  }
 
   @media (max-width: 1100px) {
     .app-shell { grid-template-columns: 1fr; }
     .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--sidebar-border); }
     .split-grid { grid-template-columns: 1fr; }
-    .metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-strip.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-strip.cols-4 .metric-cell { border-bottom: 1px solid var(--border-subtle); }
+    .metric-strip.cols-4 .metric-cell:nth-child(2n) { border-right: none; }
+    .metric-strip.cols-4 .metric-cell:nth-child(n+3) { border-bottom: none; }
     .form-row { grid-template-columns: 1fr 1fr; }
-    .topbar { flex-direction: column; align-items: stretch; position: static; padding: 12px 14px; }
+    .topbar { flex-direction: column; align-items: stretch; position: static; padding: 12px 16px; gap: 10px; }
     .topbar-left { flex-direction: column; align-items: stretch; gap: 8px; }
     .search-wrap { width: 100%; max-width: 100%; }
-    .content { padding: 14px; }
+    .content { padding: 16px; }
   }
+
+  @media (max-width: 720px) {
+    .sidebar { padding: 12px; gap: 10px; }
+    .back-link { margin-bottom: 4px; align-self: flex-start; }
+    .brand-row { padding: 0 0 10px; margin-bottom: 0; }
+    .role-box { margin-bottom: 0; }
+    .nav-label, .nav-divider, .sidebar-footer { display: none; }
+    .nav-list {
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-btn {
+      width: auto;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border: 1px solid var(--sidebar-border);
+      background: var(--sidebar-surface);
+    }
+    .nav-badge { margin-left: 6px; }
+    .metric-strip:not(.cols-4) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-strip:not(.cols-4) .metric-cell { border-right: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .metric-strip:not(.cols-4) .metric-cell:nth-child(3n) { border-right: 1px solid var(--border-subtle); }
+    .metric-strip:not(.cols-4) .metric-cell:nth-child(2n) { border-right: none; }
+    .metric-strip:not(.cols-4) .metric-cell:nth-child(n+4) { border-bottom: 1px solid var(--border-subtle); }
+    .metric-strip:not(.cols-4) .metric-cell:nth-child(n+5) { border-bottom: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .content { padding: 12px; }
+    .panel-header, .panel-body { padding: 12px; }
+    .toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   @media print {
-    .sidebar, .topbar-actions, .search-wrap, .form-row, .btn { display: none !important; }
-    .app-shell { grid-template-columns: 1fr; }
-    body { background: #fff; }
+    .sidebar, .topbar-actions, .search-wrap, .form-row, .seg-bar, .print-hide, .col-action, .btn, .inline-controls, .toast { display: none !important; }
+    .app-shell { display: block; }
+    body, .panel, .metric-strip { background: #ffffff !important; box-shadow: none !important; }
+    .topbar { position: static; border-bottom: 2px solid #0f172a; padding: 0 0 10px; }
+    .content { padding: 12px 0; max-width: 100%; }
+    .panel, .table-wrap { overflow: visible !important; }
+    .split-grid { grid-template-columns: 1fr; }
+    tr { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar">
+    <a class="back-link" href="../index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      <span>Back to Portfolio</span>
+    </a>
+
     <div class="brand-row">
       <div class="brand-mark" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       </div>
       <div>
         <div class="brand-title">LedgerCore ERP</div>
-        <div class="brand-sub">Meridian Supply Co. (Sanitized)</div>
+        <div class="brand-sub">Alderbrook Wholesale Supply (Sanitized)</div>
       </div>
     </div>
 
     <div class="role-box">
       <div class="role-head">
-        <span>Departmental RBAC</span>
+        <label for="roleSelect">Departmental RBAC</label>
         <span class="mono" style="color:#93c5fd;" id="roleCapCount">6 / 6 modules</span>
       </div>
-      <select id="roleSelect" class="role-select" aria-label="Switch ERP role">
+      <select id="roleSelect" class="role-select">
         <option value="admin">Admin (Full Audit &amp; Settings)</option>
         <option value="accounting">Accounting (SOA &amp; Payments)</option>
         <option value="invoicing">Invoicing (Orders &amp; Booklets)</option>
         <option value="inventory">Inventory (Warehouses)</option>
       </select>
-      <div class="role-caps" id="roleDesc">Custom capability matrix enforced per route.</div>
+      <div class="role-caps" id="roleDesc">Full access: orders, payments, booklets, warehouses, edit approvals, and JSON audit rollback.</div>
     </div>
 
-    <div class="nav-group">Core Operations</div>
-    <nav class="nav-list">
-      <button class="nav-btn active" data-view="orders" data-roles="admin,invoicing,accounting">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <div class="nav-label">Core Operations</div>
+    <nav class="nav-list" aria-label="ERP modules">
+      <button type="button" class="nav-btn active" data-view="orders" data-roles="admin,invoicing,accounting" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>Orders &amp; Billing</span>
         <span class="nav-badge mono" id="badgeOrders">6</span>
       </button>
-      <button class="nav-btn" data-view="booklets" data-roles="admin,invoicing">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <button type="button" class="nav-btn" data-view="booklets" data-roles="admin,invoicing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>Invoice Stock Booklets</span>
         <span class="nav-badge mono">3 types</span>
       </button>
-      <button class="nav-btn" data-view="accounting" data-roles="admin,accounting">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <button type="button" class="nav-btn" data-view="accounting" data-roles="admin,accounting">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         <span>Payments &amp; Overdue SOA</span>
         <span class="nav-badge mono" id="badgeOverdue">2 due</span>
       </button>
-      <button class="nav-btn" data-view="inventory" data-roles="admin,inventory">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <button type="button" class="nav-btn" data-view="inventory" data-roles="admin,inventory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
         <span>Multi-Warehouse Stock</span>
-        <span class="nav-badge mono">3 hubs</span>
+        <span class="nav-badge mono" id="badgeStockAlerts">2 low</span>
       </button>
-      <button class="nav-btn" data-view="edits" data-roles="admin,invoicing">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <button type="button" class="nav-btn" data-view="edits" data-roles="admin,invoicing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>Edit Requests</span>
         <span class="nav-badge mono" id="badgeEdits">2 open</span>
       </button>
-      <hr class="nav-divider" />
-      <button class="nav-btn" data-view="audit" data-roles="admin">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <hr class="nav-divider" id="auditDivider" />
+      <button type="button" class="nav-btn" data-view="audit" data-roles="admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <span>Activity Log &amp; Rollback</span>
-        <span class="nav-badge mono">Admin</span>
+        <span class="nav-badge mono" id="badgeAudit">Admin</span>
       </button>
     </nav>
 
     <div class="sidebar-footer">
-      <div style="color:#e2e8f0;font-weight:500;">Production Lineage</div>
-      <div>100% brand-scrubbed preview of the 6 core operational modules from a 16-screen, $800K+/yr, 4,200+ order multi-warehouse B2B ERP (14 custom MySQL tables, 4 roles).</div>
+      <div style="color:#f1f5f9;font-weight:600;">Production Lineage</div>
+      <div>Brand-scrubbed 6-module mirror of a 17-module wholesale ERP ($805K+/yr, 4,200+ orders/yr, 14 custom MySQL tables, 4 roles).</div>
+      <div class="mono" style="padding-top:3px;">Built by Joshua Pili</div>
     </div>
   </aside>
 
@@ -432,43 +630,80 @@
       <div class="topbar-left">
         <h1 class="page-title" id="topbarTitle">Orders &amp; Billing Ledger</h1>
         <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="searchBox" class="search-input" type="search" placeholder="Search orders, serials, clients..." />
+          <label class="sr-only" for="searchBox">Filter active ERP module records</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchBox" class="search-input" type="search" aria-label="Filter active module records" placeholder="Filter orders, serials, clients, hubs..." />
         </div>
       </div>
       <div class="topbar-actions">
-        <button class="btn" id="btnExportCsv">Export Excel (.CSV)</button>
-        <button class="btn" id="btnPrintPdf">Export / Print PDF</button>
+        <button type="button" class="btn" id="btnExportCsv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="btnExportCsvLabel">Export View (.CSV)</span>
+        </button>
+        <button type="button" class="btn" id="btnPrintPdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / PDF</span>
+        </button>
         <span class="pill pill-blue mono">Single-Tenant · 0 Client PII</span>
       </div>
     </header>
 
     <div class="content">
-      <div class="metric-strip tnum">
+      <!-- Financial KPI Strip (Admin, Accounting, Invoicing) -->
+      <div class="metric-strip tnum" id="financialKpiStrip" aria-label="Order-to-cash financial metrics">
         <div class="metric-cell">
           <div class="metric-k">Annualized Order Volume</div>
           <div class="metric-v">$812,400</div>
-          <div class="metric-s">4,280+ orders tracked cleanly</div>
+          <div class="metric-s">4,280+ orders tracked</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k">Collected / Paid Orders</div>
           <div class="metric-v" style="color:var(--emerald);" id="kpiPaid">$52,850</div>
-          <div class="metric-s">Matched to check / transfer ref</div>
+          <div class="metric-s">Matched to check / wire ref</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-k">Overdue Receivables (30 to 90d+)</div>
+          <div class="metric-k">Pending / Open A/R</div>
+          <div class="metric-v" style="color:var(--accent);" id="kpiPending">$11,850</div>
+          <div class="metric-s">Current (0-30d) open terms</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Overdue Receivables (31-90d+)</div>
           <div class="metric-v" style="color:var(--rose);" id="kpiOverdue">$18,420</div>
           <div class="metric-s">Auto-aged across SOA buckets</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k">Invoice Booklets Active</div>
-          <div class="metric-v" id="kpiBooklets">14 / 20</div>
+          <div class="metric-v" id="kpiBooklets">18 / 22</div>
           <div class="metric-s">SI · CR · DR serial audit</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k">Pending Edit Approvals</div>
           <div class="metric-v" style="color:var(--amber);" id="kpiEdits">2</div>
-          <div class="metric-s">Immutable JSON rollback log</div>
+          <div class="metric-s">Reversible JSON rollback log</div>
+        </div>
+      </div>
+
+      <!-- Warehouse KPI Strip (Inventory role only - zero financial leakage) -->
+      <div class="metric-strip cols-4 tnum hidden-strip" id="inventoryKpiStrip" aria-label="Warehouse inventory metrics">
+        <div class="metric-cell">
+          <div class="metric-k">Active SKUs Tracked</div>
+          <div class="metric-v" id="kpiSkuCount">4</div>
+          <div class="metric-s">Multi-supplier wholesale catalog</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Total Units on Hand</div>
+          <div class="metric-v" style="color:var(--accent);" id="kpiTotalUnits">911</div>
+          <div class="metric-s">Combined across Hubs A, B &amp; C</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Low / Reorder Alerts</div>
+          <div class="metric-v" style="color:var(--rose);" id="kpiLowStock">2</div>
+          <div class="metric-s">Below hub safety thresholds</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-k">Active Distribution Hubs</div>
+          <div class="metric-v" style="color:var(--emerald);">3 Hubs</div>
+          <div class="metric-s">Hub A Central · Hub B · Hub C</div>
         </div>
       </div>
 
@@ -477,12 +712,14 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Create Client Order &amp; Auto-Assign Next Invoice Serial</div>
-              <div class="panel-sub">Allocates the next sequential invoice serial from active booklet inventory and prevents duplicate numbers.</div>
+              <h2 class="panel-title">Create Client Order &amp; Auto-Assign Next Invoice Serial</h2>
+              <div class="panel-sub">Allocates the next sequential invoice serial from active booklet stock and prevents duplicate or out-of-range numbers.</div>
             </div>
           </div>
           <div class="panel-body">
-            <div class="form-row">
+            <div id="orderRoleNotice"></div>
+            <div id="orderFormError" class="callout callout-error" role="alert" style="display:none;"></div>
+            <div class="form-row" id="orderCreateForm">
               <div class="field">
                 <label for="newClient">Client Account</label>
                 <select id="newClient">
@@ -490,6 +727,7 @@
                   <option>Great Lakes Electrical Co.</option>
                   <option>Summit Builders &amp; Hardware</option>
                   <option>Northcoast Plumbing Wholesale</option>
+                  <option>Heartland Industrial Parts</option>
                 </select>
               </div>
               <div class="field">
@@ -501,22 +739,22 @@
                 </select>
               </div>
               <div class="field">
-                <label for="newAmount">Order Amount (USD)</label>
-                <input id="newAmount" type="number" value="4850" min="100" step="50" />
+                <label for="newAmount">Order Amount (USD, $1 to $500,000)</label>
+                <input id="newAmount" type="number" value="4850" min="1" max="500000" step="0.01" />
               </div>
               <div>
-                <button class="btn btn-primary" style="width:100%;justify-content:center;" id="btnAddOrder">Create Order + Allocate Serial</button>
+                <button type="button" class="btn btn-primary" style="width:100%;" id="btnAddOrder">Create Order + Allocate Serial</button>
               </div>
             </div>
 
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
-              <div class="seg-bar" id="orderFilterBar">
-                <button class="seg-btn active" data-f="all">All Orders</button>
-                <button class="seg-btn" data-f="Paid">Paid</button>
-                <button class="seg-btn" data-f="Pending">Pending / Unpaid</button>
-                <button class="seg-btn" data-f="Overdue">Overdue</button>
+              <div class="seg-bar" id="orderFilterBar" role="group" aria-label="Filter orders by payment status">
+                <button type="button" class="seg-btn active" data-f="all" aria-pressed="true">All Orders</button>
+                <button type="button" class="seg-btn" data-f="Paid" aria-pressed="false">Paid</button>
+                <button type="button" class="seg-btn" data-f="Pending" aria-pressed="false">Pending / Unpaid</button>
+                <button type="button" class="seg-btn" data-f="Overdue" aria-pressed="false">Overdue</button>
               </div>
-              <span class="panel-sub">Click <strong>Mark Paid</strong> on any unpaid order to recalculate Receivables &amp; Audit Log live.</span>
+              <span class="panel-sub print-hide" id="orderActionHint">Accounting &amp; Admin can click <strong>Mark Paid</strong> to reconcile A/R and write a rollback snapshot.</span>
             </div>
 
             <div class="table-wrap">
@@ -530,7 +768,7 @@
                     <th>Amount</th>
                     <th>Payment &amp; Terms</th>
                     <th>Status</th>
-                    <th>Action</th>
+                    <th class="col-action">Action</th>
                   </tr>
                 </thead>
                 <tbody id="ordersTbody" class="tnum"></tbody>
@@ -545,10 +783,18 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Physical Invoice Booklet Stock &amp; Serial Consumption Tracker</div>
-              <div class="panel-sub">Tracks booklet types (Sales Invoice, Collection Receipt, Delivery Receipt), used serials, voided leaves, and reorder thresholds.</div>
+              <h2 class="panel-title">Physical Invoice Booklet Stock &amp; Serial Consumption Tracker</h2>
+              <div class="panel-sub">Tracks Sales Invoice (SI), Collection Receipt (CR), and Delivery Receipt (DR) serial ranges, active leaves, and reorder capacity.</div>
             </div>
-            <button class="btn btn-primary" id="btnIssueBooklet">Register New 50-Leaf Booklet</button>
+            <div class="inline-controls">
+              <label class="sr-only" for="registerBookletType">Select booklet type to register</label>
+              <select id="registerBookletType" class="inline-select">
+                <option value="SI">Sales Invoice (SI) +50 leaves</option>
+                <option value="CR">Collection Receipt (CR) +50 leaves</option>
+                <option value="DR">Delivery Receipt (DR) +50 leaves</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="btnIssueBooklet">Register New 50-Leaf Booklet</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
@@ -574,20 +820,20 @@
           <div class="panel">
             <div class="panel-header">
               <div>
-                <div class="panel-title">Client Statement of Account (SOA) &amp; 30/60/90+ Overdue Aging</div>
-                <div class="panel-sub">Real-time delinquency tracking with post-dated check (PDC) bank maturity reconciliation.</div>
+                <h2 class="panel-title">Client Statement of Account (SOA) &amp; 31-90d+ Overdue Aging</h2>
+                <div class="panel-sub">Real-time delinquency tracking with post-dated check (PDC) preservation across all open client orders.</div>
               </div>
             </div>
             <div class="table-wrap">
-              <table>
+              <table class="soa-table">
                 <thead>
                   <tr>
                     <th>Client</th>
-                    <th>Current (0-30d)</th>
-                    <th>31-60d Overdue</th>
-                    <th>61-90d+ Overdue</th>
-                    <th>Post-Dated Check (PDC)</th>
-                    <th>Total Due</th>
+                    <th>Current<br>(0-30d)</th>
+                    <th>31-60d<br>Overdue</th>
+                    <th>61-90d+<br>Overdue</th>
+                    <th>Post-Dated<br>Check (PDC)</th>
+                    <th>Total<br>Due</th>
                   </tr>
                 </thead>
                 <tbody id="agingTbody" class="tnum"></tbody>
@@ -597,16 +843,16 @@
 
           <div class="panel">
             <div class="panel-header">
-              <div class="panel-title">Automated Payment &amp; Reconciliation Rules</div>
+              <h2 class="panel-title">Automated Payment &amp; Reconciliation Rules</h2>
             </div>
             <div class="panel-body">
               <div class="callout" style="margin-bottom:12px;">
-                Every payment clears against a specific Order ID + Invoice Serial + Bank Reference. Partial payments auto-recompute remaining 30/60/90+ SOA aging and agent commission splits without spreadsheet drift.
+                Every payment clears against a specific Order ID + Invoice Serial + Bank Reference. Open orders roll cleanly into 0-30d, 31-60d, and 61-90d+ SOA buckets without losing PDC records.
               </div>
-              <div style="display:flex;flex-direction:column;gap:8px;font-size:12.6px;">
-                <div><strong>1. Multi-Supplier Splits:</strong> Supports split fulfillment across 3 warehouses on one client order.</div>
-                <div><strong>2. 2-Tier Agent Commissions:</strong> Auto-calculates primary &amp; override payouts strictly on cleared payments.</div>
-                <div><strong>3. Instant Exports:</strong> Click <strong>Export Excel (.CSV)</strong> or <strong>Export / Print PDF</strong> in the top bar right now to test live SOA output.</div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:0.79rem;color:var(--text-secondary);">
+                <div><strong style="color:var(--text-primary);">1. Multi-Supplier Splits:</strong> Supports split fulfillment across 3 distribution hubs on one client order.</div>
+                <div><strong style="color:var(--text-primary);">2. 2-Tier Agent Commissions:</strong> Auto-calculates primary &amp; override payouts strictly on cleared payments.</div>
+                <div><strong style="color:var(--text-primary);">3. Context-Aware Exports:</strong> Click <strong>Export View (.CSV)</strong> or <strong>Print / PDF</strong> in the top bar to export this live SOA aging table safely.</div>
               </div>
             </div>
           </div>
@@ -618,8 +864,8 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Multi-Warehouse Inventory &amp; Supplier Allocation</div>
-              <div class="panel-sub">Live SKU balances across 3 distribution hubs with automated low-stock alerts.</div>
+              <h2 class="panel-title">Multi-Warehouse Inventory &amp; Supplier Allocation</h2>
+              <div class="panel-sub">Live SKU balances across 3 distribution hubs. Inventory &amp; Admin roles can restock or rebalance Hub A to Hub B with rollback logging.</div>
             </div>
           </div>
           <div class="table-wrap">
@@ -633,14 +879,10 @@
                   <th>Hub C (South)</th>
                   <th>Supplier</th>
                   <th>Stock State</th>
+                  <th class="col-action">Warehouse Actions</th>
                 </tr>
               </thead>
-              <tbody class="tnum">
-                <tr><td class="mono">SKU-4012</td><td><strong>Industrial Steel Conduit 2" (Bundle/10)</strong></td><td>142</td><td>68</td><td>34</td><td>Midwest Steel Supply</td><td><span class="pill pill-paid">Healthy</span></td></tr>
-                <tr><td class="mono">SKU-4088</td><td><strong>Heavy-Duty Breaker Panel 200A</strong></td><td>12</td><td>4</td><td>2</td><td>Vanguard Electrical</td><td><span class="pill pill-warn">Low Stock</span></td></tr>
-                <tr><td class="mono">SKU-5104</td><td><strong>Commercial Copper Coupling Kit</strong></td><td>310</td><td>195</td><td>140</td><td>Northern Brass Mfg.</td><td><span class="pill pill-paid">Healthy</span></td></tr>
-                <tr><td class="mono">SKU-6220</td><td><strong>Hydraulic Pressure Valve 3000 PSI</strong></td><td>3</td><td>0</td><td>1</td><td>Precision Flow Corp.</td><td><span class="pill pill-overdue">Reorder Now</span></td></tr>
-              </tbody>
+              <tbody id="inventoryTbody" class="tnum"></tbody>
             </table>
           </div>
         </div>
@@ -651,8 +893,8 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Controlled Edit Request Queue (Prevents Silent Invoice Tampering)</div>
-              <div class="panel-sub">Non-admin staff cannot overwrite issued invoices; every change requires administrator approval with full before/after JSON snapshot.</div>
+              <h2 class="panel-title">Controlled Edit Request Queue (Prevents Silent Invoice Tampering)</h2>
+              <div class="panel-sub">Non-admin staff cannot overwrite issued invoices; Admin approval applies the live change and writes a reversible before/after JSON snapshot.</div>
             </div>
           </div>
           <div class="table-wrap">
@@ -662,9 +904,9 @@
                   <th>Req ID</th>
                   <th>Target Order</th>
                   <th>Requested By</th>
-                  <th>Proposed Change (Before -> After)</th>
+                  <th>Proposed Change (Before to After)</th>
                   <th>Status</th>
-                  <th>Action</th>
+                  <th class="col-action">Admin Decision</th>
                 </tr>
               </thead>
               <tbody id="editsTbody"></tbody>
@@ -678,8 +920,8 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Immutable Activity Log &amp; JSON Rollback History (Admin Only)</div>
-              <div class="panel-sub">Every order creation, serial allocation, payment reconciliation, and edit approval is timestamped with actor + payload.</div>
+              <h2 class="panel-title">Immutable Activity Log &amp; JSON Rollback History (Admin Only)</h2>
+              <div class="panel-sub">Every order creation, serial allocation, payment reconciliation, stock update, and edit decision stores structured before/after snapshots for 1-click rollback.</div>
             </div>
           </div>
           <div class="table-wrap">
@@ -689,10 +931,11 @@
                   <th>Timestamp</th>
                   <th>Actor &amp; Role</th>
                   <th>Action</th>
-                  <th>Payload Snapshot</th>
+                  <th>Before / After Snapshot</th>
+                  <th class="col-action">Rollback</th>
                 </tr>
               </thead>
-              <tbody id="auditTbody" class="mono" style="font-size:11.8px;"></tbody>
+              <tbody id="auditTbody" class="mono" style="font-size: 0.75rem;"></tbody>
             </table>
           </div>
         </div>
@@ -704,187 +947,864 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+function escapeHtml(val) {
+  return String(val == null ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function nowTimestamp() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${y}-${m}-${day} ${hh}:${mm}`;
+}
+
+function formatOffsetDate(daysAhead) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysAhead);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${months[d.getMonth()]} ${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function pastTimestamp(hoursAgo) {
+  const d = new Date(Date.now() - hoursAgo * 3600 * 1000);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${y}-${m}-${day} ${hh}:${mm}`;
+}
+
+const PDC_MATURITY = formatOffsetDate(6);
+
 const erp = {
   role: 'admin',
   view: 'orders',
   filter: 'all',
   nextOrderNum: 4287,
+  nextAuditNum: 104,
   orders: [
     { id: 'ORD-4286', serial: 'SI #10458', booklet: 'SI', client: 'Apex Mechanical Supply', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 14200, payment: 'Wire Ref #88412 · Net 30', status: 'Paid', days: 8 },
-    { id: 'ORD-4285', serial: 'SI #10457', booklet: 'SI', client: 'Great Lakes Electrical Co.', agent: 'J. Morales', hub: 'Hub B (North)', amount: 11850, payment: 'PDC #048192 (Matures Dec 08)', status: 'Pending', days: 22 },
-    { id: 'ORD-4284', serial: 'SI #10456', booklet: 'SI', client: 'Summit Builders & Hardware', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 12640, payment: 'Unpaid · 48 days past due', status: 'Overdue', days: 48 },
+    { id: 'ORD-4285', serial: 'SI #10457', booklet: 'SI', client: 'Great Lakes Electrical Co.', agent: 'J. Morales', hub: 'Hub B (North)', amount: 11850, payment: `PDC #048192 (Matures ${PDC_MATURITY})`, status: 'Pending', days: 22 },
+    { id: 'ORD-4284', serial: 'SI #10456', booklet: 'SI', client: 'Summit Builders & Hardware', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 12640, payment: 'Unpaid · Net 30 (48d past due)', status: 'Overdue', days: 48 },
     { id: 'ORD-4283', serial: 'CR #08214', booklet: 'CR', client: 'Northcoast Plumbing Wholesale', agent: 'A. Reyes', hub: 'Hub C (South)', amount: 21400, payment: 'ACH Settled · Full', status: 'Paid', days: 12 },
-    { id: 'ORD-4282', serial: 'SI #10455', booklet: 'SI', client: 'Heartland Industrial Parts', agent: 'J. Morales', hub: 'Hub B (North)', amount: 5780, payment: 'Unpaid · 74 days past due', status: 'Overdue', days: 74 },
+    { id: 'ORD-4282', serial: 'SI #10455', booklet: 'SI', client: 'Heartland Industrial Parts', agent: 'J. Morales', hub: 'Hub B (North)', amount: 5780, payment: 'Unpaid · Net 30 (74d past due)', status: 'Overdue', days: 74 },
     { id: 'ORD-4281', serial: 'DR #05119', booklet: 'DR', client: 'Apex Mechanical Supply', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 17250, payment: 'ACH Settled · Full', status: 'Paid', days: 15 }
   ],
   booklets: [
-    { type: 'Sales Invoice (SI)', range: '10001 - 10600 (12 booklets)', used: 9, total: 12, next: 10459, voided: '10412, 10441', pct: 76 },
-    { type: 'Collection Receipt (CR)', range: '08001 - 08300 (6 booklets)', used: 4, total: 6, next: 8215, voided: '08190', pct: 71 },
-    { type: 'Delivery Receipt (DR)', range: '05001 - 05200 (4 booklets)', used: 2, total: 4, next: 5120, voided: 'None', pct: 59 }
+    { code: 'SI', type: 'Sales Invoice (SI)', startSerial: 10001, total: 12, leavesPerBooklet: 50, leavesUsed: 458, voided: '10412, 10441' },
+    { code: 'CR', type: 'Collection Receipt (CR)', startSerial: 8001, total: 6, leavesPerBooklet: 50, leavesUsed: 214, voided: '08190' },
+    { code: 'DR', type: 'Delivery Receipt (DR)', startSerial: 5001, total: 4, leavesPerBooklet: 50, leavesUsed: 119, voided: 'None' }
+  ],
+  inventory: [
+    { sku: 'SKU-4012', name: 'Industrial Steel Conduit 2" (Bundle/10)', hubA: 142, hubB: 68, hubC: 34, reorderAt: 40, supplier: 'Midwest Steel Supply' },
+    { sku: 'SKU-4088', name: 'Heavy-Duty Breaker Panel 200A', hubA: 12, hubB: 4, hubC: 2, reorderAt: 25, supplier: 'Vanguard Electrical' },
+    { sku: 'SKU-5104', name: 'Commercial Copper Coupling Kit', hubA: 310, hubB: 195, hubC: 140, reorderAt: 80, supplier: 'Northern Brass Mfg.' },
+    { sku: 'SKU-6220', name: 'Hydraulic Pressure Valve 3000 PSI', hubA: 3, hubB: 0, hubC: 1, reorderAt: 15, supplier: 'Precision Flow Corp.' }
   ],
   edits: [
-    { id: 'REQ-192', order: 'ORD-4285', user: 'C. Mendoza (Invoicing)', diff: 'Delivery hub: Hub B -> Hub A (stock rebalance)', status: 'Pending' },
-    { id: 'REQ-191', order: 'ORD-4284', user: 'R. Alvarez (Accounting)', diff: 'Terms: Net 30 -> Net 45 (credit hold review)', status: 'Pending' }
+    {
+      id: 'REQ-192',
+      order: 'ORD-4285',
+      user: 'C. Mendoza (Invoicing)',
+      field: 'hub',
+      beforeVal: 'Hub B (North)',
+      afterVal: 'Hub A (Central)',
+      diff: 'Delivery hub: Hub B (North) to Hub A (Central) (stock rebalance)',
+      status: 'Pending'
+    },
+    {
+      id: 'REQ-191',
+      order: 'ORD-4284',
+      user: 'R. Alvarez (Accounting)',
+      field: 'payment',
+      beforeVal: 'Unpaid · Net 30 (48d past due)',
+      afterVal: 'Extended Terms · Net 45 (credit hold review)',
+      diff: 'Terms: Net 30 to Net 45 (credit hold review)',
+      status: 'Pending'
+    }
   ],
   audit: [
-    { ts: '2026-12-01 03:40', actor: 'M. Torres (Invoicing)', action: 'ORDER_CREATE', payload: '{"order":"ORD-4286","serial":"SI-10458","amount":14200}' },
-    { ts: '2026-12-01 03:18', actor: 'R. Alvarez (Accounting)', action: 'PAYMENT_RECONCILE', payload: '{"order":"ORD-4283","ref":"ACH-99210","status":"PAID"}' },
-    { ts: '2026-11-30 17:42', actor: 'Admin', action: 'BOOKLET_AUDIT', payload: '{"type":"SI","voided":"10441","next_serial":10459}' }
+    {
+      id: 'AUD-103',
+      ts: pastTimestamp(2),
+      actor: 'M. Torres (Invoicing)',
+      action: 'ORDER_CREATE',
+      targetType: 'order_create',
+      targetId: 'ORD-4286',
+      before: null,
+      after: { id: 'ORD-4286', serial: 'SI #10458', booklet: 'SI', amount: 14200 },
+      reversible: true,
+      rolledBack: false
+    },
+    {
+      id: 'AUD-102',
+      ts: pastTimestamp(4),
+      actor: 'R. Alvarez (Accounting)',
+      action: 'PAYMENT_CLEARED',
+      targetType: 'order_payment',
+      targetId: 'ORD-4283',
+      before: { status: 'Pending', payment: 'Net 30 · Awaiting ACH' },
+      after: { status: 'Paid', payment: 'ACH Settled · Full' },
+      reversible: true,
+      rolledBack: false
+    },
+    {
+      id: 'AUD-101',
+      ts: pastTimestamp(18),
+      actor: 'Admin (VP Finance)',
+      action: 'BOOKLET_AUDIT',
+      targetType: 'info',
+      targetId: 'SI',
+      before: { voided: '10412' },
+      after: { voided: '10412, 10441', next_serial: 10459 },
+      reversible: false,
+      rolledBack: false
+    }
   ]
+};
+
+const roleMeta = {
+  admin: {
+    actor: 'Admin (VP Finance)',
+    desc: 'Full access: orders, payments, booklets, warehouses, edit approvals, and JSON audit rollback.'
+  },
+  accounting: {
+    actor: 'R. Alvarez (Accounting)',
+    desc: 'Scoped to payment reconciliation, 31-90d+ SOA aging, and financial exports (order entry locked).'
+  },
+  invoicing: {
+    actor: 'M. Torres (Invoicing)',
+    desc: 'Scoped to order creation, sequential serial allocation, booklets, and edit queue (payment clearing locked).'
+  },
+  inventory: {
+    actor: 'K. Santos (Inventory)',
+    desc: 'Scoped strictly to Multi-Warehouse stock levels, restocks, hub transfers, and inventory CSV exports.'
+  }
 };
 
 const viewTitles = {
   orders: 'Orders & Billing Ledger',
   booklets: 'Invoice Stock Booklets & Serial Audit',
-  accounting: 'Payments & 30/60/90+ Overdue SOA',
+  accounting: 'Payments & 31-90d+ Overdue SOA',
   inventory: 'Multi-Warehouse Stock Allocation',
   edits: 'Controlled Edit Requests',
   audit: 'Activity Log & JSON Rollback'
 };
+
+const searchHints = {
+  orders: 'Filter orders, serials, clients, agents, hubs...',
+  booklets: 'Filter booklet types, ranges, or voided serials...',
+  accounting: 'Filter SOA clients or PDC references...',
+  inventory: 'Filter SKUs, products, suppliers, or stock state...',
+  edits: 'Filter request IDs, target orders, or changes...',
+  audit: 'Filter audit IDs, actors, actions, or JSON payloads...'
+};
+
+const hubLabels = {
+  hubA: 'Hub A',
+  hubB: 'Hub B',
+  hubC: 'Hub C'
+};
+
+function roundUsd(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+
+function fmtUsd(n) {
+  const r = roundUsd(n);
+  const isWhole = Math.abs(r - Math.round(r)) < 1e-9;
+  return '$' + r.toLocaleString('en-US', {
+    minimumFractionDigits: isWhole ? 0 : 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function fmtCsvUsd(n) {
+  const r = roundUsd(n);
+  return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(2);
+}
+
+function parseSerialNum(serialStr) {
+  const m = String(serialStr || '').match(/(\d+)\s*$/);
+  return m ? Number(m[1]) : null;
+}
+
+function appendVoidedSerial(bObj, serialNum) {
+  const padded = String(serialNum).padStart(5, '0');
+  if (!bObj.voided || bObj.voided === 'None') {
+    bObj.voided = padded;
+    return;
+  }
+  const list = bObj.voided.split(',').map(s => s.trim()).filter(Boolean);
+  if (!list.includes(padded)) {
+    list.push(padded);
+    bObj.voided = list.join(', ');
+  }
+}
+
+function captureFocusAttrs(container, attrNames) {
+  const active = document.activeElement;
+  if (!active || !container || typeof container.contains !== 'function' || !container.contains(active)) return null;
+  for (const attr of attrNames) {
+    const val = typeof active.getAttribute === 'function' ? active.getAttribute(attr) : null;
+    if (val) return `[${attr}="${val.replace(/"/g, '\\"')}"]`;
+  }
+  return null;
+}
+
+function restoreFocusAttr(container, selector) {
+  if (!selector || !container || typeof container.querySelector !== 'function') return;
+  const el = container.querySelector(selector);
+  if (el && !el.disabled && typeof el.focus === 'function') {
+    el.focus({ preventScroll: true });
+  }
+}
+
+function clearOrderFormError() {
+  const errBox = document.getElementById('orderFormError');
+  const amtInput = document.getElementById('newAmount');
+  if (errBox) {
+    errBox.textContent = '';
+    errBox.style.display = 'none';
+  }
+  if (amtInput) amtInput.classList.remove('input-error');
+}
+
+function bookletStats(b) {
+  const capacity = b.total * b.leavesPerBooklet;
+  const endSerial = b.startSerial + capacity - 1;
+  const nextSerial = b.startSerial + b.leavesUsed;
+  const usedBooklets = Math.min(b.total, Math.ceil(b.leavesUsed / b.leavesPerBooklet));
+  const pct = capacity > 0 ? Math.min(100, Math.round((b.leavesUsed / capacity) * 100)) : 100;
+  const remaining = Math.max(0, capacity - b.leavesUsed);
+  const range = `${String(b.startSerial).padStart(5, '0')} - ${String(endSerial).padStart(5, '0')} (${b.total} booklets)`;
+  return { capacity, endSerial, nextSerial, usedBooklets, pct, remaining, range };
+}
+
+function skuState(item) {
+  const total = item.hubA + item.hubB + item.hubC;
+  if (total <= Math.floor(item.reorderAt * 0.4)) return { label: 'Reorder Now', cls: 'pill-overdue', alert: true, total };
+  if (total < item.reorderAt) return { label: 'Low Stock', cls: 'pill-warn', alert: true, total };
+  return { label: 'Healthy', cls: 'pill-paid', alert: false, total };
+}
 
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove('show'), 2500);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2900);
 }
 
-function logAudit(action, payload) {
-  erp.audit.unshift({
-    ts: 'Just now',
-    actor: document.getElementById('roleSelect').value.toUpperCase(),
+function logAudit({ action, targetType, targetId, before, after, reversible }) {
+  const entry = {
+    id: `AUD-${erp.nextAuditNum++}`,
+    ts: nowTimestamp(),
+    actor: roleMeta[erp.role].actor,
     action,
-    payload: JSON.stringify(payload)
-  });
+    targetType,
+    targetId,
+    before: before ? JSON.parse(JSON.stringify(before)) : null,
+    after: after ? JSON.parse(JSON.stringify(after)) : null,
+    reversible: Boolean(reversible),
+    rolledBack: false
+  };
+  erp.audit.unshift(entry);
   renderAudit();
+  return entry;
 }
 
-function fmtUsd(n) { return '$' + Number(n).toLocaleString('en-US'); }
-
-function recomputeKpis() {
-  const paid = erp.orders.filter(o => o.status === 'Paid').reduce((a, b) => a + b.amount, 0);
-  const overdue = erp.orders.filter(o => o.status === 'Overdue').reduce((a, b) => a + b.amount, 0);
-  const openEdits = erp.edits.filter(e => e.status === 'Pending').length;
-  const usedB = erp.booklets.reduce((a, b) => a + b.used, 0);
-  const totB = erp.booklets.reduce((a, b) => a + b.total, 0);
-  document.getElementById('kpiPaid').textContent = fmtUsd(paid);
-  document.getElementById('kpiOverdue').textContent = fmtUsd(overdue);
-  document.getElementById('kpiBooklets').textContent = `${usedB} / ${totB}`;
-  document.getElementById('kpiEdits').textContent = openEdits;
-  document.getElementById('badgeOrders').textContent = erp.orders.length;
-  document.getElementById('badgeOverdue').textContent = `${erp.orders.filter(o => o.status === 'Overdue').length} due`;
-  document.getElementById('badgeEdits').textContent = `${openEdits} open`;
-}
-
-function renderOrders() {
-  const q = document.getElementById('searchBox').value.trim().toLowerCase();
-  const rows = erp.orders.filter(o => {
-    if (erp.filter !== 'all' && o.status !== erp.filter) return false;
-    if (q && !(o.id + o.serial + o.client + o.agent + o.hub).toLowerCase().includes(q)) return false;
-    return true;
-  });
-  document.getElementById('ordersTbody').innerHTML = rows.map(o => {
-    const cls = o.status === 'Paid' ? 'pill-paid' : o.status === 'Overdue' ? 'pill-overdue' : 'pill-warn';
-    const act = o.status === 'Paid'
-      ? '<span style="color:var(--text-muted);font-size:12px;">Reconciled</span>'
-      : `<button class="btn btn-emerald" data-pay="${o.id}">Mark Paid</button>`;
-    return `<tr>
-      <td class="mono"><strong>${o.id}</strong></td>
-      <td class="mono">${o.serial}</td>
-      <td><strong>${o.client}</strong><div class="panel-sub">Agent: ${o.agent}</div></td>
-      <td>${o.hub}</td>
-      <td class="mono"><strong>${fmtUsd(o.amount)}</strong></td>
-      <td style="color:var(--text-secondary);">${o.payment}</td>
-      <td><span class="pill ${cls}">${o.status}</span></td>
-      <td>${act}</td>
-    </tr>`;
-  }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:20px;">No matching orders.</td></tr>';
-
-  document.querySelectorAll('button[data-pay]').forEach(btn => {
-    btn.onclick = () => {
-      const ord = erp.orders.find(x => x.id === btn.dataset.pay);
-      if (ord) {
-        ord.status = 'Paid';
-        ord.payment = 'Cleared · Manual Reconciliation';
-        logAudit('PAYMENT_CLEARED', { order: ord.id, serial: ord.serial, amount: ord.amount });
-        recomputeKpis(); renderOrders(); renderAging();
-        toast(`${ord.id} (${ord.serial}) marked Paid - receivables updated.`);
-      }
-    };
-  });
-}
-
-function renderBooklets() {
-  document.getElementById('bookletsTbody').innerHTML = erp.booklets.map(b => `<tr>
-    <td><strong>${b.type}</strong></td>
-    <td class="mono">${b.range}</td>
-    <td><strong>${b.used}</strong> / ${b.total} booklets</td>
-    <td class="mono" style="color:var(--accent);font-weight:600;">#${String(b.next).padStart(5, '0')}</td>
-    <td class="mono" style="color:var(--text-secondary);">${b.voided}</td>
-    <td style="min-width:140px;">
-      <div style="display:flex;justify-content:space-between;font-size:11.5px;"><span>${b.pct}% used</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%;"></div></div>
-    </td>
-  </tr>`).join('');
-}
-
-function renderAging() {
+function getAgingRows() {
   const byClient = {};
   erp.orders.forEach(o => {
     if (o.status === 'Paid') return;
-    if (!byClient[o.client]) byClient[o.client] = { c30: 0, c60: 0, c90: 0, pdc: o.payment.includes('PDC') ? o.payment : 'None on file' };
-    if (o.days <= 30) byClient[o.client].c30 += o.amount;
-    else if (o.days <= 60) byClient[o.client].c60 += o.amount;
-    else byClient[o.client].c90 += o.amount;
+    if (!byClient[o.client]) {
+      byClient[o.client] = { client: o.client, c30: 0, c60: 0, c90: 0, pdcs: [] };
+    }
+    if (o.days <= 30) byClient[o.client].c30 = roundUsd(byClient[o.client].c30 + o.amount);
+    else if (o.days <= 60) byClient[o.client].c60 = roundUsd(byClient[o.client].c60 + o.amount);
+    else byClient[o.client].c90 = roundUsd(byClient[o.client].c90 + o.amount);
+    if (o.payment.includes('PDC') && !byClient[o.client].pdcs.includes(o.payment)) {
+      byClient[o.client].pdcs.push(o.payment);
+    }
   });
-  const keys = Object.keys(byClient);
-  document.getElementById('agingTbody').innerHTML = keys.map(k => {
-    const a = byClient[k];
-    const tot = a.c30 + a.c60 + a.c90;
+  return Object.values(byClient).map(r => ({
+    ...r,
+    pdcText: r.pdcs.length ? r.pdcs.join(' · ') : 'None on file',
+    total: roundUsd(r.c30 + r.c60 + r.c90)
+  }));
+}
+
+function recomputeKpis() {
+  const paid = roundUsd(erp.orders.filter(o => o.status === 'Paid').reduce((a, b) => roundUsd(a + b.amount), 0));
+  const pending = roundUsd(erp.orders.filter(o => o.status === 'Pending').reduce((a, b) => roundUsd(a + b.amount), 0));
+  const overdue = roundUsd(erp.orders.filter(o => o.status === 'Overdue').reduce((a, b) => roundUsd(a + b.amount), 0));
+  const openEdits = erp.edits.filter(e => e.status === 'Pending').length;
+  const usedB = erp.booklets.reduce((a, b) => a + bookletStats(b).usedBooklets, 0);
+  const totB = erp.booklets.reduce((a, b) => a + b.total, 0);
+
+  document.getElementById('kpiPaid').textContent = fmtUsd(paid);
+  document.getElementById('kpiPending').textContent = fmtUsd(pending);
+  document.getElementById('kpiOverdue').textContent = fmtUsd(overdue);
+  document.getElementById('kpiBooklets').textContent = `${usedB} / ${totB}`;
+  document.getElementById('kpiEdits').textContent = openEdits;
+
+  document.getElementById('badgeOrders').textContent = erp.orders.length;
+  document.getElementById('badgeOverdue').textContent = `${erp.orders.filter(o => o.status === 'Overdue').length} due`;
+  document.getElementById('badgeEdits').textContent = `${openEdits} open`;
+
+  const totalUnits = erp.inventory.reduce((acc, s) => acc + s.hubA + s.hubB + s.hubC, 0);
+  const lowAlerts = erp.inventory.filter(s => skuState(s).alert).length;
+  document.getElementById('kpiSkuCount').textContent = erp.inventory.length;
+  document.getElementById('kpiTotalUnits').textContent = totalUnits.toLocaleString('en-US');
+  document.getElementById('kpiLowStock').textContent = lowAlerts;
+  document.getElementById('badgeStockAlerts').textContent = lowAlerts > 0 ? `${lowAlerts} low` : '3 hubs';
+}
+
+function getSearchQuery() {
+  return document.getElementById('searchBox').value.trim().toLowerCase();
+}
+
+function getFilteredOrders(q = getSearchQuery()) {
+  return erp.orders.filter(o => {
+    if (erp.filter !== 'all' && o.status !== erp.filter) return false;
+    if (q) {
+      const hay = `${o.id} ${o.serial} ${o.client} ${o.agent} ${o.hub} ${o.payment} ${o.status}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function getFilteredBooklets(q = getSearchQuery()) {
+  return erp.booklets.filter(b => {
+    if (!q) return true;
+    const s = bookletStats(b);
+    return `${b.type} ${b.code} ${s.range} ${b.voided} ${s.nextSerial}`.toLowerCase().includes(q);
+  });
+}
+
+function getFilteredAging(q = getSearchQuery()) {
+  return getAgingRows().filter(r => !q || `${r.client} ${r.pdcText}`.toLowerCase().includes(q));
+}
+
+function getFilteredInventory(q = getSearchQuery()) {
+  return erp.inventory.filter(s => {
+    if (!q) return true;
+    const st = skuState(s);
+    return `${s.sku} ${s.name} ${s.supplier} ${st.label}`.toLowerCase().includes(q);
+  });
+}
+
+function getFilteredEdits(q = getSearchQuery()) {
+  return erp.edits.filter(e => !q || `${e.id} ${e.order} ${e.user} ${e.diff} ${e.status}`.toLowerCase().includes(q));
+}
+
+function getFilteredAudit(q = getSearchQuery()) {
+  return erp.audit.filter(a => {
+    if (!q) return true;
+    const snap = `${JSON.stringify(a.before)} ${JSON.stringify(a.after)}`;
+    return `${a.id} ${a.ts} ${a.actor} ${a.action} ${snap}`.toLowerCase().includes(q);
+  });
+}
+
+function getEntryEntityKeys(entry) {
+  const keys = [];
+  if (entry.targetType === 'order_create' || entry.targetType === 'order_payment') {
+    keys.push(`order:${entry.targetId}`);
+  } else if (entry.targetType === 'booklet_register') {
+    keys.push(`booklet:${entry.targetId}`);
+  } else if (entry.targetType === 'inventory_stock') {
+    keys.push(`sku:${entry.targetId}`);
+  } else if (entry.targetType === 'edit_decision') {
+    keys.push(`edit:${entry.targetId}`);
+    const orderId = (entry.after && entry.after.order) || (entry.before && entry.before.order);
+    if (orderId) keys.push(`order:${orderId}`);
+  }
+  return keys;
+}
+
+function getRollbackBlocker(entry) {
+  if (!entry || !entry.reversible || entry.rolledBack) return 'Not reversible';
+  const idx = erp.audit.indexOf(entry);
+  if (idx === -1) return 'Audit entry not found';
+
+  // Per-entity LIFO check: any newer non-rolled-back reversible entry touching same entity blocks this one
+  const entryKeys = getEntryEntityKeys(entry);
+  for (let i = 0; i < idx; i++) {
+    const newer = erp.audit[i];
+    if (!newer.reversible || newer.rolledBack) continue;
+    const newerKeys = getEntryEntityKeys(newer);
+    if (entryKeys.some(k => newerKeys.includes(k))) {
+      return `Roll back newer entry ${newer.id} on this record first`;
+    }
+  }
+
+  // Target existence & capacity dependency checks
+  if (entry.targetType === 'order_create') {
+    if (!erp.orders.some(o => o.id === entry.targetId)) {
+      return 'Cannot roll back: target order no longer exists';
+    }
+  } else if (entry.targetType === 'order_payment') {
+    if (!erp.orders.some(o => o.id === entry.targetId)) {
+      return 'Cannot roll back: target order no longer exists';
+    }
+  } else if (entry.targetType === 'booklet_register') {
+    const bObj = erp.booklets.find(b => b.code === entry.targetId);
+    if (!bObj || !entry.before) return 'Cannot roll back: booklet record unavailable';
+    const prevCapacity = entry.before.total * bObj.leavesPerBooklet;
+    if (bObj.leavesUsed > prevCapacity) {
+      return 'Cannot remove booklet: allocated serials depend on this batch';
+    }
+  } else if (entry.targetType === 'edit_decision') {
+    if (entry.action === 'EDIT_APPROVED' && entry.before && entry.before.order) {
+      if (!erp.orders.some(o => o.id === entry.before.order)) {
+        return 'Cannot roll back: target order no longer exists';
+      }
+    }
+  }
+  return null;
+}
+
+function renderOrders() {
+  const canCreate = erp.role === 'admin' || erp.role === 'invoicing';
+  const canMarkPaid = erp.role === 'admin' || erp.role === 'accounting';
+
+  const createForm = document.getElementById('orderCreateForm');
+  const roleNotice = document.getElementById('orderRoleNotice');
+  if (canCreate) {
+    createForm.style.display = 'grid';
+    roleNotice.innerHTML = '';
+  } else {
+    createForm.style.display = 'none';
+    roleNotice.innerHTML = '<div class="callout callout-warn"><strong>Read-Only Order Entry (Accounting Role):</strong> Order creation and serial allocation are reserved for Invoicing and Admin roles. Use <strong>Mark Paid</strong> below to reconcile open receivables.</div>';
+  }
+
+  document.getElementById('orderActionHint').innerHTML = canMarkPaid
+    ? 'Click <strong>Mark Paid</strong> on any unpaid order to reconcile A/R and write a rollback snapshot.'
+    : 'Payment clearing is locked for Invoicing; switch to Accounting or Admin to click <strong>Mark Paid</strong>.';
+
+  const tbody = document.getElementById('ordersTbody');
+  const prevFocus = captureFocusAttrs(tbody, ['data-pay']);
+  const rows = getFilteredOrders();
+  tbody.innerHTML = rows.map(o => {
+    const cls = o.status === 'Paid' ? 'pill-paid' : o.status === 'Overdue' ? 'pill-overdue' : 'pill-warn';
+    let act;
+    if (o.status === 'Paid') {
+      act = '<span style="color:var(--text-muted);font-size:0.75rem;">Reconciled</span>';
+    } else if (canMarkPaid) {
+      act = `<button type="button" class="btn btn-sm btn-emerald" data-pay="${escapeHtml(o.id)}">Mark Paid</button>`;
+    } else {
+      act = '<button type="button" class="btn btn-sm btn-emerald" disabled title="Accounting or Admin role required to reconcile payments">Mark Paid</button>';
+    }
     return `<tr>
-      <td><strong>${k}</strong></td>
-      <td class="mono">${fmtUsd(a.c30)}</td>
-      <td class="mono" style="color:${a.c60 ? 'var(--amber)' : 'inherit'};">${fmtUsd(a.c60)}</td>
-      <td class="mono" style="color:${a.c90 ? 'var(--rose)' : 'inherit'};font-weight:${a.c90 ? 600 : 400};">${fmtUsd(a.c90)}</td>
-      <td>${a.pdc}</td>
-      <td class="mono"><strong>${fmtUsd(tot)}</strong></td>
+      <td class="mono"><strong>${escapeHtml(o.id)}</strong></td>
+      <td class="mono">${escapeHtml(o.serial)}</td>
+      <td><strong>${escapeHtml(o.client)}</strong><div class="panel-sub">Agent: ${escapeHtml(o.agent)}</div></td>
+      <td>${escapeHtml(o.hub)}</td>
+      <td class="mono"><strong>${fmtUsd(o.amount)}</strong></td>
+      <td style="color:var(--text-secondary);">${escapeHtml(o.payment)}</td>
+      <td><span class="pill ${cls}">${escapeHtml(o.status)}</span></td>
+      <td class="col-action">${act}</td>
     </tr>`;
-  }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--emerald);padding:20px;font-weight:500;">All open receivables reconciled - $0 overdue!</td></tr>';
+  }).join('') || '<tr><td colspan="8" class="empty-state">No matching orders found. Clear your search or status filter.</td></tr>';
+
+  document.querySelectorAll('button[data-pay]').forEach(btn => {
+    btn.onclick = () => {
+      if (erp.role !== 'admin' && erp.role !== 'accounting') return;
+      const ord = erp.orders.find(x => x.id === btn.dataset.pay);
+      if (!ord || ord.status === 'Paid') return;
+      const before = { status: ord.status, payment: ord.payment };
+      ord.status = 'Paid';
+      ord.payment = `Cleared · Bank Ref #${Math.floor(40000 + Math.random() * 50000)}`;
+      logAudit({
+        action: 'PAYMENT_CLEARED',
+        targetType: 'order_payment',
+        targetId: ord.id,
+        before,
+        after: { status: ord.status, payment: ord.payment, amount: ord.amount },
+        reversible: true
+      });
+      recomputeKpis();
+      renderOrders();
+      renderAging();
+      renderEdits();
+      toast(`${ord.id} (${ord.serial}) marked Paid; receivables and rollback log updated.`);
+    };
+  });
+  restoreFocusAttr(tbody, prevFocus);
+}
+
+function renderBooklets() {
+  const canIssue = erp.role === 'admin' || erp.role === 'invoicing';
+  const issueBtn = document.getElementById('btnIssueBooklet');
+  const typeSel = document.getElementById('registerBookletType');
+  issueBtn.disabled = !canIssue;
+  typeSel.disabled = !canIssue;
+  issueBtn.title = canIssue ? 'Register a new 50-leaf booklet batch' : 'Invoicing or Admin role required';
+
+  const rows = getFilteredBooklets();
+  document.getElementById('bookletsTbody').innerHTML = rows.map(b => {
+    const s = bookletStats(b);
+    const barCls = s.remaining === 0 ? 'full' : s.pct >= 85 ? 'warn' : '';
+    const nextText = s.remaining > 0
+      ? `#${String(s.nextSerial).padStart(5, '0')}`
+      : 'EXHAUSTED';
+    return `<tr>
+      <td><strong>${escapeHtml(b.type)}</strong><div class="panel-sub">${s.remaining} leaves remaining</div></td>
+      <td class="mono">${escapeHtml(s.range)}</td>
+      <td><strong>${s.usedBooklets}</strong> / ${b.total} booklets</td>
+      <td class="mono" style="color:${s.remaining > 0 ? 'var(--accent)' : 'var(--rose)'};font-weight:700;">${escapeHtml(nextText)}</td>
+      <td class="mono" style="color:var(--text-secondary);">${escapeHtml(b.voided)}</td>
+      <td style="min-width:155px;">
+        <div style="display:flex;justify-content:space-between;font-size: 0.75rem;color:var(--text-secondary);">
+          <span>${s.pct}% used</span>
+          <span class="mono">${b.leavesUsed}/${s.capacity}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${s.pct}%;"></div></div>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" class="empty-state">No invoice booklets match your filter query.</td></tr>';
+}
+
+function renderAging() {
+  const q = getSearchQuery();
+  const rows = getFilteredAging(q);
+
+  document.getElementById('agingTbody').innerHTML = rows.map(a => `<tr>
+    <td><strong>${escapeHtml(a.client)}</strong></td>
+    <td class="mono">${fmtUsd(a.c30)}</td>
+    <td class="mono" style="color:${a.c60 ? 'var(--amber)' : 'inherit'};font-weight:${a.c60 ? 600 : 400};">${fmtUsd(a.c60)}</td>
+    <td class="mono" style="color:${a.c90 ? 'var(--rose)' : 'inherit'};font-weight:${a.c90 ? 700 : 400};">${fmtUsd(a.c90)}</td>
+    <td>${escapeHtml(a.pdcText)}</td>
+    <td class="mono"><strong>${fmtUsd(a.total)}</strong></td>
+  </tr>`).join('') || (
+    q
+      ? '<tr><td colspan="6" class="empty-state">No SOA client balances match your search query.</td></tr>'
+      : '<tr><td colspan="6" style="text-align:center;color:var(--emerald);padding:22px;font-weight:600;">All open receivables reconciled: $0 overdue.</td></tr>'
+  );
+}
+
+function renderInventory() {
+  const canEditStock = erp.role === 'admin' || erp.role === 'inventory';
+  const tbody = document.getElementById('inventoryTbody');
+  const prevFocus = captureFocusAttrs(tbody, ['data-restock', 'data-transfer']);
+  const rows = getFilteredInventory();
+
+  tbody.innerHTML = rows.map(s => {
+    const st = skuState(s);
+    const canTransfer = canEditStock && s.hubA >= 10;
+    const restockTitle = canEditStock ? `Add +50 units to lowest hub for ${s.sku}` : 'Inventory or Admin role required';
+    const transferTitle = !canEditStock
+      ? 'Inventory or Admin role required'
+      : s.hubA < 10
+        ? 'Hub A requires at least 10 units to transfer to Hub B'
+        : `Transfer 10 units of ${s.sku} from Hub A to Hub B`;
+    return `<tr>
+      <td class="mono"><strong>${escapeHtml(s.sku)}</strong></td>
+      <td><strong>${escapeHtml(s.name)}</strong><div class="panel-sub">Total: ${st.total} units · Reorder below ${s.reorderAt}</div></td>
+      <td class="mono">${s.hubA}</td>
+      <td class="mono">${s.hubB}</td>
+      <td class="mono">${s.hubC}</td>
+      <td>${escapeHtml(s.supplier)}</td>
+      <td><span class="pill ${st.cls}">${escapeHtml(st.label)}</span></td>
+      <td class="col-action">
+        <div class="action-pair">
+          <button type="button" class="btn btn-sm btn-emerald" data-restock="${escapeHtml(s.sku)}" ${canEditStock ? '' : 'disabled'} title="${escapeHtml(restockTitle)}">+50 Restock</button>
+          <button type="button" class="btn btn-sm" data-transfer="${escapeHtml(s.sku)}" ${canTransfer ? '' : 'disabled'} title="${escapeHtml(transferTitle)}">Transfer A to B</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8" class="empty-state">No warehouse SKUs match your search query.</td></tr>';
+
+  document.querySelectorAll('button[data-restock]').forEach(btn => {
+    btn.onclick = () => {
+      if (erp.role !== 'admin' && erp.role !== 'inventory') return;
+      const sku = erp.inventory.find(x => x.sku === btn.dataset.restock);
+      if (!sku) return;
+      const before = { hubA: sku.hubA, hubB: sku.hubB, hubC: sku.hubC };
+      const lowestKey = sku.hubB <= sku.hubA && sku.hubB <= sku.hubC ? 'hubB' : sku.hubC <= sku.hubA ? 'hubC' : 'hubA';
+      sku[lowestKey] += 50;
+      const after = { hubA: sku.hubA, hubB: sku.hubB, hubC: sku.hubC };
+      logAudit({
+        action: 'STOCK_RESTOCK',
+        targetType: 'inventory_stock',
+        targetId: sku.sku,
+        before,
+        after,
+        reversible: true
+      });
+      recomputeKpis();
+      renderInventory();
+      toast(`Restocked +50 units of ${sku.sku} into ${hubLabels[lowestKey]} (rollback snapshot saved).`);
+    };
+  });
+
+  document.querySelectorAll('button[data-transfer]').forEach(btn => {
+    btn.onclick = () => {
+      if (erp.role !== 'admin' && erp.role !== 'inventory') return;
+      const sku = erp.inventory.find(x => x.sku === btn.dataset.transfer);
+      if (!sku || sku.hubA < 10) return;
+      const before = { hubA: sku.hubA, hubB: sku.hubB, hubC: sku.hubC };
+      sku.hubA -= 10;
+      sku.hubB += 10;
+      const after = { hubA: sku.hubA, hubB: sku.hubB, hubC: sku.hubC };
+      logAudit({
+        action: 'STOCK_TRANSFER',
+        targetType: 'inventory_stock',
+        targetId: sku.sku,
+        before,
+        after,
+        reversible: true
+      });
+      recomputeKpis();
+      renderInventory();
+      toast(`Transferred 10 units of ${sku.sku} from Hub A to Hub B.`);
+    };
+  });
+  restoreFocusAttr(tbody, prevFocus);
 }
 
 function renderEdits() {
-  document.getElementById('editsTbody').innerHTML = erp.edits.map(e => `<tr>
-    <td class="mono"><strong>${e.id}</strong></td>
-    <td class="mono">${e.order}</td>
-    <td>${e.user}</td>
-    <td>${e.diff}</td>
-    <td><span class="pill ${e.status === 'Approved' ? 'pill-paid' : 'pill-warn'}">${e.status}</span></td>
-    <td>${e.status === 'Pending' ? `<button class="btn btn-emerald" data-ed="${e.id}" ${erp.role !== 'admin' ? 'disabled' : ''}>Approve</button>` : '<span style="color:var(--text-muted);font-size:12px;">Logged</span>'}</td>
-  </tr>`).join('');
-  document.querySelectorAll('button[data-ed]').forEach(btn => {
+  const isAdmin = erp.role === 'admin';
+  const tbody = document.getElementById('editsTbody');
+  const prevFocus = captureFocusAttrs(tbody, ['data-edit-approve', 'data-edit-reject']);
+  const rows = getFilteredEdits();
+
+  tbody.innerHTML = rows.map(e => {
+    const pillCls = e.status === 'Approved' ? 'pill-paid' : e.status === 'Rejected' ? 'pill-overdue' : 'pill-warn';
+    let act;
+    if (e.status === 'Pending') {
+      const ord = erp.orders.find(o => o.id === e.order);
+      const paidPaymentLock = ord && e.field === 'payment' && ord.status === 'Paid';
+      const missingOrderLock = !ord;
+      const approveDisabled = !isAdmin || paidPaymentLock || missingOrderLock;
+      const approveTitle = !isAdmin
+        ? 'Admin role required to approve or reject edit requests'
+        : missingOrderLock
+          ? 'Target order no longer exists'
+          : paidPaymentLock
+            ? 'Order already Paid: payment terms locked'
+            : 'Approve and apply mutation to order';
+      const rejectTitle = isAdmin ? 'Reject edit request' : 'Admin role required to approve or reject edit requests';
+      act = `<div class="action-pair">
+        <button type="button" class="btn btn-sm btn-emerald" data-edit-approve="${escapeHtml(e.id)}" ${approveDisabled ? 'disabled' : ''} title="${escapeHtml(approveTitle)}">Approve</button>
+        <button type="button" class="btn btn-sm btn-rose" data-edit-reject="${escapeHtml(e.id)}" ${isAdmin ? '' : 'disabled'} title="${escapeHtml(rejectTitle)}">Reject</button>
+      </div>`;
+    } else {
+      act = `<span style="color:var(--text-muted);font-size:0.75rem;">${escapeHtml(e.status)} &amp; Logged</span>`;
+    }
+    return `<tr>
+      <td class="mono"><strong>${escapeHtml(e.id)}</strong></td>
+      <td class="mono">${escapeHtml(e.order)}</td>
+      <td>${escapeHtml(e.user)}</td>
+      <td>${escapeHtml(e.diff)}</td>
+      <td><span class="pill ${pillCls}">${escapeHtml(e.status)}</span></td>
+      <td class="col-action">${act}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" class="empty-state">No edit requests match your filter query.</td></tr>';
+
+  document.querySelectorAll('button[data-edit-approve]').forEach(btn => {
     btn.onclick = () => {
-      const item = erp.edits.find(x => x.id === btn.dataset.ed);
-      if (item) {
-        item.status = 'Approved';
-        logAudit('EDIT_APPROVED', { req: item.id, order: item.order });
-        recomputeKpis(); renderEdits();
-        toast(`${item.id} approved and recorded in immutable JSON rollback log.`);
+      if (erp.role !== 'admin') return;
+      const item = erp.edits.find(x => x.id === btn.dataset.editApprove);
+      if (!item || item.status !== 'Pending') return;
+      const ord = erp.orders.find(o => o.id === item.order);
+      if (!ord) {
+        toast(`Cannot approve ${item.id}: target order ${item.order} no longer exists.`);
+        return;
       }
+      if (item.field === 'payment' && ord.status === 'Paid') {
+        toast(`Blocked: ${item.order} is already Paid; payment terms are locked.`);
+        return;
+      }
+      const prevFieldVal = ord[item.field];
+      ord[item.field] = item.afterVal;
+      item.status = 'Approved';
+      logAudit({
+        action: 'EDIT_APPROVED',
+        targetType: 'edit_decision',
+        targetId: item.id,
+        before: { reqStatus: 'Pending', order: item.order, field: item.field, value: prevFieldVal },
+        after: { reqStatus: 'Approved', order: item.order, field: item.field, value: item.afterVal },
+        reversible: true
+      });
+      recomputeKpis();
+      renderOrders();
+      renderAging();
+      renderEdits();
+      toast(`${item.id} approved: ${item.order} updated and saved to JSON rollback log.`);
     };
   });
+
+  document.querySelectorAll('button[data-edit-reject]').forEach(btn => {
+    btn.onclick = () => {
+      if (erp.role !== 'admin') return;
+      const item = erp.edits.find(x => x.id === btn.dataset.editReject);
+      if (!item || item.status !== 'Pending') return;
+      item.status = 'Rejected';
+      logAudit({
+        action: 'EDIT_REJECTED',
+        targetType: 'edit_decision',
+        targetId: item.id,
+        before: { reqStatus: 'Pending', order: item.order },
+        after: { reqStatus: 'Rejected', order: item.order },
+        reversible: true
+      });
+      recomputeKpis();
+      renderEdits();
+      toast(`${item.id} rejected and recorded in audit log.`);
+    };
+  });
+  restoreFocusAttr(tbody, prevFocus);
+}
+
+function executeRollback(auditId) {
+  if (erp.role !== 'admin') return;
+  const entry = erp.audit.find(a => a.id === auditId);
+  if (!entry || !entry.reversible || entry.rolledBack) return;
+
+  const blocker = getRollbackBlocker(entry);
+  if (blocker) {
+    toast(`Rollback blocked: ${blocker}.`);
+    return;
+  }
+
+  let rollbackAfter = entry.before ? JSON.parse(JSON.stringify(entry.before)) : { restored: 'removed_created_record' };
+  let extraMsg = '';
+
+  if (entry.targetType === 'order_create') {
+    const idx = erp.orders.findIndex(o => o.id === entry.targetId);
+    if (idx === -1) {
+      toast(`Rollback blocked: ${entry.targetId} no longer exists.`);
+      return;
+    }
+    const removedOrder = erp.orders[idx];
+    erp.orders.splice(idx, 1);
+    const bObj = erp.booklets.find(b => b.code === entry.after.booklet);
+    if (bObj) {
+      const orderSerialNum = parseSerialNum(entry.after.serial);
+      const entryIdx = erp.audit.indexOf(entry);
+      const hasNewerOrderOnBooklet = erp.audit
+        .slice(0, entryIdx)
+        .some(a => a.targetType === 'order_create' && !a.rolledBack && a.after && a.after.booklet === bObj.code);
+      const isTail = orderSerialNum !== null && orderSerialNum === (bObj.startSerial + bObj.leavesUsed - 1);
+      if (isTail && !hasNewerOrderOnBooklet && bObj.leavesUsed > 0) {
+        bObj.leavesUsed -= 1;
+      } else if (orderSerialNum !== null) {
+        appendVoidedSerial(bObj, orderSerialNum);
+        rollbackAfter = { restored: 'removed_created_record', voided_serial: removedOrder.serial };
+        extraMsg = ` Serial ${removedOrder.serial} voided to preserve sequential integrity.`;
+      }
+    }
+  } else if (entry.targetType === 'order_payment') {
+    const ord = erp.orders.find(o => o.id === entry.targetId);
+    if (!ord) {
+      toast(`Rollback blocked: ${entry.targetId} no longer exists.`);
+      return;
+    }
+    if (entry.before) {
+      ord.status = entry.before.status;
+      ord.payment = entry.before.payment;
+    }
+  } else if (entry.targetType === 'booklet_register') {
+    const bObj = erp.booklets.find(b => b.code === entry.targetId);
+    if (!bObj || !entry.before || bObj.leavesUsed > entry.before.total * bObj.leavesPerBooklet) {
+      toast('Rollback blocked: allocated serials depend on this booklet batch.');
+      return;
+    }
+    bObj.total = entry.before.total;
+  } else if (entry.targetType === 'edit_decision') {
+    const req = erp.edits.find(e => e.id === entry.targetId);
+    if (entry.action === 'EDIT_APPROVED' && entry.before && entry.before.order) {
+      const ord = erp.orders.find(o => o.id === entry.before.order);
+      if (!ord) {
+        toast(`Rollback blocked: target order ${entry.before.order} no longer exists.`);
+        return;
+      }
+      if (entry.before.field) ord[entry.before.field] = entry.before.value;
+    }
+    if (req && entry.before) {
+      req.status = entry.before.reqStatus;
+    }
+  } else if (entry.targetType === 'inventory_stock') {
+    const sku = erp.inventory.find(s => s.sku === entry.targetId);
+    if (sku && entry.before) {
+      sku.hubA = entry.before.hubA;
+      sku.hubB = entry.before.hubB;
+      sku.hubC = entry.before.hubC;
+    }
+  }
+
+  entry.rolledBack = true;
+  logAudit({
+    action: 'AUDIT_ROLLBACK',
+    targetType: 'info',
+    targetId: entry.id,
+    before: entry.after,
+    after: rollbackAfter,
+    reversible: false
+  });
+  recomputeKpis();
+  renderAllViews();
+  toast(`Rolled back ${entry.id} (${entry.action}) and restored prior ledger state.${extraMsg}`);
 }
 
 function renderAudit() {
-  document.getElementById('auditTbody').innerHTML = erp.audit.map(a => `<tr>
-    <td>${a.ts}</td>
-    <td>${a.actor}</td>
-    <td><span class="pill pill-blue">${a.action}</span></td>
-    <td style="white-space:normal;word-break:break-word;">${a.payload}</td>
-  </tr>`).join('');
+  const isAdmin = erp.role === 'admin';
+  const tbody = document.getElementById('auditTbody');
+  const prevFocus = captureFocusAttrs(tbody, ['data-rollback']);
+  const rows = getFilteredAudit();
+
+  tbody.innerHTML = rows.map(a => {
+    const snapText = `before=${JSON.stringify(a.before)} | after=${JSON.stringify(a.after)}`;
+    const pillCls = a.action === 'AUDIT_ROLLBACK' ? 'pill-warn' : a.action.includes('REJECT') ? 'pill-overdue' : 'pill-blue';
+    let rbControl;
+    if (a.rolledBack) {
+      rbControl = '<span class="pill pill-warn">Rolled Back</span>';
+    } else if (!a.reversible) {
+      rbControl = '<span style="color:var(--text-muted);font-size: 0.75rem;">Immutable</span>';
+    } else {
+      const blocker = getRollbackBlocker(a);
+      const disabled = !isAdmin || Boolean(blocker);
+      const title = !isAdmin ? 'Admin role required' : blocker || `Roll back ${a.id}`;
+      rbControl = `<button type="button" class="btn btn-sm btn-rose" data-rollback="${escapeHtml(a.id)}" ${disabled ? 'disabled' : ''} title="${escapeHtml(title)}">Rollback</button>`;
+    }
+    return `<tr>
+      <td>${escapeHtml(a.ts)}<div style="color:var(--text-muted);font-size: 0.75rem;">${escapeHtml(a.id)}</div></td>
+      <td style="font-family:inherit;">${escapeHtml(a.actor)}</td>
+      <td><span class="pill ${pillCls}">${escapeHtml(a.action)}</span></td>
+      <td style="white-space:normal;word-break:break-word;max-width:440px;">${escapeHtml(snapText)}</td>
+      <td class="col-action">${rbControl}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" class="empty-state">No audit log entries match your search query.</td></tr>';
+
+  document.querySelectorAll('button[data-rollback]').forEach(btn => {
+    btn.onclick = () => executeRollback(btn.dataset.rollback);
+  });
+  restoreFocusAttr(tbody, prevFocus);
+}
+
+function renderAllViews() {
+  renderOrders();
+  renderBooklets();
+  renderAging();
+  renderInventory();
+  renderEdits();
+  renderAudit();
 }
 
 function applyRole() {
+  clearOrderFormError();
   const role = erp.role;
   const visible = [];
   document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
@@ -892,77 +1812,223 @@ function applyRole() {
     btn.classList.toggle('hidden-role', !allowed);
     if (allowed) visible.push(btn.dataset.view);
   });
+  document.getElementById('auditDivider').classList.toggle('hidden-role', role !== 'admin');
   document.getElementById('roleCapCount').textContent = `${visible.length} / 6 modules`;
+  document.getElementById('roleDesc').textContent = roleMeta[role].desc;
+
+  const isInventoryOnly = role === 'inventory';
+  document.getElementById('financialKpiStrip').classList.toggle('hidden-strip', isInventoryOnly);
+  document.getElementById('inventoryKpiStrip').classList.toggle('hidden-strip', !isInventoryOnly);
+
   if (!visible.includes(erp.view)) switchView(visible[0]);
-  renderEdits();
+  updateExportLabel();
+  recomputeKpis();
+  renderAllViews();
+}
+
+function updateExportLabel() {
+  const labels = {
+    orders: 'Export Orders (.CSV)',
+    booklets: 'Export Booklets (.CSV)',
+    accounting: 'Export SOA (.CSV)',
+    inventory: 'Export Stock (.CSV)',
+    edits: 'Export Edits (.CSV)',
+    audit: 'Export Audit (.CSV)'
+  };
+  const key = erp.role === 'inventory' ? 'inventory' : erp.view;
+  document.getElementById('btnExportCsvLabel').textContent = labels[key] || 'Export View (.CSV)';
 }
 
 function switchView(v) {
+  clearOrderFormError();
   erp.view = v;
-  document.querySelectorAll('.nav-btn[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  document.querySelectorAll('.nav-btn[data-view]').forEach(b => {
+    const active = b.dataset.view === v;
+    b.classList.toggle('active', active);
+    if (active) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
   document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `view-${v}`));
   document.getElementById('topbarTitle').textContent = viewTitles[v];
+  document.getElementById('searchBox').placeholder = searchHints[v] || 'Filter records...';
+  updateExportLabel();
+  renderAllViews();
+}
+
+function csvCell(val) {
+  let s = String(val == null ? '' : val);
+  if (/^[=+\-@\t\r]/.test(s.trimStart())) {
+    s = "'" + s;
+  }
+  return `"${s.replace(/"/g, '""')}"`;
 }
 
 document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
   btn.onclick = () => switchView(btn.dataset.view);
 });
+
 document.getElementById('roleSelect').onchange = e => {
   erp.role = e.target.value;
   applyRole();
-  toast(`Switched ERP role to ${e.target.options[e.target.selectedIndex].text}`);
+  toast(`Switched ERP role to ${e.target.options[e.target.selectedIndex].text}.`);
 };
-document.getElementById('searchBox').oninput = () => renderOrders();
+
+document.getElementById('searchBox').oninput = () => renderAllViews();
+
 document.querySelectorAll('#orderFilterBar .seg-btn').forEach(btn => {
   btn.onclick = () => {
     erp.filter = btn.dataset.f;
-    document.querySelectorAll('#orderFilterBar .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('#orderFilterBar .seg-btn').forEach(b => {
+      const act = b === btn;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
     renderOrders();
   };
 });
 
 document.getElementById('btnAddOrder').onclick = () => {
-  const client = document.getElementById('newClient').value;
+  if (erp.role !== 'admin' && erp.role !== 'invoicing') return;
+  const errBox = document.getElementById('orderFormError');
+  const amtInput = document.getElementById('newAmount');
+  const rawVal = amtInput.value.trim();
+  const parsed = Number(rawVal);
+
+  if (!rawVal || !Number.isFinite(parsed) || parsed < 1 || parsed > 500000) {
+    amtInput.classList.add('input-error');
+    errBox.textContent = 'Validation Error: Order amount must be a valid USD number between $1 and $500,000.';
+    errBox.style.display = 'block';
+    amtInput.focus();
+    return;
+  }
+
   const bType = document.getElementById('newBooklet').value;
-  const amt = Math.max(100, Number(document.getElementById('newAmount').value) || 1000);
-  const bObj = erp.booklets.find(b => b.type.includes(`(${bType})`));
-  const serial = `${bType} #${String(bObj.next).padStart(5, '0')}`;
-  bObj.next += 1;
+  const bObj = erp.booklets.find(b => b.code === bType);
+  const stats = bookletStats(bObj);
+
+  if (stats.remaining <= 0) {
+    amtInput.classList.remove('input-error');
+    errBox.textContent = `Serial Capacity Exhausted: ${bObj.type} has 0 leaves left. Register a new 50-leaf booklet in Invoice Stock Booklets first.`;
+    errBox.style.display = 'block';
+    toast(`Cannot allocate ${bType} serial: booklet stock exhausted.`);
+    return;
+  }
+
+  clearOrderFormError();
+
+  const amt = roundUsd(parsed);
+  const client = document.getElementById('newClient').value;
+  const serial = `${bType} #${String(stats.nextSerial).padStart(5, '0')}`;
+  bObj.leavesUsed += 1;
+
   const id = `ORD-${erp.nextOrderNum++}`;
-  erp.orders.unshift({ id, serial, booklet: bType, client, agent: 'M. Torres', hub: 'Hub A (Central)', amount: amt, payment: 'Net 30 · Awaiting Check', status: 'Pending', days: 1 });
-  logAudit('ORDER_CREATE', { id, serial, client, amount: amt });
-  recomputeKpis(); renderOrders(); renderBooklets(); renderAging();
-  toast(`Created ${id} and auto-allocated ${serial} from active booklet stock.`);
+  const newOrder = {
+    id,
+    serial,
+    booklet: bType,
+    client,
+    agent: 'M. Torres',
+    hub: 'Hub A (Central)',
+    amount: amt,
+    payment: 'Net 30 · Awaiting Check',
+    status: 'Pending',
+    days: 1
+  };
+  erp.orders.unshift(newOrder);
+
+  let filterResetNote = '';
+  if (erp.filter !== 'all' && erp.filter !== 'Pending') {
+    erp.filter = 'all';
+    document.querySelectorAll('#orderFilterBar .seg-btn').forEach(b => {
+      const act = b.dataset.f === 'all';
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    });
+    filterResetNote = ' Filter reset to All Orders.';
+  }
+
+  logAudit({
+    action: 'ORDER_CREATE',
+    targetType: 'order_create',
+    targetId: id,
+    before: null,
+    after: { id, serial, booklet: bType, client, amount: amt },
+    reversible: true
+  });
+  recomputeKpis();
+  renderAllViews();
+  toast(`Created ${id} (${serial}, ${fmtUsd(amt)}) for ${client}.${filterResetNote}`);
 };
 
 document.getElementById('btnIssueBooklet').onclick = () => {
-  erp.booklets[0].total += 1;
-  logAudit('BOOKLET_REGISTERED', { type: 'SI', leaves: 50 });
-  recomputeKpis(); renderBooklets();
-  toast('Registered new 50-leaf Sales Invoice (SI) booklet batch.');
+  if (erp.role !== 'admin' && erp.role !== 'invoicing') return;
+  const code = document.getElementById('registerBookletType').value;
+  const bObj = erp.booklets.find(b => b.code === code);
+  if (!bObj) return;
+  const before = { total: bObj.total, range: bookletStats(bObj).range };
+  bObj.total += 1;
+  const after = { total: bObj.total, range: bookletStats(bObj).range };
+  logAudit({
+    action: 'BOOKLET_REGISTERED',
+    targetType: 'booklet_register',
+    targetId: code,
+    before,
+    after,
+    reversible: true
+  });
+  recomputeKpis();
+  renderBooklets();
+  toast(`Registered new 50-leaf ${bObj.type} booklet (${after.range}).`);
 };
 
 document.getElementById('btnExportCsv').onclick = () => {
-  const header = ['Order_ID','Invoice_Serial','Client','Warehouse','Amount_USD','Payment_Terms','Status','Days_Aged'];
-  const lines = [header.join(',')].concat(erp.orders.map(o =>
-    [o.id, o.serial, `"${o.client}"`, `"${o.hub}"`, o.amount, `"${o.payment}"`, o.status, o.days].join(',')
-  ));
-  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const activeExport = erp.role === 'inventory' ? 'inventory' : erp.view;
+  const q = getSearchQuery();
+  let header = [];
+  let rows = [];
+  let filename = `ledgercore_${activeExport}_export.csv`;
+
+  if (activeExport === 'orders') {
+    header = ['Order_ID', 'Invoice_Serial', 'Client', 'Agent', 'Warehouse', 'Amount_USD', 'Payment_Terms', 'Status', 'Days_Aged'];
+    rows = getFilteredOrders(q).map(o => [o.id, o.serial, o.client, o.agent, o.hub, fmtCsvUsd(o.amount), o.payment, o.status, o.days]);
+  } else if (activeExport === 'accounting') {
+    header = ['Client', 'Current_0_30d_USD', 'Overdue_31_60d_USD', 'Overdue_61_90d_Plus_USD', 'PDC_On_File', 'Total_Due_USD'];
+    rows = getFilteredAging(q).map(r => [r.client, fmtCsvUsd(r.c30), fmtCsvUsd(r.c60), fmtCsvUsd(r.c90), r.pdcText, fmtCsvUsd(r.total)]);
+  } else if (activeExport === 'booklets') {
+    header = ['Booklet_Type', 'Serial_Range', 'Booklets_Used', 'Booklets_Total', 'Next_Serial', 'Voided_Serials', 'Consumption_Pct'];
+    rows = getFilteredBooklets(q).map(b => {
+      const s = bookletStats(b);
+      return [b.type, s.range, s.usedBooklets, b.total, s.remaining > 0 ? `#${String(s.nextSerial).padStart(5, '0')}` : 'EXHAUSTED', b.voided, `${s.pct}%`];
+    });
+  } else if (activeExport === 'inventory') {
+    header = ['SKU', 'Product_Description', 'Hub_A_Central', 'Hub_B_North', 'Hub_C_South', 'Total_Units', 'Supplier', 'Stock_State'];
+    rows = getFilteredInventory(q).map(s => {
+      const st = skuState(s);
+      return [s.sku, s.name, s.hubA, s.hubB, s.hubC, st.total, s.supplier, st.label];
+    });
+  } else if (activeExport === 'edits') {
+    header = ['Req_ID', 'Target_Order', 'Requested_By', 'Proposed_Change', 'Status'];
+    rows = getFilteredEdits(q).map(e => [e.id, e.order, e.user, e.diff, e.status]);
+  } else {
+    header = ['Audit_ID', 'Timestamp', 'Actor', 'Action', 'Before_JSON', 'After_JSON', 'Rolled_Back'];
+    rows = getFilteredAudit(q).map(a => [a.id, a.ts, a.actor, a.action, JSON.stringify(a.before), JSON.stringify(a.after), a.rolledBack ? 'Yes' : 'No']);
+  }
+
+  const csvLines = [header.map(csvCell).join(',')].concat(rows.map(r => r.map(csvCell).join(',')));
+  const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'ledgercore_erp_orders_soa_export.csv';
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
   a.click();
-  toast('Downloaded live Excel-ready CSV export (ledgercore_erp_orders_soa_export.csv).');
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast(`Downloaded formula-safe CSV export (${filename}, ${rows.length} rows).`);
 };
 
 document.getElementById('btnPrintPdf').onclick = () => { window.print(); };
 
-recomputeKpis();
-renderOrders();
-renderBooklets();
-renderAging();
-renderEdits();
-renderAudit();
 applyRole();
 </script>
 </body>
