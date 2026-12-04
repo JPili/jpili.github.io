@@ -187,6 +187,7 @@
       transition: border-color 150ms var(--ease);
     }
     .card:hover { border-color: var(--border-strong); }
+    .card.featured { grid-column: 1 / -1; }
 
     .card h3 {
       font-family: var(--display);
@@ -352,6 +353,32 @@
       <section aria-labelledby="sec-demos">
         <h2 id="sec-demos">Live Zero-Login Interactive Demos</h2>
         <div class="grid-two">
+          <article class="card featured">
+            <div>
+              <h3>EU Multi-Store E-Commerce Agent Supervisor</h3>
+              <p>
+                Central multi-agent orchestrator on Cloudflare Workers coordinating 5 e-commerce specialists
+                (Customer Service, Klaviyo &amp; Email, Paid Ads, Content &amp; SEO, and Shopify Dev) across
+                synthetic EU storefronts. Enforces server-side permission tiers, HMAC-SHA256 human approval
+                gates with replay protection, simulated HTTP 429 retry recovery, a self-service Custom Agent
+                Registry, hybrid Gemini Flash + deterministic fallback execution, and exportable JSON audit proofs.
+              </p>
+              <div class="pill-row">
+                <span class="cap-pill">Multi-Agent Orchestration</span>
+                <span class="cap-pill">HMAC Approval Gates</span>
+                <span class="cap-pill">Self-Service Agent Registry</span>
+                <span class="cap-pill">Shopify / Klaviyo / Ads</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Launch Live Demo</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">Source Code</a>
+            </div>
+          </article>
+
           <article class="card">
             <div>
               <h3>Meridian Multi-Channel AI Lead Ops</h3>
