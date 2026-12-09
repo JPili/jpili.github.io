@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wholesale Order-to-Cash ERP | Engineering Note | Joshua Pili</title>
+  <meta name="description" content="Engineering note on building and maintaining a 17-module PHP/MySQL wholesale distribution ERP (~$805K+ USD/yr, 4,200+ orders/yr): supplier-scoped tax serials, Date Order SOA aging with PDCs, chunked Microsoft Graph uploads, and streaming keyset backups." />
+  <link rel="canonical" href="https://jpili.github.io/notes/wholesale-erp.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-tint: #f4f2ec;
+      --ink: #131a17;
+      --muted: #4a5550;
+      --border: #dfdcd3;
+      --border-strong: #c4c0b4;
+      --accent: #0f5132;
+      --accent-hover: #0a3b24;
+      --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
+    html {
+      font-size: 16px;
+      scrollbar-color: var(--border-strong) var(--bg);
+      scrollbar-width: thin;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 68px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .nav-link:hover { color: var(--accent); }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .article-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 38px 40px 42px;
+      box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 8px 24px rgba(19, 26, 23, 0.03);
+    }
+
+    header.note-head {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 3.8vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .note-meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      color: var(--ink);
+      margin: 30px 0 10px;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 0.975rem;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    p strong { color: var(--ink); font-weight: 600; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      padding: 0.1em 0.38em;
+      border-radius: 4px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    pre {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    pre code {
+      padding: 0;
+      border: none;
+      background: transparent;
+      font-size: inherit;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 20px 14px 48px; }
+      .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .wrap { max-width: 100%; padding: 0; }
+      .top-nav, footer { display: none; }
+      .article-sheet { border: none; box-shadow: none; padding: 0; }
+      a { color: var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav" aria-label="Note navigation">
+      <a class="nav-link" href="../">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Back to Portfolio</span>
+      </a>
+      <div class="nav-group">
+        <a class="nav-link" href="../demos/ledgercore-erp-anonymized.html">Anonymized UI Mirror</a>
+        <a class="nav-link" href="../resume.html">Resume</a>
+      </div>
+    </nav>
+
+    <article class="article-sheet">
+      <header class="note-head">
+        <h1>Wholesale Distribution Order-to-Cash ERP</h1>
+        <p class="note-meta">
+          Private Production · Jan 2024 - Present · 17 modules, 1,350+ commits, &lt;5 hrs/wk retainer · PHP 8.3, MySQL, JavaScript, Microsoft Graph API
+        </p>
+        <div class="note-actions">
+          <a href="../demos/ledgercore-erp-anonymized.html">Open anonymized 6-module UI mirror</a>
+        </div>
+      </header>
+
+      <h2>Built for Paper Tax Booklets and Post-Dated Checks</h2>
+      <p>
+        This internal ERP runs order-to-cash operations for a wholesale distributor handling roughly $805K+ USD/yr across 4,200+ annual orders. Client identifiers stay private under NDA; the linked UI mirror reproduces 6 of the 17 modules using sample data.
+      </p>
+      <p>
+        Off-the-shelf order trackers assume one invoice auto-increments globally and settles in a single card capture. Physical wholesale distribution breaks both assumptions: each supplier carries its own pre-numbered paper booklets (Sales Invoices, Collection Receipts, Delivery Receipts), customers pay with post-dated checks (PDCs) and partial remittances split across main agents and sub-agents, and accounting needs signed copies archived into SharePoint automatically.
+      </p>
+
+      <h2>Supplier-Scoped Serials</h2>
+      <p>
+        Tax compliance requires strict sequential serial assignment with live duplicate and availability checks. Early in production, voided serial checks were not isolated tightly enough by supplier. Because separate suppliers hold independent paper booklets with overlapping number ranges, cancelling a serial for Supplier A could collide with an active or voided leaf belonging to Supplier B.
+      </p>
+      <pre><code>-- Composite key isolates booklet serials per supplier
+UNIQUE KEY uq_supplier_booklet_serial (
+  supplier_id, booklet_type, serial_no
+);
+
+-- Unbuffered keyset backup cursor (explicit columns, flat memory)
+SELECT id, order_date, supplier_id, serial_no, net_amount
+  FROM order_ledger
+ WHERE id &gt; :last_id
+ ORDER BY id ASC
+ LIMIT 1000;</code></pre>
+      <p>
+        Scoping cancellation and availability checks by <code>(supplier_id, booklet_type, serial_no)</code> and running an idempotent database repair pass auto-healed the cross-supplier cancelled serial collisions without erasing audit rows.
+      </p>
+
+      <h2>SOA vs. Aging Parity</h2>
+      <p>
+        Accounting reconciles 30/60/90-day Statements of Account (SOA) against Aging Reports alongside a gross, net, and partial payment ledger tracking main agents and sub-agents. When covered-period filters leaned on payment entry dates rather than the order date, cross-month overpayments and check clearances caused SOA balances to diverge from Aging buckets.
+      </p>
+      <p>
+        Pinning covered-period calculations to <code>Date Order</code>, preserving post-dated check metadata separately from cleared cash totals, and executing an idempotent backfill repair pass brought both reports into exact agreement.
+      </p>
+
+      <h2>Microsoft Graph Sync and Streaming Backups</h2>
+      <p>
+        To eliminate manual SharePoint filing, I built a sync worker authenticating against Microsoft Graph API with X.509 certificate OAuth 2.0, uploading documents in 8 MiB resumable chunks with jittered exponential backoff on HTTP 429 and 5xx responses. Separately, offset-based table dumps hit PHP memory ceilings as order and audit tables grew; replacing them with streaming gzipped keyset-paginated backups and cached runtime schema checks kept backup memory flat.
+      </p>
+      <p>
+        Around those workflows, the system enforces 4-role departmental RBAC, reversible JSON-delta audit rollback logs, formula-safe CSV/XLSX exports (escaping leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> cells), and automated PHPUnit, Jest, and Playwright E2E CI checks.
+      </p>
+
+      <h2>Why I Kept It a Monolith</h2>
+      <p>
+        Keeping the ERP as a single PHP 8.3 and MySQL codebase was deliberate. One engineer can trace a ledger discrepancy from browser form to SQL query in minutes and keep maintenance under 5 hours a week without running message brokers or container clusters. At 10x order volume or multi-entity, multi-currency scale, I would move Graph uploads and report exports onto a persistent job queue, guard serial allocation with row-level <code>SELECT ... FOR UPDATE</code> locks on a dedicated sequence table, and migrate analytical reporting to partitioned PostgreSQL views.
+      </p>
+    </article>
+
+    <footer>
+      <div class="foot-links">
+        <a href="../">Portfolio</a>
+        <a href="./edge-dns-engine.html">Next: Edge DNS Diagnostics Engine</a>
+        <a href="../resume.html">Resume</a>
+      </div>
+      <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+    </footer>
+  </div>
+</body>
+</html>

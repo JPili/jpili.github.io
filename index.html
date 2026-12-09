@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Joshua Pili | Senior Full-Stack &amp; AI Systems Engineer</title>
-  <meta name="description" content="Independent Senior Full-Stack & AI Systems Engineer (8+ yrs). Python, TypeScript, Next.js, Supabase, Cloudflare Workers, AI Agents & B2B ERPs. Interactive zero-login demos & source code." />
+  <title>Joshua Pili | Full-Stack &amp; Systems Engineer</title>
+  <meta name="description" content="Independent Full-Stack &amp; Systems Engineer (8+ yrs). Production order-to-cash ERPs, edge DNS diagnostics on Cloudflare Workers, idempotent payment webhooks, Python streaming tooling, and applied AI." />
   <link rel="canonical" href="https://jpili.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Joshua Pili | Senior Full-Stack & AI Systems Engineer" />
-  <meta property="og:description" content="Interactive zero-login AI agent, B2B ERP, and reliability engineering demos. Daily US EST, UK GMT, and EU CET overlap." />
+  <meta property="og:title" content="Joshua Pili | Full-Stack &amp; Systems Engineer" />
+  <meta property="og:description" content="Production B2B order-to-cash ERP, Cloudflare Workers DNS diagnostics, engineering notes, and clean-room Python webhook reliability code. Daily US EST, UK GMT, and EU CET overlap." />
   <meta property="og:url" content="https://jpili.github.io/" />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Joshua Pili Senior Full-Stack and AI Systems Engineer live demos portfolio" />
+  <meta property="og:image:alt" content="Joshua Pili Full-Stack and Systems Engineer portfolio and engineering notes" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Joshua Pili | Senior Full-Stack & AI Systems Engineer" />
-  <meta name="twitter:description" content="Interactive zero-login AI agent, B2B ERP, and reliability engineering demos. Daily US EST, UK GMT, and EU CET overlap." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png" />
+  <meta name="twitter:title" content="Joshua Pili | Full-Stack &amp; Systems Engineer" />
+  <meta name="twitter:description" content="Production B2B order-to-cash ERP, edge DNS diagnostics, engineering notes, and clean-room Python webhook code." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -33,8 +33,6 @@
       --border-strong: #c4c0b4;
       --accent: #0f5132;
       --accent-hover: #0a3b24;
-      --accent-soft: #eaf4ef;
-      --accent-border: #b3d8c6;
       --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -43,13 +41,18 @@
 
     * { box-sizing: border-box; }
     ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
-    html { font-size: 16px; }
+    html {
+      font-size: 16px;
+      scrollbar-color: var(--border-strong) var(--bg);
+      scrollbar-width: thin;
+    }
     body {
       margin: 0;
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.58;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
       caret-color: var(--accent);
     }
@@ -62,32 +65,33 @@
 
     code {
       font-family: var(--mono);
-      font-size: 0.85em;
-      padding: 0.12em 0.4em;
-      border-radius: 5px;
+      font-size: 0.84em;
+      padding: 0.1em 0.38em;
+      border-radius: 4px;
       background: var(--surface-tint);
       border: 1px solid var(--border);
       color: var(--ink);
     }
 
     .wrap {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 44px 20px 64px;
+      padding: 48px 20px 68px;
     }
 
     header {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 30px;
-      margin-bottom: 36px;
+      padding-bottom: 32px;
+      margin-bottom: 44px;
     }
 
     h1 {
       font-family: var(--display);
-      font-size: clamp(1.95rem, 4.3vw, 2.6rem);
+      font-size: clamp(2rem, 4.2vw, 2.6rem);
       font-weight: 700;
-      line-height: 1.12;
+      line-height: 1.1;
       letter-spacing: -0.025em;
+      text-wrap: balance;
       margin: 0 0 10px;
       color: var(--ink);
     }
@@ -112,16 +116,16 @@
 
     .subtitle {
       font-size: 1.0625rem;
-      color: var(--muted);
-      max-width: 68ch;
-      margin: 0 0 14px;
+      color: var(--ink);
+      max-width: 66ch;
+      margin: 0 0 12px;
       line-height: 1.56;
     }
 
     .meta {
       font-size: 0.875rem;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       max-width: 72ch;
     }
 
@@ -156,16 +160,25 @@
     }
     .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
-    section { margin-bottom: 40px; }
-    section:last-of-type { margin-bottom: 36px; }
+    section { margin-bottom: 48px; }
+    section:last-of-type { margin-bottom: 40px; }
 
     h2 {
       font-family: var(--display);
       font-size: 1.375rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+      text-wrap: balance;
       color: var(--ink);
-      margin: 0 0 16px;
+      margin: 0 0 8px;
+    }
+
+    .section-lead {
+      margin: 0 0 20px;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      max-width: 68ch;
+      line-height: 1.54;
     }
 
     .grid-two {
@@ -174,11 +187,11 @@
       gap: 16px;
     }
 
-    .card {
+    .entry {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -186,56 +199,67 @@
       box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 4px 12px rgba(19, 26, 23, 0.02);
       transition: border-color 150ms var(--ease);
     }
-    .card:hover { border-color: var(--border-strong); }
-    .card.featured { grid-column: 1 / -1; }
+    .entry:hover { border-color: var(--border-strong); }
+    .entry.full { grid-column: 1 / -1; }
 
-    .card h3 {
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+      margin-bottom: 10px;
+    }
+
+    .entry h3 {
       font-family: var(--display);
-      margin: 0 0 8px;
-      font-size: 1.0625rem;
+      margin: 0;
+      font-size: 1.075rem;
       font-weight: 700;
       line-height: 1.3;
       letter-spacing: -0.015em;
+      text-wrap: balance;
       color: var(--ink);
     }
 
-    .card p {
-      margin: 0 0 12px;
-      font-size: 0.875rem;
+    .entry-scope {
+      font-size: 0.8125rem;
+      font-weight: 600;
       color: var(--muted);
-      line-height: 1.56;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .cap-pill {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
       white-space: nowrap;
     }
 
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+    .entry p {
+      margin: 0 0 12px;
+      font-size: 0.925rem;
+      color: var(--muted);
+      line-height: 1.58;
+      max-width: 72ch;
+    }
+
+    .entry-stack {
+      margin: 0;
+      font-size: 0.825rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .entry-stack strong {
+      color: var(--ink);
       font-weight: 600;
     }
 
-    .card-links a {
+    .entry-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .entry-links a {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -244,19 +268,29 @@
       color: var(--accent);
       text-decoration: none;
       text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
     }
-    .card-links a:hover { text-decoration: underline; color: var(--accent-hover); }
+    .entry-links a:hover { text-decoration: underline; color: var(--accent-hover); }
+    .entry-note {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
     .link-arrow {
       width: 14px;
       height: 14px;
       flex-shrink: 0;
       transition: transform 150ms var(--ease);
     }
-    .card-links a:hover .link-arrow { transform: translateX(2px); }
+    .entry-links a:hover .link-arrow { transform: translateX(2px); }
 
     .stack-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
@@ -264,26 +298,26 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 18px 20px;
     }
     .stack-box h3 {
       font-family: var(--display);
-      margin: 0 0 6px;
-      font-size: 0.925rem;
+      margin: 0 0 8px;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--ink);
     }
     .stack-box p {
       margin: 0;
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       color: var(--muted);
-      line-height: 1.54;
+      line-height: 1.56;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 22px;
-      font-size: 0.85rem;
+      padding-top: 24px;
+      font-size: 0.875rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
@@ -301,11 +335,13 @@
       font-weight: 600;
       text-underline-offset: 3px;
     }
-    footer a:hover { text-decoration: underline; }
+    footer a:hover { text-decoration: underline; color: var(--accent); }
 
-    @media (max-width: 700px) {
-      .wrap { padding: 28px 16px 48px; }
-      .grid-two { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .wrap { padding: 30px 16px 50px; }
+      .grid-two, .stack-list { grid-template-columns: 1fr; }
+      .entry { padding: 18px 18px; }
+      .entry-scope { white-space: normal; }
       .actions .btn { flex: 1 1 auto; }
     }
 
@@ -320,7 +356,7 @@
     @media print {
       body { background: #ffffff; }
       .wrap { padding: 0; max-width: 100%; }
-      .card, .stack-box { box-shadow: none; break-inside: avoid; }
+      .entry, .stack-box { box-shadow: none; break-inside: avoid; }
       .actions { display: none; }
     }
   </style>
@@ -331,15 +367,15 @@
       <h1>Joshua Pili</h1>
       <div class="status-line">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>Independent Solo Engineer · Available Immediately</span>
+        <span>Independent Full-Stack &amp; Systems Engineer · Available for Remote Contracts</span>
       </div>
       <p class="subtitle">
-        Senior Full-Stack &amp; AI Systems Engineer (8+ yrs) building production LLM agents,
-        idempotent webhook &amp; payment pipelines, checkout/web fixes, and B2B Order-to-Cash ERPs.
+        Over 8 years building and maintaining internal business software, payment and webhook backends,
+        edge diagnostic services, and applied AI tools for operations teams.
       </p>
       <div class="meta">
         Manila, Philippines (UTC+8) · EU (Spanish) &amp; PH Citizen · Independent B2B Contractor ·
-        Daily US EST (08:00-12:00), UK GMT (09:00-16:00) &amp; EU CET (08:00-17:00) Overlap
+        Daily US EST (08:00-12:00), UK GMT (09:00-16:00), and EU CET (08:00-17:00) overlap
       </div>
       <div class="actions">
         <a class="btn primary" href="./resume.html">Resume (Web &amp; PDF)</a>
@@ -350,122 +386,93 @@
     </header>
 
     <main>
-      <section aria-labelledby="sec-demos">
-        <h2 id="sec-demos">Live Zero-Login Interactive Demos</h2>
+      <section aria-labelledby="sec-production">
+        <h2 id="sec-production">Production Systems &amp; Engineering Notes</h2>
+        <p class="section-lead">
+          Systems built and maintained in live use. Client repos stay private under NDA; the notes below cover the actual bugs and trade-offs.
+        </p>
+
         <div class="grid-two">
-          <article class="card featured">
+          <article class="entry full">
             <div>
-              <h3>Multi-Agent Supervisor (EU E-Commerce Sandbox)</h3>
-              <p>
-                Central AI supervisor coordinating 5 e-commerce specialist agents (Customer Service,
-                Klaviyo &amp; Email, Paid Ads, Content &amp; SEO, and Shopify Store Ops) across multiple
-                EU webshops. Safe checks run automatically, live store or ad-spend changes pause for
-                single-use human approval, busy store APIs auto-retry with clear visibility, dangerous
-                requests are blocked up front, and teams can add custom agents (such as bol.com) in plain
-                English with full self-hosting ownership.
-              </p>
-              <div class="pill-row">
-                <span class="cap-pill">Multi-Agent Supervisor</span>
-                <span class="cap-pill">Human Approval Safety</span>
-                <span class="cap-pill">Add Custom Agents</span>
-                <span class="cap-pill">Shopify / Klaviyo / Ads / bol</span>
+              <div class="entry-head">
+                <h3>Wholesale Distribution Order-to-Cash ERP</h3>
+                <span class="entry-scope">Private production · Jan 2024 - Present</span>
               </div>
+              <p>
+                17-module PHP/MySQL ERP handling roughly $805K+ USD/yr across 4,200+ annual orders, maintained on a &lt;5 hrs/wk retainer (1,350+ commits). Covers supplier-scoped tax booklet serials (SI/CR/DR), Date Order SOA aging with post-dated checks, chunked Microsoft Graph SharePoint sync, streaming keyset backups, and reversible JSON audit logs.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> PHP 8.3, MySQL, JavaScript, Microsoft Graph API, PHPUnit, Jest, Playwright
+              </p>
             </div>
-            <div class="card-links">
-              <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Live Demo</span>
+            <div class="entry-links">
+              <a href="./notes/wholesale-erp.html">
+                <span>Read Engineering Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
-              <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">Source Code &amp; Guide</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <h3>Meridian Multi-Channel AI Lead Ops</h3>
-              <p>
-                Serverless AI qualification console across Voice, Web, SMS, and Email with server-enforced
-                pre-LLM TCPA opt-out and prompt-injection gates, verified vs. inferred fact separation,
-                automatic Gemini 3.6 Flash to 3.5 Flash-Lite failover, native Cloudflare Workers rate limiting,
-                and n8n/Make/HubSpot webhook JSON.
-              </p>
-              <div class="pill-row">
-                <span class="cap-pill">Live LLM Worker</span>
-                <span class="cap-pill">Voice / Web / SMS / Email</span>
-                <span class="cap-pill">Pre-LLM TCPA Gate</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Live Demo</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="https://github.com/JPili/ai-lead-ops-agent" target="_blank" rel="noopener noreferrer">Source Code</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <h3>Northwind AI Support &amp; Order Triage Agent</h3>
-              <p>
-                Grounded SKU and order retrieval on Cloudflare Workers with automatic Gemini 3.6 Flash to
-                3.5 Flash-Lite failover, server-enforced prompt-injection and &gt;$100 refund approval gates,
-                strict JSON <code>responseSchema</code> webhooks, and native Cloudflare Workers rate limiting.
-              </p>
-              <div class="pill-row">
-                <span class="cap-pill">Live LLM Worker</span>
-                <span class="cap-pill">E-Commerce Triage</span>
-                <span class="cap-pill">JSON responseSchema</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Live Demo</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="https://github.com/JPili/ecom-ai-triage-agent" target="_blank" rel="noopener noreferrer">Source Code</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <h3>Crestline 5-Phase Commercial Intelligence UI</h3>
-              <p>
-                High-density 5-phase operational workspace with Admin, Loan Officer, and Analyst RBAC toggles,
-                interactive Connector Entitlements, Field Diff / Raw JSON inspection, verified vs. inferred score
-                meters, cross-phase entity suppression, and live opt-out permission gating.
-              </p>
-              <div class="pill-row">
-                <span class="cap-pill">Enterprise UI/UX</span>
-                <span class="cap-pill">3-Tier RBAC</span>
-                <span class="cap-pill">100+ User Workflow</span>
-              </div>
-            </div>
-            <div class="card-links">
-              <a href="./demos/cre-intelligence-ui-preview.html">
-                <span>Launch Interactive UI</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div>
-              <h3>LedgerCore Order-to-Cash ERP Sandbox</h3>
-              <p>
-                Brand-scrubbed 6-module mirror of a 17-module wholesale ERP ($805K+/yr, 4,200+ orders/yr):
-                sequential SI/CR/DR booklet serial controls, 30/60/90-day SOA aging with PDC preservation,
-                4-role departmental RBAC, reversible JSON audit rollback, and context-aware CSV/PDF print exports.
-              </p>
-              <div class="pill-row">
-                <span class="cap-pill">Production B2B ERP</span>
-                <span class="cap-pill">$805K+/yr Mirror</span>
-                <span class="cap-pill">JSON Audit Rollback</span>
-              </div>
-            </div>
-            <div class="card-links">
               <a href="./demos/ledgercore-erp-anonymized.html">
-                <span>Launch ERP Mirror</span>
+                <span>Anonymized UI Mirror (6 of 17 Modules)</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="entry full">
+            <div>
+              <div class="entry-head">
+                <h3>Edge DNS &amp; Email Authentication Diagnostics Engine</h3>
+                <span class="entry-scope">Cloudflare Workers · 2025 - Present</span>
+              </div>
+              <p>
+                Wave-batched recursive DNS-over-HTTPS diagnostics worker (300s edge cache, sub-50ms on cache hits) checking RFC 7208 SPF lookup budgets, MX and null-MX records, DMARC alignment, <code>_smtp._tls</code> (TLS-RPT), and RFC 8461 MTA-STS across 44 sender platforms. Pairs <code>mta-sts.*</code> host isolation, Cache API rate limiting, and multi-layer bot filtering with Playwright-gated CI/CD.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> Cloudflare Workers, JavaScript, DNS-over-HTTPS, Cache API, GitHub Actions, Playwright
+              </p>
+            </div>
+            <div class="entry-links">
+              <a href="./notes/edge-dns-engine.html">
+                <span>Read Engineering Note</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div>
+              <div class="entry-head">
+                <h3>Chat Exporter for WhatsApp Web</h3>
+                <span class="entry-scope">Chrome MV3 · Apr - Aug 2026</span>
+              </div>
+              <p>
+                Local browser extension scoped strictly to <code>web.whatsapp.com</code> with <code>activeTab</code> permissions (zero external network calls). Anchors on <code>data-pre-plain-text</code> nodes inside WhatsApp's virtualized scroll container, resolves regional date order from browser locale, preserves reactions, and exports offline HTML, JSON, and text.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> JavaScript, Chrome Extensions MV3, DOM APIs, FileReader
+              </p>
+            </div>
+            <div class="entry-links">
+              <span class="entry-note">Local Chrome extension · source available on request</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div>
+              <div class="entry-head">
+                <h3>Real-Time Python Streaming &amp; Native Linux Media Tooling</h3>
+                <span class="entry-scope">Private tooling · 2025 - 2026</span>
+              </div>
+              <p>
+                Built a Python 3 multimodal WebSocket client (Pydantic, httpx, automatic failover, Pytest across 13 modules) plus a zero-PyPI Linux desktop recorder. Uses system PyGObject (GTK 3, GStreamer 1.0, Cairo) and PipeWire to write faststart H.264/AAC MP4s, tested in headless GitHub Actions under Xvfb.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> Python 3, WebSockets, Pydantic, Pytest, GTK 3, GStreamer 1.0, PipeWire, Xvfb CI
+              </p>
+            </div>
+            <div class="entry-links">
+              <a href="./resume.html#experience">
+                <span>Experience &amp; Resume</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
@@ -473,24 +480,31 @@
         </div>
       </section>
 
-      <section aria-labelledby="sec-backend">
-        <h2 id="sec-backend">Production Backend &amp; Reliability Code</h2>
+      <section aria-labelledby="sec-public">
+        <h2 id="sec-public">Public Code &amp; Working Prototype</h2>
+        <p class="section-lead">
+          Inspectable clean-room backend code and one working prototype built on fictional storefront fixtures.
+        </p>
+
         <div class="grid-two">
-          <article class="card">
+          <article class="entry">
             <div>
-              <h3>Idempotent Webhook &amp; Integer-Cent Ledger Engine</h3>
-              <p>
-                Clean-room Python reference architecture enforcing raw-body constant-time HMAC-SHA256 verification,
-                transactional <code>UNIQUE(event_id)</code> idempotency, finalized-event allowlists, integer-cent
-                balance checks, and uncertain-write reconciliation after timeouts.
-              </p>
-              <div class="pill-row">
-                <span class="cap-pill">Python 3</span>
-                <span class="cap-pill">HMAC Webhooks</span>
-                <span class="cap-pill">Integer-Cent Ledger</span>
+              <div class="entry-head">
+                <h3>Idempotent Payment Webhook &amp; Integer-Cent Ledger</h3>
+                <span class="entry-scope">Clean-room Python sample</span>
               </div>
+              <p>
+                Dependency-free Python 3 reference implementing raw-body <code>HMAC-SHA256</code> verification, transactional <code>UNIQUE(event_id)</code> deduplication, settled vs. staged vs. dead-letter routing, integer-cent balance guards, and timeout reconciliation before retries.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> Python 3, SQLite (PostgreSQL ON CONFLICT pattern), HMAC-SHA256, unittest
+              </p>
             </div>
-            <div class="card-links">
+            <div class="entry-links">
+              <a href="./notes/idempotent-webhooks.html">
+                <span>Read Engineering Note</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
               <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">
                 <span>Inspect Python Repo</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -498,23 +512,26 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="entry">
             <div>
-              <h3>Real-Time Python AI Pipeline &amp; Edge QA Suite</h3>
-              <p>
-                Engineered a real-time Python 3 streaming multimodal AI pipeline (WebSockets, Pydantic, httpx,
-                automatic failover, 119 Pytest checks across 13 modules) and an edge diagnostics platform
-                backed by 91/91 GitHub Actions unit, integration, and Playwright E2E checks.
-              </p>
-              <div class="pill-row">
-                <span class="cap-pill">Private Production Systems</span>
-                <span class="cap-pill">119 Pytest Checks</span>
-                <span class="cap-pill">91/91 CI &amp; E2E</span>
+              <div class="entry-head">
+                <h3>Multi-Store E-Commerce AI Supervisor</h3>
+                <span class="entry-scope">Working prototype · sandbox data</span>
               </div>
+              <p>
+                Cloudflare Workers prototype on fictional store data showing read/write orchestration safety. Read tasks run directly, live store or ad writes pause for single-use HMAC approvals, HTTP 429 faults retry with backoff, and custom specialists stay clamped by server policy.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini Flash (with fallback), HMAC-SHA256
+              </p>
             </div>
-            <div class="card-links">
-              <a href="./resume.html#edge-qa">
-                <span>Read Full Experience &amp; Specs</span>
+            <div class="entry-links">
+              <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Launch Prototype Sandbox</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">
+                <span>Inspect Source Code</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
@@ -526,23 +543,23 @@
         <h2 id="sec-stack">Core Engineering Stack</h2>
         <div class="stack-list">
           <div class="stack-box">
-            <h3>AI Agents &amp; Automation</h3>
-            <p>Claude, Gemini &amp; OpenAI APIs, Structured JSON Tool Calling, Custom MCP Tools, Guardrails &amp; Evals, n8n, Make, Zapier, CRM/Slack Webhooks</p>
+            <h3>Backend, Data &amp; Billing</h3>
+            <p>Python 3 (WebSockets, Pydantic, httpx, Pytest), PHP 8.3, TypeScript, Node.js, PostgreSQL, MySQL, SQLite, Stripe Checkout &amp; Webhooks, Microsoft Graph API, OAuth 2.0</p>
           </div>
           <div class="stack-box">
-            <h3>Full-Stack &amp; Backend</h3>
-            <p>Python 3 (Pydantic, WebSockets, httpx, Pytest), TypeScript, JavaScript (Node.js), Next.js, React, PHP 8.3, Shopify, WooCommerce, Stripe</p>
+            <h3>Web, Edge &amp; Testing</h3>
+            <p>JavaScript, React, Next.js, HTML5/CSS3, Chrome MV3, Cloudflare Workers &amp; KV, DNS-over-HTTPS, Email Auth (SPF, DKIM, DMARC, MTA-STS), Linux (GTK 3, GStreamer, PipeWire), GitHub Actions, Playwright E2E</p>
           </div>
           <div class="stack-box">
-            <h3>Data, Cloud &amp; QA</h3>
-            <p>PostgreSQL, MySQL, Supabase (Auth, RLS), Cloudflare Workers &amp; KV, GCP, Vercel, Docker, GitHub Actions CI/CD, Playwright Chromium E2E</p>
+            <h3>Applied AI &amp; Integrations</h3>
+            <p>Gemini, Claude &amp; OpenAI APIs, structured JSON tool calling, human approval flows, server-side permission guardrails, n8n, Make, Shopify, WooCommerce, Klaviyo, HubSpot webhooks</p>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <span>100% solo engineering delivery: no agencies, no junior handoffs. Open to remote contracts, part-time retainers (15-25h/wk), or scoped paid starter sprints.</span>
+      <span>Independent B2B contractor · Direct end-to-end delivery and maintenance. Open to remote contracts, part-time retainers (15-25 hrs/wk), or scoped starter sprints.</span>
       <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
     </footer>
   </div>

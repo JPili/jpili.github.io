@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edge DNS &amp; Email Auth Diagnostics Engine | Engineering Note | Joshua Pili</title>
+  <meta name="description" content="Engineering note on building a wave-batched recursive DNS-over-HTTPS diagnostics worker on Cloudflare Workers: RFC 7208 SPF tree evaluation, MTA-STS host isolation, Cache API rate limiting, multi-layer bot filtering, and 3-tier Playwright CI/CD." />
+  <link rel="canonical" href="https://jpili.github.io/notes/edge-dns-engine.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-tint: #f4f2ec;
+      --ink: #131a17;
+      --muted: #4a5550;
+      --border: #dfdcd3;
+      --border-strong: #c4c0b4;
+      --accent: #0f5132;
+      --accent-hover: #0a3b24;
+      --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
+    html {
+      font-size: 16px;
+      scrollbar-color: var(--border-strong) var(--bg);
+      scrollbar-width: thin;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 68px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .nav-link:hover { color: var(--accent); }
+
+    .article-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 38px 40px 42px;
+      box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 8px 24px rgba(19, 26, 23, 0.03);
+    }
+
+    header.note-head {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 3.8vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .note-meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      color: var(--ink);
+      margin: 30px 0 10px;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 0.975rem;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    p strong { color: var(--ink); font-weight: 600; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      padding: 0.1em 0.38em;
+      border-radius: 4px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    pre {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    pre code {
+      padding: 0;
+      border: none;
+      background: transparent;
+      font-size: inherit;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 20px 14px 48px; }
+      .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .wrap { max-width: 100%; padding: 0; }
+      .top-nav, footer { display: none; }
+      .article-sheet { border: none; box-shadow: none; padding: 0; }
+      a { color: var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav" aria-label="Note navigation">
+      <a class="nav-link" href="../">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Back to Portfolio</span>
+      </a>
+      <a class="nav-link" href="../resume.html#edge-qa">Resume</a>
+    </nav>
+
+    <article class="article-sheet">
+      <header class="note-head">
+        <h1>Edge DNS &amp; Email Authentication Diagnostics Engine</h1>
+        <p class="note-meta">
+          Cloudflare Workers · 2025 - Present · JavaScript, DNS-over-HTTPS, Cache API, GitHub Actions, Playwright
+        </p>
+      </header>
+
+      <h2>Recursive SPF Traversal Without Timing Out</h2>
+      <p>
+        A single root TXT query misses most real email authentication failures. Nested SaaS <code>include:</code> trees routinely breach RFC 7208's 10-lookup limit three hops deep, duplicate <code>v=spf1</code> or <code>v=DMARC1</code> records trigger immediate permerrors, an <code>all</code> qualifier suppresses a trailing <code>redirect=</code> modifier, and subdomains inherit organizational DMARC policies under RFC 7489.
+      </p>
+      <p>
+        I built a stateless Cloudflare Workers diagnostics engine using wave-batched DNS-over-HTTPS (DoH) queries cached for 300 seconds in <code>caches.default</code> (sub-50ms on cache hits). Batch 1 dispatches 5 parallel queries (<code>_dmarc</code>, root <code>TXT</code>, <code>MX</code> including null-MX detection, <code>_mta-sts</code>, and <code>_smtp._tls</code>) with a 2,200 ms abort timeout. Wave 1 bundles organizational DMARC fallback, first-hop SPF targets, and HTTPS MTA-STS policy probes into one round-trip, followed by bounded breadth-first expansion up to depth 5:
+      </p>
+      <pre><code>const maxSpfQueries = rootSpfMeta.count &gt; 10 ? 8 : 12;
+for (let d = 2; d &lt;= 5 &amp;&amp; frontier.length &amp;&amp; used &lt; maxSpfQueries; d++) {
+  const next = collectNextSpfTargets(frontier);
+  used += next.length;
+  const res = await Promise.allSettled(
+    next.map((dom) =&gt; queryDohJson(dom, "TXT"))
+  );
+  frontier = recordResolvedNodes(next, res, spfNodeMap);
+}</code></pre>
+      <p>
+        <code>countDirectSpfLookups()</code> counts <code>include:</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, and <code>exists</code>, ignores <code>redirect=</code> whenever an <code>all</code> mechanism appears in the same record (RFC 7208 Section 6.1), flags <code>%{...}</code> macros without issuing broken queries, and passes a visited stack through <code>evaluateSpfTree()</code> to detect include cycles. Normalized SPF (root and nested) and MX records match against 44 sender platform signatures (Google Workspace, Microsoft 365, Klaviyo, Resend, Stripe, HubSpot, and others) while skipping self-domain false positives.
+      </p>
+
+      <h2>Host Isolation and Abuse Controls</h2>
+      <p>
+        Requests hitting <code>mta-sts.*</code> strictly serve <code>GET</code>/<code>HEAD</code> on <code>/.well-known/mta-sts.txt</code> and return <code>404</code> with <code>noindex</code> everywhere else, stopping Certificate Transparency crawlers from probing application routes. Traffic on <code>www.</code> normalizes via 301 to apex, and same-host MTA-STS verification short-circuits locally to avoid Cloudflare Error 1042 self-fetch blocks.
+      </p>
+      <p>
+        Public scan routes apply per-IP limits (15 scans per 10-minute bucket) via SHA-256-hashed keys in <code>caches.default</code>. Client telemetry endpoints pass through multi-layer bot filtering checking bot user agents, cross-site <code>Sec-Fetch-Site</code> and <code>Origin</code> mismatches, headless signatures, sandbox IP prefixes, and datacenter ASNs on unattributed opens while leaving interactive user events untouched.
+      </p>
+
+      <h2>Staging, Preview, and Prod Gates</h2>
+      <p>
+        GitHub Actions runs automated unit, integration, and Playwright headless Chromium E2E suites before touching Cloudflare. Pushes to staging update an isolated staging worker, pull requests upload non-live <code>wrangler versions upload</code> preview URLs, and production deploys only after all checks pass, followed by live health and MTA-STS verification.
+      </p>
+
+      <h2>Where Workers Stop Fitting</h2>
+      <p>
+        Stateless Workers keep latency tight and operational overhead near zero, with two known limits. Bounding SPF traversal to 12 DoH queries protects Worker subrequest budgets by truncating extreme chains (which already exceed RFC 7208's 10-lookup cap). Likewise, <code>caches.default</code> rate limiting is regional per edge PoP rather than globally strict; under sustained multi-tenant abuse, I would move counters to Durable Objects or Cloudflare's native Rate Limiting binding and persist historical DNS diffs in D1 or PostgreSQL for regression alerts.
+      </p>
+    </article>
+
+    <footer>
+      <div class="foot-links">
+        <a href="../">Portfolio</a>
+        <a href="./wholesale-erp.html">Prev: Wholesale ERP</a>
+        <a href="./idempotent-webhooks.html">Next: Idempotent Webhooks</a>
+      </div>
+      <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+    </footer>
+  </div>
+</body>
+</html>

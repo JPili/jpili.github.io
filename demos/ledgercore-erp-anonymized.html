@@ -3,28 +3,27 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LedgerCore ERP | Anonymized Multi-Warehouse Distribution &amp; Billing System</title>
-<meta name="description" content="Brand-scrubbed interactive 6-module B2B wholesale distribution and billing ERP mirror from a 17-module, $805K+/yr, 4,200+ order deployment with 4-role RBAC, sequential invoice serials, PDC clearing, JSON rollback, and CSV/PDF export." />
+<title>Wholesale Order-to-Cash ERP | Anonymized Static Mirror</title>
+<meta name="description" content="Anonymized interactive 6-module static UI mirror of a 17-module PHP/MySQL wholesale distribution ERP (~$805K+/yr, 4,200+ orders/yr) with 4-role RBAC, supplier-scoped invoice serials, PDC clearing, JSON rollback, and CSV/PDF export." />
 <link rel="canonical" href="https://jpili.github.io/demos/ledgercore-erp-anonymized.html" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='%231D4ED8'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='%2360A5FA'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='%2360A5FA'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1.5' fill='%2334D399'/%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jpili.github.io/demos/ledgercore-erp-anonymized.html" />
-<meta property="og:title" content="LedgerCore ERP | Multi-Warehouse Distribution &amp; Billing Mirror" />
-<meta property="og:description" content="Interactive 6-module B2B Order-to-Cash ERP demo with 4-role departmental RBAC, 30/60/90-day Statements of Account, post-dated check tracking, reversible JSON rollback, and context-aware exports." />
-<meta property="og:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png" />
+<meta property="og:title" content="Wholesale Order-to-Cash ERP | Anonymized Static Mirror" />
+<meta property="og:description" content="Interactive 6-module static UI mirror with 4-role departmental RBAC, supplier-scoped booklet serials, 30/60/90-day Statements of Account, post-dated check tracking, reversible JSON rollback, and CSV/PDF exports." />
+<meta property="og:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261209" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="LedgerCore Order-to-Cash ERP sandbox interface" />
+<meta property="og:image:alt" content="Wholesale Order-to-Cash ERP anonymized static UI mirror" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="LedgerCore ERP | Multi-Warehouse Distribution &amp; Billing Mirror" />
-<meta name="twitter:description" content="Brand-scrubbed 6-module B2B wholesale ERP mirror from a live 17-module, $805K+/yr deployment." />
-<meta name="twitter:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png" />
+<meta name="twitter:title" content="Wholesale Order-to-Cash ERP | Anonymized Static Mirror" />
+<meta name="twitter:description" content="Anonymized 6-module static UI mirror of a live 17-module PHP/MySQL wholesale ERP (~$805K+/yr)." />
+<meta name="twitter:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261209" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    /* Operate Mode: Institutional Clearinghouse Ledger */
     --bg-canvas: #f1f5f9;
     --bg-card: #ffffff;
     --bg-subtle: #e8eef5;
@@ -116,7 +115,7 @@
     min-height: 100vh;
   }
 
-  /* Institutional Clearinghouse Navy Sidebar */
+  /* Sidebar navigation */
   .sidebar {
     background: var(--sidebar-bg);
     color: var(--sidebar-text);
@@ -253,7 +252,7 @@
     gap: 5px;
   }
 
-  /* Main Daylight Surface */
+  /* Main workspace */
   .main { display: flex; flex-direction: column; min-width: 0; }
   .topbar {
     min-height: 58px;
@@ -337,7 +336,7 @@
   .pill-overdue { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
   .pill-blue { background: var(--blue-bg); border-color: var(--blue-border); color: var(--accent); }
 
-  /* Symmetric 6-Cell Financial & 4-Cell Warehouse KPI Strips */
+  /* Financial and warehouse KPI strips */
   .metric-strip {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -564,8 +563,8 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       </div>
       <div>
-        <div class="brand-title">LedgerCore ERP</div>
-        <div class="brand-sub">Alderbrook Wholesale Supply (Sanitized)</div>
+        <div class="brand-title">Wholesale Order-to-Cash ERP</div>
+        <div class="brand-sub">Anonymized Static Mirror (6 of 17 Modules)</div>
       </div>
     </div>
 
@@ -593,7 +592,7 @@
       <button type="button" class="nav-btn" data-view="booklets" data-roles="admin,invoicing">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>Invoice Stock Booklets</span>
-        <span class="nav-badge mono">3 types</span>
+        <span class="nav-badge mono">4 series</span>
       </button>
       <button type="button" class="nav-btn" data-view="accounting" data-roles="admin,accounting">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -619,9 +618,9 @@
     </nav>
 
     <div class="sidebar-footer">
-      <div style="color:#f1f5f9;font-weight:600;">Production Lineage</div>
-      <div>Brand-scrubbed 6-module mirror of a 17-module wholesale ERP ($805K+/yr, 4,200+ orders/yr, 14 custom MySQL tables, 4 roles).</div>
-      <div class="mono" style="padding-top:3px;">Built by Joshua Pili</div>
+      <div style="color:#f1f5f9;font-weight:600;">Static UI Mirror</div>
+      <div>Anonymized 6-module mirror of a live 17-module PHP/MySQL wholesale ERP (~$805K+/yr, 4,200+ orders/yr, 4 roles). All names and figures are sample data.</div>
+      <div style="padding-top:3px;"><a href="../notes/wholesale-erp.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">Read Engineering Note</a></div>
     </div>
   </aside>
 
@@ -644,7 +643,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           <span>Print / PDF</span>
         </button>
-        <span class="pill pill-blue mono">Single-Tenant · 0 Client PII</span>
+        <span class="pill pill-blue mono">Static Mirror · Sample Data</span>
       </div>
     </header>
 
@@ -652,9 +651,9 @@
       <!-- Financial KPI Strip (Admin, Accounting, Invoicing) -->
       <div class="metric-strip tnum" id="financialKpiStrip" aria-label="Order-to-cash financial metrics">
         <div class="metric-cell">
-          <div class="metric-k">Annualized Order Volume</div>
-          <div class="metric-v">$812,400</div>
-          <div class="metric-s">4,280+ orders tracked</div>
+          <div class="metric-k">Production Scale (Anonymized)</div>
+          <div class="metric-v">~$805K+/yr</div>
+          <div class="metric-s">4,200+ annual orders tracked</div>
         </div>
         <div class="metric-cell">
           <div class="metric-k">Collected / Paid Orders</div>
@@ -673,7 +672,7 @@
         </div>
         <div class="metric-cell">
           <div class="metric-k">Invoice Booklets Active</div>
-          <div class="metric-v" id="kpiBooklets">18 / 22</div>
+          <div class="metric-v" id="kpiBooklets">20 / 26</div>
           <div class="metric-s">SI · CR · DR serial audit</div>
         </div>
         <div class="metric-cell">
@@ -723,7 +722,7 @@
               <div class="field">
                 <label for="newClient">Client Account</label>
                 <select id="newClient">
-                  <option>Apex Mechanical Supply</option>
+                  <option>Cedar Ridge Mechanical Supply</option>
                   <option>Great Lakes Electrical Co.</option>
                   <option>Summit Builders &amp; Hardware</option>
                   <option>Northcoast Plumbing Wholesale</option>
@@ -731,11 +730,12 @@
                 </select>
               </div>
               <div class="field">
-                <label for="newBooklet">Booklet Type</label>
+                <label for="newBooklet">Supplier Booklet Series</label>
                 <select id="newBooklet">
-                  <option value="SI">Sales Invoice (SI)</option>
-                  <option value="CR">Collection Receipt (CR)</option>
-                  <option value="DR">Delivery Receipt (DR)</option>
+                  <option value="SI-MSS">Sales Invoice (SI) · Midwest Steel Supply</option>
+                  <option value="SI-BEP">Sales Invoice (SI) · Bayside Electrical Parts</option>
+                  <option value="CR-MSS">Collection Receipt (CR) · Midwest Steel Supply</option>
+                  <option value="DR-MSS">Delivery Receipt (DR) · Midwest Steel Supply</option>
                 </select>
               </div>
               <div class="field">
@@ -762,6 +762,7 @@
                 <thead>
                   <tr>
                     <th>Order #</th>
+                    <th>Order Date</th>
                     <th>Serial &amp; Booklet</th>
                     <th>Client &amp; Agent</th>
                     <th>Warehouse</th>
@@ -789,9 +790,10 @@
             <div class="inline-controls">
               <label class="sr-only" for="registerBookletType">Select booklet type to register</label>
               <select id="registerBookletType" class="inline-select">
-                <option value="SI">Sales Invoice (SI) +50 leaves</option>
-                <option value="CR">Collection Receipt (CR) +50 leaves</option>
-                <option value="DR">Delivery Receipt (DR) +50 leaves</option>
+                <option value="SI-MSS">SI · Midwest Steel Supply (+50 leaves)</option>
+                <option value="SI-BEP">SI · Bayside Electrical Parts (+50 leaves)</option>
+                <option value="CR-MSS">CR · Midwest Steel Supply (+50 leaves)</option>
+                <option value="DR-MSS">DR · Midwest Steel Supply (+50 leaves)</option>
               </select>
               <button type="button" class="btn btn-primary" id="btnIssueBooklet">Register New 50-Leaf Booklet</button>
             </div>
@@ -801,6 +803,7 @@
               <thead>
                 <tr>
                   <th>Booklet Type</th>
+                  <th>Supplier</th>
                   <th>Batch / Serial Range</th>
                   <th>Booklets Used / Total</th>
                   <th>Next Active Serial</th>
@@ -983,6 +986,15 @@ function pastTimestamp(hoursAgo) {
   return `${y}-${m}-${day} ${hh}:${mm}`;
 }
 
+function pastDateIso(daysAgo) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 const PDC_MATURITY = formatOffsetDate(6);
 
 const erp = {
@@ -992,21 +1004,22 @@ const erp = {
   nextOrderNum: 4287,
   nextAuditNum: 104,
   orders: [
-    { id: 'ORD-4286', serial: 'SI #10458', booklet: 'SI', client: 'Apex Mechanical Supply', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 14200, payment: 'Wire Ref #88412 · Net 30', status: 'Paid', days: 8 },
-    { id: 'ORD-4285', serial: 'SI #10457', booklet: 'SI', client: 'Great Lakes Electrical Co.', agent: 'J. Morales', hub: 'Hub B (North)', amount: 11850, payment: `PDC #048192 (Matures ${PDC_MATURITY})`, status: 'Pending', days: 22 },
-    { id: 'ORD-4284', serial: 'SI #10456', booklet: 'SI', client: 'Summit Builders & Hardware', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 12640, payment: 'Unpaid · Net 30 (48d past due)', status: 'Overdue', days: 48 },
-    { id: 'ORD-4283', serial: 'CR #08214', booklet: 'CR', client: 'Northcoast Plumbing Wholesale', agent: 'A. Reyes', hub: 'Hub C (South)', amount: 21400, payment: 'ACH Settled · Full', status: 'Paid', days: 12 },
-    { id: 'ORD-4282', serial: 'SI #10455', booklet: 'SI', client: 'Heartland Industrial Parts', agent: 'J. Morales', hub: 'Hub B (North)', amount: 5780, payment: 'Unpaid · Net 30 (74d past due)', status: 'Overdue', days: 74 },
-    { id: 'ORD-4281', serial: 'DR #05119', booklet: 'DR', client: 'Apex Mechanical Supply', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 17250, payment: 'ACH Settled · Full', status: 'Paid', days: 15 }
+    { id: 'ORD-4286', orderDate: pastDateIso(8), serial: 'SI #10458', booklet: 'SI-MSS', client: 'Cedar Ridge Mechanical Supply', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 14200, payment: 'Wire Ref #88412 · Net 30', status: 'Paid', days: 8 },
+    { id: 'ORD-4285', orderDate: pastDateIso(22), serial: 'SI #10086', booklet: 'SI-BEP', client: 'Great Lakes Electrical Co.', agent: 'J. Morales', hub: 'Hub B (North)', amount: 11850, payment: `PDC #048192 (Matures ${PDC_MATURITY})`, status: 'Pending', days: 22 },
+    { id: 'ORD-4284', orderDate: pastDateIso(48), serial: 'SI #10457', booklet: 'SI-MSS', client: 'Summit Builders & Hardware', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 12640, payment: 'Unpaid · Net 30 (48d past due)', status: 'Overdue', days: 48 },
+    { id: 'ORD-4283', orderDate: pastDateIso(12), serial: 'CR #08214', booklet: 'CR-MSS', client: 'Northcoast Plumbing Wholesale', agent: 'A. Reyes', hub: 'Hub C (South)', amount: 21400, payment: 'ACH Settled · Full', status: 'Paid', days: 12 },
+    { id: 'ORD-4282', orderDate: pastDateIso(74), serial: 'SI #10085', booklet: 'SI-BEP', client: 'Heartland Industrial Parts', agent: 'J. Morales', hub: 'Hub B (North)', amount: 5780, payment: 'Unpaid · Net 30 (74d past due)', status: 'Overdue', days: 74 },
+    { id: 'ORD-4281', orderDate: pastDateIso(15), serial: 'DR #05119', booklet: 'DR-MSS', client: 'Cedar Ridge Mechanical Supply', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 17250, payment: 'ACH Settled · Full', status: 'Paid', days: 15 }
   ],
   booklets: [
-    { code: 'SI', type: 'Sales Invoice (SI)', startSerial: 10001, total: 12, leavesPerBooklet: 50, leavesUsed: 458, voided: '10412, 10441' },
-    { code: 'CR', type: 'Collection Receipt (CR)', startSerial: 8001, total: 6, leavesPerBooklet: 50, leavesUsed: 214, voided: '08190' },
-    { code: 'DR', type: 'Delivery Receipt (DR)', startSerial: 5001, total: 4, leavesPerBooklet: 50, leavesUsed: 119, voided: 'None' }
+    { id: 'SI-MSS', code: 'SI', supplier: 'Midwest Steel Supply', type: 'Sales Invoice (SI)', startSerial: 10001, total: 12, leavesPerBooklet: 50, leavesUsed: 458, voided: '10412, 10441' },
+    { id: 'SI-BEP', code: 'SI', supplier: 'Bayside Electrical Parts', type: 'Sales Invoice (SI)', startSerial: 10001, total: 4, leavesPerBooklet: 50, leavesUsed: 86, voided: '10042 (isolated from Midwest Steel)' },
+    { id: 'CR-MSS', code: 'CR', supplier: 'Midwest Steel Supply', type: 'Collection Receipt (CR)', startSerial: 8001, total: 6, leavesPerBooklet: 50, leavesUsed: 214, voided: '08190' },
+    { id: 'DR-MSS', code: 'DR', supplier: 'Midwest Steel Supply', type: 'Delivery Receipt (DR)', startSerial: 5001, total: 4, leavesPerBooklet: 50, leavesUsed: 119, voided: 'None' }
   ],
   inventory: [
     { sku: 'SKU-4012', name: 'Industrial Steel Conduit 2" (Bundle/10)', hubA: 142, hubB: 68, hubC: 34, reorderAt: 40, supplier: 'Midwest Steel Supply' },
-    { sku: 'SKU-4088', name: 'Heavy-Duty Breaker Panel 200A', hubA: 12, hubB: 4, hubC: 2, reorderAt: 25, supplier: 'Vanguard Electrical' },
+    { sku: 'SKU-4088', name: 'Heavy-Duty Breaker Panel 200A', hubA: 12, hubB: 4, hubC: 2, reorderAt: 25, supplier: 'Bayside Electrical Parts' },
     { sku: 'SKU-5104', name: 'Commercial Copper Coupling Kit', hubA: 310, hubB: 195, hubC: 140, reorderAt: 80, supplier: 'Northern Brass Mfg.' },
     { sku: 'SKU-6220', name: 'Hydraulic Pressure Valve 3000 PSI', hubA: 3, hubB: 0, hubC: 1, reorderAt: 15, supplier: 'Precision Flow Corp.' }
   ],
@@ -1041,7 +1054,7 @@ const erp = {
       targetType: 'order_create',
       targetId: 'ORD-4286',
       before: null,
-      after: { id: 'ORD-4286', serial: 'SI #10458', booklet: 'SI', amount: 14200 },
+      after: { id: 'ORD-4286', serial: 'SI #10458', booklet: 'SI-MSS', amount: 14200 },
       reversible: true,
       rolledBack: false
     },
@@ -1278,7 +1291,7 @@ function getFilteredOrders(q = getSearchQuery()) {
   return erp.orders.filter(o => {
     if (erp.filter !== 'all' && o.status !== erp.filter) return false;
     if (q) {
-      const hay = `${o.id} ${o.serial} ${o.client} ${o.agent} ${o.hub} ${o.payment} ${o.status}`.toLowerCase();
+      const hay = `${o.id} ${o.orderDate} ${o.serial} ${o.client} ${o.agent} ${o.hub} ${o.payment} ${o.status}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1289,7 +1302,7 @@ function getFilteredBooklets(q = getSearchQuery()) {
   return erp.booklets.filter(b => {
     if (!q) return true;
     const s = bookletStats(b);
-    return `${b.type} ${b.code} ${s.range} ${b.voided} ${s.nextSerial}`.toLowerCase().includes(q);
+    return `${b.type} ${b.code} ${b.supplier} ${s.range} ${b.voided} ${s.nextSerial}`.toLowerCase().includes(q);
   });
 }
 
@@ -1359,7 +1372,7 @@ function getRollbackBlocker(entry) {
       return 'Cannot roll back: target order no longer exists';
     }
   } else if (entry.targetType === 'booklet_register') {
-    const bObj = erp.booklets.find(b => b.code === entry.targetId);
+    const bObj = erp.booklets.find(b => b.id === entry.targetId);
     if (!bObj || !entry.before) return 'Cannot roll back: booklet record unavailable';
     const prevCapacity = entry.before.total * bObj.leavesPerBooklet;
     if (bObj.leavesUsed > prevCapacity) {
@@ -1408,6 +1421,7 @@ function renderOrders() {
     }
     return `<tr>
       <td class="mono"><strong>${escapeHtml(o.id)}</strong></td>
+      <td class="mono">${escapeHtml(o.orderDate)}</td>
       <td class="mono">${escapeHtml(o.serial)}</td>
       <td><strong>${escapeHtml(o.client)}</strong><div class="panel-sub">Agent: ${escapeHtml(o.agent)}</div></td>
       <td>${escapeHtml(o.hub)}</td>
@@ -1416,7 +1430,7 @@ function renderOrders() {
       <td><span class="pill ${cls}">${escapeHtml(o.status)}</span></td>
       <td class="col-action">${act}</td>
     </tr>`;
-  }).join('') || '<tr><td colspan="8" class="empty-state">No matching orders found. Clear your search or status filter.</td></tr>';
+  }).join('') || '<tr><td colspan="9" class="empty-state">No matching orders found. Clear your search or status filter.</td></tr>';
 
   document.querySelectorAll('button[data-pay]').forEach(btn => {
     btn.onclick = () => {
@@ -1461,6 +1475,7 @@ function renderBooklets() {
       : 'EXHAUSTED';
     return `<tr>
       <td><strong>${escapeHtml(b.type)}</strong><div class="panel-sub">${s.remaining} leaves remaining</div></td>
+      <td>${escapeHtml(b.supplier)}</td>
       <td class="mono">${escapeHtml(s.range)}</td>
       <td><strong>${s.usedBooklets}</strong> / ${b.total} booklets</td>
       <td class="mono" style="color:${s.remaining > 0 ? 'var(--accent)' : 'var(--rose)'};font-weight:700;">${escapeHtml(nextText)}</td>
@@ -1473,7 +1488,7 @@ function renderBooklets() {
         <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${s.pct}%;"></div></div>
       </td>
     </tr>`;
-  }).join('') || '<tr><td colspan="6" class="empty-state">No invoice booklets match your filter query.</td></tr>';
+  }).join('') || '<tr><td colspan="7" class="empty-state">No invoice booklets match your filter query.</td></tr>';
 }
 
 function renderAging() {
@@ -1690,13 +1705,13 @@ function executeRollback(auditId) {
     }
     const removedOrder = erp.orders[idx];
     erp.orders.splice(idx, 1);
-    const bObj = erp.booklets.find(b => b.code === entry.after.booklet);
+    const bObj = erp.booklets.find(b => b.id === entry.after.booklet);
     if (bObj) {
       const orderSerialNum = parseSerialNum(entry.after.serial);
       const entryIdx = erp.audit.indexOf(entry);
       const hasNewerOrderOnBooklet = erp.audit
         .slice(0, entryIdx)
-        .some(a => a.targetType === 'order_create' && !a.rolledBack && a.after && a.after.booklet === bObj.code);
+        .some(a => a.targetType === 'order_create' && !a.rolledBack && a.after && a.after.booklet === bObj.id);
       const isTail = orderSerialNum !== null && orderSerialNum === (bObj.startSerial + bObj.leavesUsed - 1);
       if (isTail && !hasNewerOrderOnBooklet && bObj.leavesUsed > 0) {
         bObj.leavesUsed -= 1;
@@ -1717,7 +1732,7 @@ function executeRollback(auditId) {
       ord.payment = entry.before.payment;
     }
   } else if (entry.targetType === 'booklet_register') {
-    const bObj = erp.booklets.find(b => b.code === entry.targetId);
+    const bObj = erp.booklets.find(b => b.id === entry.targetId);
     if (!bObj || !entry.before || bObj.leavesUsed > entry.before.total * bObj.leavesPerBooklet) {
       toast('Rollback blocked: allocated serials depend on this booklet batch.');
       return;
@@ -1902,15 +1917,15 @@ document.getElementById('btnAddOrder').onclick = () => {
     return;
   }
 
-  const bType = document.getElementById('newBooklet').value;
-  const bObj = erp.booklets.find(b => b.code === bType);
+  const bId = document.getElementById('newBooklet').value;
+  const bObj = erp.booklets.find(b => b.id === bId);
   const stats = bookletStats(bObj);
 
   if (stats.remaining <= 0) {
     amtInput.classList.remove('input-error');
-    errBox.textContent = `Serial Capacity Exhausted: ${bObj.type} has 0 leaves left. Register a new 50-leaf booklet in Invoice Stock Booklets first.`;
+    errBox.textContent = `Serial Capacity Exhausted: ${bObj.type} (${bObj.supplier}) has 0 leaves left. Register a new 50-leaf booklet in Invoice Stock Booklets first.`;
     errBox.style.display = 'block';
-    toast(`Cannot allocate ${bType} serial: booklet stock exhausted.`);
+    toast(`Cannot allocate ${bObj.code} serial: booklet stock exhausted.`);
     return;
   }
 
@@ -1918,14 +1933,15 @@ document.getElementById('btnAddOrder').onclick = () => {
 
   const amt = roundUsd(parsed);
   const client = document.getElementById('newClient').value;
-  const serial = `${bType} #${String(stats.nextSerial).padStart(5, '0')}`;
+  const serial = `${bObj.code} #${String(stats.nextSerial).padStart(5, '0')}`;
   bObj.leavesUsed += 1;
 
   const id = `ORD-${erp.nextOrderNum++}`;
   const newOrder = {
     id,
+    orderDate: pastDateIso(0),
     serial,
-    booklet: bType,
+    booklet: bId,
     client,
     agent: 'M. Torres',
     hub: 'Hub A (Central)',
@@ -1952,18 +1968,18 @@ document.getElementById('btnAddOrder').onclick = () => {
     targetType: 'order_create',
     targetId: id,
     before: null,
-    after: { id, serial, booklet: bType, client, amount: amt },
+    after: { id, serial, booklet: bId, supplier: bObj.supplier, client, amount: amt },
     reversible: true
   });
   recomputeKpis();
   renderAllViews();
-  toast(`Created ${id} (${serial}, ${fmtUsd(amt)}) for ${client}.${filterResetNote}`);
+  toast(`Created ${id} (${serial}, ${bObj.supplier}, ${fmtUsd(amt)}) for ${client}.${filterResetNote}`);
 };
 
 document.getElementById('btnIssueBooklet').onclick = () => {
   if (erp.role !== 'admin' && erp.role !== 'invoicing') return;
-  const code = document.getElementById('registerBookletType').value;
-  const bObj = erp.booklets.find(b => b.code === code);
+  const bId = document.getElementById('registerBookletType').value;
+  const bObj = erp.booklets.find(b => b.id === bId);
   if (!bObj) return;
   const before = { total: bObj.total, range: bookletStats(bObj).range };
   bObj.total += 1;
@@ -1971,14 +1987,14 @@ document.getElementById('btnIssueBooklet').onclick = () => {
   logAudit({
     action: 'BOOKLET_REGISTERED',
     targetType: 'booklet_register',
-    targetId: code,
+    targetId: bId,
     before,
     after,
     reversible: true
   });
   recomputeKpis();
   renderBooklets();
-  toast(`Registered new 50-leaf ${bObj.type} booklet (${after.range}).`);
+  toast(`Registered new 50-leaf ${bObj.type} booklet for ${bObj.supplier} (${after.range}).`);
 };
 
 document.getElementById('btnExportCsv').onclick = () => {
@@ -1986,19 +2002,19 @@ document.getElementById('btnExportCsv').onclick = () => {
   const q = getSearchQuery();
   let header = [];
   let rows = [];
-  let filename = `ledgercore_${activeExport}_export.csv`;
+  let filename = `wholesale_erp_${activeExport}_export.csv`;
 
   if (activeExport === 'orders') {
-    header = ['Order_ID', 'Invoice_Serial', 'Client', 'Agent', 'Warehouse', 'Amount_USD', 'Payment_Terms', 'Status', 'Days_Aged'];
-    rows = getFilteredOrders(q).map(o => [o.id, o.serial, o.client, o.agent, o.hub, fmtCsvUsd(o.amount), o.payment, o.status, o.days]);
+    header = ['Order_ID', 'Order_Date', 'Invoice_Serial', 'Client', 'Agent', 'Warehouse', 'Amount_USD', 'Payment_Terms', 'Status', 'Days_Aged'];
+    rows = getFilteredOrders(q).map(o => [o.id, o.orderDate, o.serial, o.client, o.agent, o.hub, fmtCsvUsd(o.amount), o.payment, o.status, o.days]);
   } else if (activeExport === 'accounting') {
     header = ['Client', 'Current_0_30d_USD', 'Overdue_31_60d_USD', 'Overdue_61_90d_Plus_USD', 'PDC_On_File', 'Total_Due_USD'];
     rows = getFilteredAging(q).map(r => [r.client, fmtCsvUsd(r.c30), fmtCsvUsd(r.c60), fmtCsvUsd(r.c90), r.pdcText, fmtCsvUsd(r.total)]);
   } else if (activeExport === 'booklets') {
-    header = ['Booklet_Type', 'Serial_Range', 'Booklets_Used', 'Booklets_Total', 'Next_Serial', 'Voided_Serials', 'Consumption_Pct'];
+    header = ['Booklet_Type', 'Supplier', 'Serial_Range', 'Booklets_Used', 'Booklets_Total', 'Next_Serial', 'Voided_Serials', 'Consumption_Pct'];
     rows = getFilteredBooklets(q).map(b => {
       const s = bookletStats(b);
-      return [b.type, s.range, s.usedBooklets, b.total, s.remaining > 0 ? `#${String(s.nextSerial).padStart(5, '0')}` : 'EXHAUSTED', b.voided, `${s.pct}%`];
+      return [b.type, b.supplier, s.range, s.usedBooklets, b.total, s.remaining > 0 ? `#${String(s.nextSerial).padStart(5, '0')}` : 'EXHAUSTED', b.voided, `${s.pct}%`];
     });
   } else if (activeExport === 'inventory') {
     header = ['SKU', 'Product_Description', 'Hub_A_Central', 'Hub_B_North', 'Hub_C_South', 'Total_Units', 'Supplier', 'Stock_State'];

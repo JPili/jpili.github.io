@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Joshua Pili | Resume — Full-Stack &amp; AI Systems Engineer</title>
-  <meta name="description" content="Resume of Joshua Pili, Senior Full-Stack & AI Systems Engineer (8+ yrs). Python, TypeScript, Next.js, LLMs, AI Agents, Stripe Webhooks, and B2B Order-to-Cash ERPs." />
+  <title>Joshua Pili | Resume | Full-Stack &amp; Systems Engineer</title>
+  <meta name="description" content="Resume of Joshua Pili, Full-Stack &amp; Systems Engineer (8+ yrs). Python, TypeScript, PHP 8.3, MySQL/PostgreSQL, Cloudflare Workers, idempotent payment webhooks, B2B ERPs, and applied AI." />
   <link rel="canonical" href="https://jpili.github.io/resume.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Joshua Pili | Resume — Full-Stack & AI Systems Engineer" />
-  <meta property="og:description" content="8+ years shipping production LLM agents, idempotent webhook pipelines, e-commerce fixes, and B2B Order-to-Cash ERPs ($805K+ USD/yr, 4,200+ orders)." />
+  <meta property="og:title" content="Joshua Pili | Resume | Full-Stack &amp; Systems Engineer" />
+  <meta property="og:description" content="8+ years building B2B Order-to-Cash ERPs (~$805K+ USD/yr, 4,200+ orders), edge DNS diagnostics, idempotent webhook backends, Python streaming tooling, and applied AI." />
   <meta property="og:url" content="https://jpili.github.io/resume.html" />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Joshua Pili Full-Stack and AI Systems Engineer Resume" />
+  <meta property="og:image:alt" content="Joshua Pili Full-Stack and Systems Engineer Resume" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Joshua Pili | Resume — Full-Stack & AI Systems Engineer" />
-  <meta name="twitter:description" content="8+ years shipping production LLM agents, idempotent webhook pipelines, e-commerce fixes, and B2B Order-to-Cash ERPs." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png" />
+  <meta name="twitter:title" content="Joshua Pili | Resume | Full-Stack &amp; Systems Engineer" />
+  <meta name="twitter:description" content="8+ years building B2B Order-to-Cash ERPs, edge DNS diagnostics, idempotent webhook backends, and applied AI systems." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -246,16 +246,16 @@
 
     .role-head {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 4px 16px;
+      gap: 4px 14px;
       margin-bottom: 8px;
     }
 
     .role-title {
       font-family: var(--display);
-      font-size: 1.03rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--ink);
       margin: 0;
@@ -313,6 +313,7 @@
       .sheet { padding: 24px 20px 26px; border-radius: 12px; }
       .nav-actions { width: 100%; }
       .nav-actions .btn { flex: 1 1 auto; }
+      .role-head { flex-wrap: wrap; }
       .sep { display: none; }
       .contact-row, .links-row { gap: 4px 12px; }
     }
@@ -325,8 +326,8 @@
     }
 
     @media print {
-      @page { margin: 0.45in 0.5in; size: letter portrait; }
-      body { background: #ffffff; font-size: 10.5pt; line-height: 1.38; }
+      @page { margin: 0.38in 0.46in; size: letter portrait; }
+      body { background: #ffffff; font-size: 9.75pt; line-height: 1.32; }
       .wrap { max-width: 100%; padding: 0; margin: 0; }
       .top-nav, footer { display: none !important; }
       .sheet {
@@ -335,15 +336,17 @@
         padding: 0;
         border-radius: 0;
       }
-      header.resume-head { padding-bottom: 10px; margin-bottom: 12px; }
-      h1 { font-size: 19pt; margin-bottom: 2px; }
-      .headline { font-size: 10.5pt; margin-bottom: 5px; }
-      .contact-row, .links-row { font-size: 8.75pt; margin-bottom: 3px; }
-      section { margin-top: 12px; }
-      h2 { font-size: 10pt; padding-bottom: 3px; margin-bottom: 7px; }
-      .summary, .skill-row, ul.bullets li { font-size: 9.25pt; line-height: 1.38; max-width: none; }
-      .role { margin-bottom: 10px; break-inside: avoid; }
-      ul.bullets { gap: 4px; }
+      header.resume-head { padding-bottom: 8px; margin-bottom: 10px; }
+      h1 { font-size: 18pt; margin-bottom: 2px; }
+      .headline { font-size: 10pt; margin-bottom: 4px; }
+      .contact-row, .links-row { font-size: 8.5pt; margin-bottom: 2px; }
+      section { margin-top: 10px; }
+      h2 { font-size: 9.5pt; padding-bottom: 2px; margin-bottom: 6px; }
+      .summary, .skill-row, ul.bullets li { font-size: 8.85pt; line-height: 1.32; max-width: none; }
+      .role { margin-bottom: 8px; break-inside: avoid; }
+      .role-head { margin-bottom: 5px; }
+      ul.bullets { gap: 3px; }
+      .skills-grid { gap: 4px; }
       a { color: var(--ink); text-decoration: none; }
     }
   </style>
@@ -353,7 +356,7 @@
     <nav class="top-nav" aria-label="Resume navigation and actions">
       <a class="back-link" href="./">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        <span>Back to Live Demos &amp; Portfolio</span>
+        <span>Back to Portfolio &amp; Engineering Notes</span>
       </a>
       <div class="nav-actions">
         <button type="button" class="btn primary" onclick="window.print()">
@@ -370,7 +373,7 @@
     <main class="sheet">
       <header class="resume-head">
         <h1>Joshua Pili</h1>
-        <p class="headline">Full-Stack &amp; AI Systems Engineer · Python, TypeScript, Next.js, LLMs, AI Agents &amp; Webhooks</p>
+        <p class="headline">Full-Stack &amp; Systems Engineer · Python, TypeScript, PHP 8.3, SQL, Workers &amp; Applied AI</p>
         <p class="contact-row">
           <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
           <span class="sep" aria-hidden="true">|</span>
@@ -385,17 +388,17 @@
           <a href="https://jpili.github.io/">jpili.github.io</a>
           <a href="https://github.com/JPili" target="_blank" rel="noopener noreferrer">github.com/JPili</a>
           <a href="https://www.linkedin.com/in/joshua-pili" target="_blank" rel="noopener noreferrer">linkedin.com/in/joshua-pili</a>
-          <a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev/" target="_blank" rel="noopener noreferrer">Live AI Lead Ops Demo</a>
+          <a href="https://jpili.github.io/#sec-production">Engineering Notes</a>
         </p>
       </header>
 
       <section aria-labelledby="sec-summary">
         <h2 id="sec-summary">Summary</h2>
         <p class="summary">
-          Full-Stack and AI Systems Engineer (8+ yrs) building production LLM agents, idempotent webhook pipelines,
-          checkout and web fixes, and B2B Order-to-Cash ERPs ($805K+ USD/yr, 4,200+ orders). Ships tested systems
-          (91/91 edge CI checks, 119 Pytest checks) with clean handoff docs. Available immediately for remote B2B
-          contracts or part-time roles.
+          Full-Stack and Systems Engineer (8+ yrs) building internal B2B Order-to-Cash ERPs (~$805K+ USD/yr, 4,200+ orders/yr),
+          edge DNS diagnostics, idempotent payment webhook pipelines, Python streaming tooling, and applied AI workflows.
+          Works solo with automated CI/CD, Playwright E2E coverage, and clear handoff documentation. Available immediately for
+          remote B2B contracts or part-time retainers.
         </p>
       </section>
 
@@ -422,50 +425,50 @@
 
         <article class="role">
           <div class="role-head">
-            <h3 class="role-title">Independent Full-Stack &amp; AI Systems Engineer <span class="role-org">| Project-Based, Remote</span></h3>
+            <h3 class="role-title">Independent Full-Stack &amp; Systems Engineer <span class="role-org">| Project-Based, Remote</span></h3>
             <span class="role-dates">Jan 2025 - Present</span>
           </div>
           <ul class="bullets">
-            <li>
-              <strong>Production AI Triage &amp; Lead Ops Agents</strong>
-              (<span class="proof-links"><a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev/" target="_blank" rel="noopener noreferrer">E-Com Demo</a> | <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev/" target="_blank" rel="noopener noreferrer">Multi-Agent EU Supervisor</a> | <a href="https://github.com/JPili/ai-lead-ops-agent" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
-              Built zero-login Cloudflare Worker AI agents on Gemini 3.6 Flash (automatic 2.5 Flash Lite failover) with grounded retrieval, server-enforced TCPA/injection guardrails, Cache API rate limiting, and strict JSON webhooks (n8n/Make/Shopify/HubSpot).
-            </li>
-            <li>
-              <strong>Real-Time Python AI &amp; Webhook Systems</strong>
-              (<span class="proof-links"><a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">Python Repo</a></span>):
-              Engineered a Python 3 multimodal telemetry service (WebSockets, Pydantic, httpx, automatic failover, 119 Pytest checks across 13 modules) and raw-body HMAC idempotent ledgers.
-            </li>
-            <li>
-              <strong>Web, E-Commerce &amp; Payment Engineering:</strong>
-              Fixed auth/RLS access leaks, idempotent Stripe checkout and webhook race conditions, and slow SQL queries across Next.js, React, Supabase, Shopify, and WooCommerce deployments.
-            </li>
             <li id="edge-qa">
-              <strong>Edge Infrastructure, Deliverability &amp; QA</strong>
-              (<span class="proof-links"><a href="https://statutorytelemetry.com/overview#hub-scanner" target="_blank" rel="noopener noreferrer">Live DNS Scanner</a></span>):
-              Shipped 91/91 GitHub Actions CI/CD tests (35 unit, 33 integration, 23 Playwright E2E) and a sub-50ms recursive DoH scanner across 44 sender platforms (Klaviyo, M365, Resend).
+              <strong>Edge DNS Diagnostics &amp; Automated CI/CD</strong>
+              (<span class="proof-links"><a href="https://jpili.github.io/notes/edge-dns-engine.html">Engineering Note</a></span>):
+              Built a wave-batched recursive DoH worker on Cloudflare Workers (300s edge cache, sub-50ms on cache hits) evaluating RFC 7208 SPF budgets, MX/null-MX, DMARC alignment, _smtp._tls (TLS-RPT), and MTA-STS across 44 sender platforms, with host isolation, multi-layer bot filtering, and Playwright-gated staging, PR preview, and prod CI/CD.
+            </li>
+            <li>
+              <strong>Real-Time Python Streaming, Webhooks &amp; Linux Media Tooling</strong>
+              (<span class="proof-links"><a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">Python Repo</a> | <a href="https://jpili.github.io/notes/idempotent-webhooks.html">Engineering Note</a></span>):
+              Built a Python 3 multimodal WebSocket client (Pydantic, httpx, automatic failover, Pytest across 13 modules), a zero-PyPI native Linux GTK 3 / GStreamer 1.0 / PipeWire recorder tested in headless Xvfb CI, and a raw-body HMAC idempotent ledger reference.
+            </li>
+            <li>
+              <strong>Web, E-Commerce &amp; Browser Engineering:</strong>
+              Resolved auth/RLS leaks, Stripe webhook races, and slow SQL queries across Next.js, Supabase, Shopify, and WooCommerce; built a local Chrome MV3 WhatsApp Web chat exporter scoped to web.whatsapp.com with activeTab permissions.
+            </li>
+            <li>
+              <strong>Multi-Agent Orchestration Prototype</strong>
+              (<span class="proof-links"><a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev/" target="_blank" rel="noopener noreferrer">Prototype Sandbox</a> | <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
+              Built a Cloudflare Workers multi-store prototype on fictional fixtures using Gemini Flash with automatic fallback, HMAC-signed single-use human write approvals, retry backoff, and per-IP rate limiting.
             </li>
           </ul>
         </article>
 
         <article class="role">
           <div class="role-head">
-            <h3 class="role-title">Lead Business Systems &amp; ERP Engineer <span class="role-org">| Wholesale Distribution Client (&lt;5 hrs/wk Retainer)</span></h3>
+            <h3 class="role-title">Lead ERP &amp; Systems Engineer <span class="role-org">| Wholesale Distributor (&lt;5 hrs/wk Retainer)</span></h3>
             <span class="role-dates">Jan 2024 - Present</span>
           </div>
           <ul class="bullets">
             <li>
-              <strong>B2B Order-to-Cash ERP ($805K+ USD/yr, 4,200+ Orders)</strong>
-              (<span class="proof-links"><a href="https://jpili.github.io/demos/ledgercore-erp-anonymized.html">Live ERP Mirror</a></span>):
-              Built and maintain a 17-module wholesale ERP (PHP 8.3, JS, MySQL) governing invoice/receipt serials, AR check clearing, and multi-supplier fulfillment with indexed views.
+              <strong>B2B Order-to-Cash ERP (~$805K+ USD/yr, 4,200+ Orders)</strong>
+              (<span class="proof-links"><a href="https://jpili.github.io/notes/wholesale-erp.html">Engineering Note</a> | <a href="https://jpili.github.io/demos/ledgercore-erp-anonymized.html">Anonymized UI Mirror</a></span>):
+              Built and maintain a 17-module wholesale ERP (PHP 8.3, JS, MySQL, 1,350+ commits) governing supplier-scoped sequential tax booklet serials (SI/CR/DR), AR check clearing, and multi-supplier fulfillment with PHPUnit, Jest, and Playwright CI.
             </li>
             <li>
-              <strong>Resilient Microsoft Graph Sync Worker:</strong>
-              Engineered automated SharePoint/OneDrive sync with X.509 PKI OAuth 2.0 auth, 8 MiB chunked resumable uploads, and HTTP 429/5xx exponential backoff with jitter for zero manual filing.
+              <strong>Microsoft Graph Sync Worker &amp; Streaming Backups:</strong>
+              Engineered automated SharePoint/OneDrive filing via X.509 certificate OAuth 2.0, 8 MiB chunked resumable uploads, and jittered 429/5xx exponential backoff, plus replaced memory-heavy dumps with streaming gzipped keyset-paginated DB backups.
             </li>
             <li>
               <strong>Financial Reconciliation &amp; Audit Controls:</strong>
-              Automated SQL pipelines for one-click 30/60/90-day Statements of Account, aging reports, 2-tier commissions, RBAC permissions, JSON-delta rollback logs, and formula-safe CSV/XLSX exports.
+              Pinned 30/60/90-day SOA and Aging covered periods to Date Order with PDC preservation and main/sub-agent commission ledgers, backed by 4-role RBAC, reversible JSON-delta rollback logs, and formula-safe CSV/XLSX exports.
             </li>
           </ul>
         </article>
@@ -488,20 +491,20 @@
         </article>
       </section>
 
-      <section aria-labelledby="sec-demos">
-        <h2 id="sec-demos">Live Production Demos (Zero Login)</h2>
+      <section aria-labelledby="sec-notes">
+        <h2 id="sec-notes">Selected Engineering Notes &amp; Public Code</h2>
         <ul class="bullets">
           <li>
-            <strong>Portfolio &amp; Interactive Previews</strong>
-            (<span class="proof-links"><a href="https://jpili.github.io/">jpili.github.io</a> | <a href="https://jpili.github.io/demos/cre-intelligence-ui-preview.html">5-Phase Enterprise UI</a></span>):
-            Public index of live Cloudflare Worker AI agents, high-density RBAC enterprise dashboards, brand-scrubbed ERP mirror, and GitHub CI repositories.
+            <strong>Portfolio, Engineering Notes &amp; Source Code</strong>
+            (<span class="proof-links"><a href="https://jpili.github.io/">jpili.github.io</a> | <a href="https://jpili.github.io/notes/wholesale-erp.html">Wholesale ERP Note</a> | <a href="https://jpili.github.io/notes/edge-dns-engine.html">Edge DNS Note</a> | <a href="https://jpili.github.io/notes/idempotent-webhooks.html">Idempotent Webhooks Note</a> | <a href="https://github.com/JPili" target="_blank" rel="noopener noreferrer">github.com/JPili</a></span>):
+            Technical write-ups of live production fixes and trade-offs, an anonymized 6-module ERP UI mirror, clean-room Python webhook ledger code, and one working multi-agent sandbox prototype.
           </li>
         </ul>
       </section>
     </main>
 
     <footer>
-      <span>100% solo engineering delivery · Independent B2B Contractor · No agencies or junior handoffs.</span>
+      <span>Independent B2B contractor · Direct end-to-end delivery and maintenance.</span>
       <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
     </footer>
   </div>
