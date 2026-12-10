@@ -280,7 +280,7 @@ SELECT id, order_date, supplier_id, serial_no, net_amount
 
       <h2>Reversible Audit Snapshots &amp; Replay-Safe Undo</h2>
       <p>
-        High-risk billing edits, serial assignments, and SharePoint uploads are logged to an <code>activity_log</code> table storing a serialized JSON before-state snapshot (<code>undo_data LONGTEXT</code>) alongside an explicit single-use <code>status</code> column (<code>active</code> -&gt; <code>undone</code>). Admin recovery requires <code>manage_options</code> RBAC plus a verified CSRF nonce and rejects already-undone entries to block replay:
+        High-risk billing edits, serial assignments, and SharePoint uploads are logged to an <code>activity_log</code> table storing a serialized JSON before-state snapshot (<code>undo_data LONGTEXT</code>) alongside an explicit single-use <code>status</code> column (<code>active</code> -&gt; <code>undone</code>). Admin recovery requires administrator-role RBAC plus a verified CSRF nonce and rejects already-undone entries to block replay:
       </p>
       <pre><code>-- Simplified anonymized schema &amp; before-state undo payload
 CREATE TABLE activity_log (
@@ -299,7 +299,7 @@ CREATE TABLE activity_log (
 
       <h2>Why I Kept It a Monolith</h2>
       <p>
-        Keeping the ERP as a single PHP 8.3 and MySQL codebase was deliberate. One engineer can trace a ledger discrepancy from browser form to SQL query in minutes and keep maintenance under 5 hours a week without running message brokers or container clusters. At 10x order volume or multi-entity, multi-currency scale, I would move Graph uploads and report exports onto a persistent job queue, guard serial allocation with row-level <code>SELECT ... FOR UPDATE</code> locks on a dedicated sequence table, and migrate analytical reporting to partitioned PostgreSQL views.
+        Keeping the ERP as a single PHP 8.3 and MySQL codebase was deliberate. One engineer can trace a ledger discrepancy from browser form to SQL query in minutes and keep maintenance under 5 hours a week without running message brokers or container clusters. At 10x order volume or multi-entity, multi-currency scale, I would move Graph uploads and report exports onto a persistent job queue, move invoice-row <code>SELECT ... FOR UPDATE</code> locking onto a dedicated sequence table, and migrate analytical reporting to partitioned PostgreSQL views.
       </p>
     </article>
 

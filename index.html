@@ -425,7 +425,7 @@
                 <span class="entry-scope">Cloudflare Workers · 2025 - Present</span>
               </div>
               <p>
-                Wave-batched recursive DNS-over-HTTPS diagnostics worker (300s edge cache, sub-50ms on cache hits) checking RFC 7208 SPF lookup budgets, MX and null-MX records, DMARC alignment, <code>_smtp._tls</code> (TLS-RPT), and RFC 8461 MTA-STS across 44 sender platforms. Pairs <code>mta-sts.*</code> host isolation, Cache API rate limiting, and multi-layer bot filtering with Playwright-gated CI/CD.
+                Wave-batched recursive DNS-over-HTTPS diagnostics worker (300s edge cache) checking RFC 7208 SPF lookup budgets, MX and null-MX records, DMARC alignment, <code>_smtp._tls</code> (TLS-RPT), and RFC 8461 MTA-STS across 44 sender platforms. Pairs <code>mta-sts.*</code> host isolation, Cache API rate limiting, and multi-layer bot filtering with Playwright-gated CI/CD.
               </p>
               <p class="entry-stack">
                 <strong>Stack:</strong> Cloudflare Workers, JavaScript, DNS-over-HTTPS, Cache API, GitHub Actions, Playwright
@@ -446,10 +446,10 @@
                 <span class="entry-scope">Private tooling · 2025 - 2026</span>
               </div>
               <p>
-                Built a Python 3 multimodal WebSocket client (Pydantic, httpx, automatic failover, Pytest across 13 modules) plus a zero-PyPI Linux desktop recorder. Uses system PyGObject (GTK 3, GStreamer 1.0, Cairo) and PipeWire to write faststart H.264/AAC MP4s, tested in headless GitHub Actions under Xvfb.
+                Built a Python 3 real-time audio and screen streaming client on the Gemini Live API (asyncio, httpx, automatic failover, Pytest across 13 modules) plus a zero-PyPI Linux desktop recorder. Uses system PyGObject (GTK 3, GStreamer 1.0, Cairo) and PulseAudio/PipeWire to write faststart H.264/AAC MP4s, tested in headless GitHub Actions under Xvfb.
               </p>
               <p class="entry-stack">
-                <strong>Stack:</strong> Python 3, WebSockets, Pydantic, Pytest, GTK 3, GStreamer 1.0, PipeWire, Xvfb CI
+                <strong>Stack:</strong> Python 3, asyncio, httpx, Gemini Live API, Pytest, GTK 3, GStreamer 1.0, PulseAudio/PipeWire, Xvfb CI
               </p>
             </div>
             <div class="entry-links">
@@ -479,7 +479,7 @@
                 Dependency-free Python 3 reference implementing raw-body <code>HMAC-SHA256</code> verification, transactional <code>UNIQUE(event_id)</code> deduplication, settled vs. staged vs. dead-letter routing, integer-cent balance guards, and timeout reconciliation before retries.
               </p>
               <p class="entry-stack">
-                <strong>Stack:</strong> Python 3, SQLite (PostgreSQL ON CONFLICT pattern), HMAC-SHA256, unittest
+                <strong>Stack:</strong> Python 3, SQLite, HMAC-SHA256, unittest
               </p>
             </div>
             <div class="entry-links">
@@ -526,15 +526,15 @@
         <div class="stack-list">
           <div class="stack-box">
             <h3>Backend, Data &amp; Billing</h3>
-            <p>Python 3 (WebSockets, Pydantic, httpx, Pytest), PHP 8.3, TypeScript, Node.js, PostgreSQL, MySQL, SQLite, Stripe Checkout &amp; Webhooks, Microsoft Graph API, OAuth 2.0</p>
+            <p>Python 3 (asyncio, httpx, Pytest), PHP 8.3, JavaScript (Node.js), MySQL, SQLite, Idempotent Payment Webhooks, Microsoft Graph API, OAuth 2.0</p>
           </div>
           <div class="stack-box">
             <h3>Web, Edge &amp; Testing</h3>
-            <p>JavaScript, React, Next.js, HTML5/CSS3, Cloudflare Workers &amp; KV, DNS-over-HTTPS, Email Auth (SPF, DKIM, DMARC, MTA-STS), Linux (GTK 3, GStreamer, PipeWire), GitHub Actions, Playwright E2E</p>
+            <p>JavaScript, WordPress, HTML5/CSS3, Cloudflare Workers &amp; KV, DNS-over-HTTPS, Email Auth (SPF, DKIM, DMARC, MTA-STS), Linux (GTK 3, GStreamer, PulseAudio/PipeWire), GitHub Actions, Playwright E2E</p>
           </div>
           <div class="stack-box">
             <h3>Applied AI &amp; Integrations</h3>
-            <p>Gemini, Claude &amp; OpenAI APIs, structured JSON tool calling, human approval flows, server-side permission guardrails, n8n, Make, Shopify, WooCommerce, Klaviyo, HubSpot webhooks</p>
+            <p>Gemini API (Live &amp; Flash failover), structured JSON tool calling, MCP integrations, single-use HMAC human approval flows, server-side permission guardrails, automated smoke evals</p>
           </div>
         </div>
       </section>
