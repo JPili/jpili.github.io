@@ -275,7 +275,26 @@ SELECT id, order_date, supplier_id, serial_no, net_amount
         To eliminate manual SharePoint filing, I built a sync worker authenticating against Microsoft Graph API with X.509 certificate OAuth 2.0, uploading documents in 8 MiB resumable chunks with jittered exponential backoff on HTTP 429 and 5xx responses. Separately, offset-based table dumps hit PHP memory ceilings as order and audit tables grew; replacing them with streaming gzipped keyset-paginated backups and cached runtime schema checks kept backup memory flat.
       </p>
       <p>
-        Around those workflows, the system enforces 4-role departmental RBAC, reversible JSON-delta audit rollback logs, formula-safe CSV/XLSX exports (escaping leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> cells), and automated PHPUnit, Jest, and Playwright E2E CI checks.
+        Around those workflows, the system enforces 4-role departmental RBAC, reversible JSON before-state audit snapshots, formula-safe CSV/XLSX exports (escaping leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> cells), and automated PHPUnit, Jest, and Playwright E2E CI checks.
+      </p>
+
+      <h2>Reversible Audit Snapshots &amp; Replay-Safe Undo</h2>
+      <p>
+        High-risk billing edits, serial assignments, and SharePoint uploads are logged to an <code>activity_log</code> table storing a serialized JSON before-state snapshot (<code>undo_data LONGTEXT</code>) alongside an explicit single-use <code>status</code> column (<code>active</code> -&gt; <code>undone</code>). Admin recovery requires <code>manage_options</code> RBAC plus a verified CSRF nonce and rejects already-undone entries to block replay:
+      </p>
+      <pre><code>-- Simplified anonymized schema &amp; before-state undo payload
+CREATE TABLE activity_log (
+  id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT UNSIGNED NOT NULL,
+  action_type VARCHAR(64) NOT NULL,
+  object_type VARCHAR(64) NOT NULL,
+  object_id BIGINT UNSIGNED NOT NULL,
+  undo_data LONGTEXT,                 -- {"previous_order_data": {...}, "previous_invoices_data": [...], "graph_id": "..."}
+  status ENUM('active','undone') NOT NULL DEFAULT 'active',
+  action_timestamp DATETIME NOT NULL
+);</code></pre>
+      <p>
+        When an admin triggers undo on an edited order, the handler restores the order record, clears newly attached invoice references, restores the prior invoice rows from <code>undo_data</code>, and marks the audit entry <code>undone</code>. For uploaded supplier documents, undo calls Microsoft Graph to delete the saved <code>graph_id</code> as a compensating cleanup step (rather than pretending two-phase commit exists across MySQL and external HTTP), keeping accounting state recoverable without erasing the audit trail.
       </p>
 
       <h2>Why I Kept It a Monolith</h2>
