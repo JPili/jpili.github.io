@@ -98,6 +98,23 @@
     border: 0;
   }
 
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--sidebar-bg);
+    color: #ffffff;
+    border: 2px solid #93c5fd;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: 12px;
+  }
+
   .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
   .tnum { font-variant-numeric: tabular-nums; }
   button, input, select, a { font: inherit; color: inherit; }
@@ -551,6 +568,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainWorkspace">Skip to ERP workspace</a>
 <div class="app-shell">
   <aside class="sidebar">
     <a class="back-link" href="../index.html">
@@ -624,7 +642,7 @@
     </div>
   </aside>
 
-  <main class="main">
+  <main class="main" id="mainWorkspace" tabindex="-1">
     <header class="topbar">
       <div class="topbar-left">
         <h1 class="page-title" id="topbarTitle">Orders &amp; Billing Ledger</h1>

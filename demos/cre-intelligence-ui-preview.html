@@ -98,6 +98,23 @@
     border: 0;
   }
 
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--rail-bg);
+    color: #ffffff;
+    border: 2px solid var(--rail-accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: 12px;
+  }
+
   .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
   .tnum { font-variant-numeric: tabular-nums; }
   button, input, select, a { font: inherit; color: inherit; }
@@ -937,6 +954,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainWorkspace">Skip to main workspace</a>
 <div class="app-shell">
   <aside class="sidebar">
     <a class="back-link" href="../index.html">
@@ -1006,7 +1024,7 @@
     </div>
   </aside>
 
-  <main class="main">
+  <main class="main" id="mainWorkspace" tabindex="-1">
     <header class="topbar">
       <div class="topbar-left">
         <h1 class="page-title" id="topbarTitle">Data Foundation &amp; Ingestion</h1>
@@ -1376,7 +1394,7 @@
                 <span class="pill pill-info">Instrumented</span>
               </div>
               <div class="gate-row">
-                <span>External Activation &amp; Stripe Billing</span>
+                <span>External Activation &amp; Tenant Billing</span>
                 <span class="pill pill-estimate">Deferred (Post-Phase 5)</span>
               </div>
               <div class="notice notice-verified" style="margin-top:14px;">

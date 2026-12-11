@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Joshua Pili | Full-Stack &amp; Systems Engineer</title>
-  <meta name="description" content="Independent Full-Stack &amp; Systems Engineer (8+ yrs). Production order-to-cash ERPs, edge DNS diagnostics on Cloudflare Workers, idempotent payment webhooks, Python streaming tooling, and applied AI." />
+  <meta name="description" content="Independent Full-Stack &amp; Systems Engineer (8+ yrs). Applied AI workflows with server-side guardrails, idempotent payment webhook backends, B2B order-to-cash ERPs, Python streaming tooling, and edge diagnostics." />
   <link rel="canonical" href="https://jpili.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Joshua Pili | Full-Stack &amp; Systems Engineer" />
-  <meta property="og:description" content="Production B2B order-to-cash ERP, Cloudflare Workers DNS diagnostics, engineering notes, and clean-room Python webhook reliability code. Daily US EST, UK GMT, and EU CET overlap." />
+  <meta property="og:description" content="Applied AI workflows with server-side guardrails, idempotent Python webhook backends, B2B order-to-cash ERP, and Cloudflare Workers diagnostics. Daily US EST, UK GMT, and EU CET overlap." />
   <meta property="og:url" content="https://jpili.github.io/" />
   <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
   <meta property="og:image:width" content="1200" />
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Joshua Pili Full-Stack and Systems Engineer portfolio and engineering notes" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Joshua Pili | Full-Stack &amp; Systems Engineer" />
-  <meta name="twitter:description" content="Production B2B order-to-cash ERP, edge DNS diagnostics, engineering notes, and clean-room Python webhook code." />
+  <meta name="twitter:description" content="Applied AI guardrails, idempotent Python webhook backends, B2B order-to-cash ERP, and edge diagnostics." />
   <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -370,8 +370,8 @@
         <span>Independent Full-Stack &amp; Systems Engineer · Available for Remote Contracts</span>
       </div>
       <p class="subtitle">
-        Over 8 years building and maintaining internal business software, payment and webhook backends,
-        edge diagnostic services, and applied AI tools for operations teams.
+        Over 8 years building applied AI workflows with server-side guardrails, idempotent payment and webhook backends,
+        internal B2B Order-to-Cash ERPs, Python streaming tooling, and edge diagnostic services.
       </p>
       <div class="meta">
         Manila, Philippines (UTC+8) · EU (Spanish) &amp; PH Citizen · Independent B2B Contractor ·
@@ -386,89 +386,38 @@
     </header>
 
     <main>
-      <section aria-labelledby="sec-production">
-        <h2 id="sec-production">Production Systems &amp; Engineering Notes</h2>
-        <p class="section-lead">
-          Systems built and maintained in live use. Client repos stay private under NDA; the notes below cover the actual bugs and trade-offs.
-        </p>
-
-        <div class="grid-two">
-          <article class="entry full">
-            <div>
-              <div class="entry-head">
-                <h3>Wholesale Distribution Order-to-Cash ERP</h3>
-                <span class="entry-scope">Private production · Jan 2024 - Present</span>
-              </div>
-              <p>
-                17-module PHP/MySQL ERP handling roughly $805K+ USD/yr across 4,200+ annual orders, maintained on a &lt;5 hrs/wk retainer (1,350+ commits). Covers supplier-scoped tax booklet serials (SI/CR/DR), Date Order SOA aging with post-dated checks, chunked Microsoft Graph SharePoint sync, streaming keyset backups, and reversible JSON audit logs.
-              </p>
-              <p class="entry-stack">
-                <strong>Stack:</strong> PHP 8.3, MySQL, JavaScript, Microsoft Graph API, PHPUnit, Jest, Playwright
-              </p>
-            </div>
-            <div class="entry-links">
-              <a href="./notes/wholesale-erp.html">
-                <span>Read Engineering Note</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="./demos/ledgercore-erp-anonymized.html">
-                <span>Anonymized UI Mirror (6 of 17 Modules)</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="entry full">
-            <div>
-              <div class="entry-head">
-                <h3>Edge DNS &amp; Email Authentication Diagnostics Engine</h3>
-                <span class="entry-scope">Cloudflare Workers · 2025 - Present</span>
-              </div>
-              <p>
-                Wave-batched recursive DNS-over-HTTPS diagnostics worker (300s edge cache) checking RFC 7208 SPF lookup budgets, MX and null-MX records, DMARC alignment, <code>_smtp._tls</code> (TLS-RPT), and RFC 8461 MTA-STS across 44 sender platforms. Pairs <code>mta-sts.*</code> host isolation, Cache API rate limiting, and multi-layer bot filtering with Playwright-gated CI/CD.
-              </p>
-              <p class="entry-stack">
-                <strong>Stack:</strong> Cloudflare Workers, JavaScript, DNS-over-HTTPS, Cache API, GitHub Actions, Playwright
-              </p>
-            </div>
-            <div class="entry-links">
-              <a href="./notes/edge-dns-engine.html">
-                <span>Read Engineering Note</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="entry full">
-            <div>
-              <div class="entry-head">
-                <h3>Real-Time Python Streaming &amp; Native Linux Media Tooling</h3>
-                <span class="entry-scope">Private tooling · 2025 - 2026</span>
-              </div>
-              <p>
-                Built a Python 3 real-time audio and screen streaming client on the Gemini Live API (asyncio, httpx, automatic failover, Pytest across 13 modules) plus a zero-PyPI Linux desktop recorder. Uses system PyGObject (GTK 3, GStreamer 1.0, Cairo) and PulseAudio/PipeWire to write faststart H.264/AAC MP4s, tested in headless GitHub Actions under Xvfb.
-              </p>
-              <p class="entry-stack">
-                <strong>Stack:</strong> Python 3, asyncio, httpx, Gemini Live API, Pytest, GTK 3, GStreamer 1.0, PulseAudio/PipeWire, Xvfb CI
-              </p>
-            </div>
-            <div class="entry-links">
-              <a href="./resume.html#experience">
-                <span>Experience &amp; Resume</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section aria-labelledby="sec-public">
         <h2 id="sec-public">Public Code &amp; Working Prototype</h2>
         <p class="section-lead">
-          Inspectable clean-room backend code and one working prototype built on fictional storefront fixtures.
+          Inspectable clean-room backend code, deployed Cloudflare Workers edge agents, and one working prototype built on fictional storefront fixtures.
         </p>
 
         <div class="grid-two">
+          <article class="entry">
+            <div>
+              <div class="entry-head">
+                <h3>Multi-Store E-Commerce AI Supervisor</h3>
+                <span class="entry-scope">Working prototype · sandbox data</span>
+              </div>
+              <p>
+                Cloudflare Workers prototype on fictional store data showing read/write orchestration safety. Read tasks run directly, live store or ad writes pause for single-use HMAC approvals, HTTP 429 faults retry with backoff, and custom specialists stay clamped by server policy.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini Flash (with fallback), HMAC-SHA256
+              </p>
+            </div>
+            <div class="entry-links">
+              <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Launch Prototype Sandbox</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">
+                <span>Inspect Source Code</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
           <article class="entry">
             <div>
               <div class="entry-head">
@@ -494,26 +443,106 @@
             </div>
           </article>
 
-          <article class="entry">
+          <article class="entry full">
             <div>
               <div class="entry-head">
-                <h3>Multi-Store E-Commerce AI Supervisor</h3>
-                <span class="entry-scope">Working prototype · sandbox data</span>
+                <h3>Edge Workflow Agents &amp; Open-Source MCP PR #7</h3>
+                <span class="entry-scope">Deployed Workers &amp; OSS PR</span>
               </div>
               <p>
-                Cloudflare Workers prototype on fictional store data showing read/write orchestration safety. Read tasks run directly, live store or ad writes pause for single-use HMAC approvals, HTTP 429 faults retry with backoff, and custom specialists stay clamped by server policy.
+                Shipped a merged upstream PHP 8.3 / WordPress MCP HTML-sanitization fix (<code>tensorpass/aiconnect</code> PR #7, 12 unit tests) and deployed Cloudflare Workers lead-ops and e-commerce triage agents with TCPA/injection gates, Gemini failover, and automated smoke suites.
               </p>
               <p class="entry-stack">
-                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini Flash (with fallback), HMAC-SHA256
+                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini API, PHP 8.3, WordPress MCP, PHPUnit
               </p>
             </div>
             <div class="entry-links">
-              <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Prototype Sandbox</span>
+              <a href="https://github.com/JPili/ai-lead-ops-agent" target="_blank" rel="noopener noreferrer">
+                <span>Lead-Ops Agent Repo</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
-              <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Source Code</span>
+              <a href="https://github.com/JPili/ecom-ai-triage-agent" target="_blank" rel="noopener noreferrer">
+                <span>Triage Agent Repo</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">
+                <span>Merged PR #7</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-production">
+        <h2 id="sec-production">Production Systems &amp; Engineering Notes</h2>
+        <p class="section-lead">
+          Systems built and maintained in live use. Client repos stay private under NDA; the notes below cover the actual bugs and trade-offs.
+        </p>
+
+        <div class="grid-two">
+          <article class="entry full">
+            <div>
+              <div class="entry-head">
+                <h3>Wholesale Distribution Order-to-Cash ERP</h3>
+                <span class="entry-scope">Private production · Jan 2024 - Nov 2026</span>
+              </div>
+              <p>
+                Built and maintained a 17-module PHP/MySQL ERP (~$805K+ USD/yr, 4,200+ orders/yr, 1,350+ commits) covering supplier-scoped tax serials (SI/CR/DR), Date Order SOA aging with post-dated checks, chunked Microsoft Graph SharePoint sync, streaming keyset backups, and reversible JSON audit logs.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> PHP 8.3, MySQL, JavaScript, Microsoft Graph API, PHPUnit, Jest, Playwright
+              </p>
+            </div>
+            <div class="entry-links">
+              <a href="./notes/wholesale-erp.html">
+                <span>Read Engineering Note</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="./demos/ledgercore-erp-anonymized.html">
+                <span>Anonymized UI Mirror (6 of 17 Modules)</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="entry full">
+            <div>
+              <div class="entry-head">
+                <h3>Real-Time Python Streaming Tooling</h3>
+                <span class="entry-scope">Private tooling · 2025 - 2026</span>
+              </div>
+              <p>
+                Built a Python 3 real-time audio and screen streaming client on the Gemini Live API (asyncio, httpx, automatic failover, and Pytest coverage across 13 modules).
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> Python 3, asyncio, httpx, Gemini Live API, Pytest
+              </p>
+            </div>
+            <div class="entry-links">
+              <a href="./resume.html#experience">
+                <span>Experience &amp; Resume</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="entry full">
+            <div>
+              <div class="entry-head">
+                <h3>Edge DNS &amp; Email Authentication Diagnostics Engine</h3>
+                <span class="entry-scope">Cloudflare Workers · 2025 - Present</span>
+              </div>
+              <p>
+                Wave-batched recursive DNS-over-HTTPS worker (300s edge cache) checking recursive SPF lookup budgets, MX, DMARC alignment, and TLS/MTA-STS diagnostics across 44 sender platforms. Pairs <code>mta-sts.*</code> host isolation, Cache API rate limiting, and multi-layer bot filtering with Playwright-gated CI/CD.
+              </p>
+              <p class="entry-stack">
+                <strong>Stack:</strong> Cloudflare Workers, JavaScript, DNS-over-HTTPS, Cache API, GitHub Actions, Playwright
+              </p>
+            </div>
+            <div class="entry-links">
+              <a href="./notes/edge-dns-engine.html">
+                <span>Read Engineering Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
@@ -525,16 +554,16 @@
         <h2 id="sec-stack">Core Engineering Stack</h2>
         <div class="stack-list">
           <div class="stack-box">
-            <h3>Backend, Data &amp; Billing</h3>
+            <h3>Applied AI &amp; Guardrails</h3>
+            <p>Gemini API (Live &amp; Flash failover), structured JSON tool calling, MCP integrations, single-use HMAC human approval flows, server-side permission guardrails, automated smoke evals</p>
+          </div>
+          <div class="stack-box">
+            <h3>Backend, Webhooks &amp; Data</h3>
             <p>Python 3 (asyncio, httpx, Pytest), PHP 8.3, JavaScript (Node.js), MySQL, SQLite, Idempotent Payment Webhooks, Microsoft Graph API, OAuth 2.0</p>
           </div>
           <div class="stack-box">
             <h3>Web, Edge &amp; Testing</h3>
-            <p>JavaScript, WordPress, HTML5/CSS3, Cloudflare Workers &amp; KV, DNS-over-HTTPS, Email Auth (SPF, DKIM, DMARC, MTA-STS), Linux (GTK 3, GStreamer, PulseAudio/PipeWire), GitHub Actions, Playwright E2E</p>
-          </div>
-          <div class="stack-box">
-            <h3>Applied AI &amp; Integrations</h3>
-            <p>Gemini API (Live &amp; Flash failover), structured JSON tool calling, MCP integrations, single-use HMAC human approval flows, server-side permission guardrails, automated smoke evals</p>
+            <p>JavaScript, WordPress, HTML5/CSS3, Cloudflare Workers &amp; KV, DNS-over-HTTPS, Email Auth (SPF, DKIM, DMARC, MTA-STS), Linux/Bash, GitHub Actions, Playwright E2E</p>
           </div>
         </div>
       </section>
