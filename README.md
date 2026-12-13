@@ -1,0 +1,54 @@
+# Joshua Pili - Portfolio, Resume & Engineering Notes
+
+Source repository for **[jpili.github.io][portfolio]**, a zero-build static portfolio site hosted on GitHub Pages (`.nojekyll` + `index.html`).
+
+- **Live Portfolio:** [jpili.github.io][portfolio]
+- **Resume (Web):** [jpili.github.io/resume.html][resume]
+- **Resume (1-Page PDF):** [Joshua_Pili_Resume.pdf][pdf]
+- **GitHub Profile:** [github.com/JPili][profile]
+- **LinkedIn:** [linkedin.com/in/joshua-pili][linkedin]
+- **Contact:** [joshua@statutorytelemetry.com](mailto:joshua@statutorytelemetry.com)
+
+## Engineering Notes & Interactive Mirror
+
+| Document | Focus | Links |
+| :--- | :--- | :--- |
+| **Wholesale Order-to-Cash ERP** | 17-module PHP 8.3 / MySQL ERP (~$805K+ USD/yr, 4,200+ orders/yr), SI/CR/DR serials, Date Order SOA with PDCs, chunked Graph sync, keyset backups | [Note][note-erp] · [UI Mirror][demo-erp] |
+| **Idempotent Payment Webhooks** | Raw-body `HMAC-SHA256`, signed-timestamp replay windows, transactional `UNIQUE(event_id)` dedup, integer-cent checks, timeout recovery | [Note][note-wh] · [Repo][repo-wh] |
+| **Real-Time Python Streaming Client** | Dual-channel 16 kHz PipeWire PCM audio and change-gated screen client on Gemini Live (`asyncio` queues, RMS hybrid VAD, failover, 13 Pytest modules) | [Note][note-stream] |
+| **Edge DNS & Email Auth Engine** | Wave-batched recursive DoH Cloudflare Worker (300s cache) for SPF budgets, MX, DMARC alignment, and MTA-STS across 44 sender platforms | [Note][note-dns] |
+
+## Flagship Public Repositories & OSS
+
+- **[JPili/ecom-agent-orchestrator][repo-orch]** ([Live Sandbox][demo-orch]) - Cloudflare Workers multi-store AI supervisor sandbox (synthetic fixtures, single-use `HMAC-SHA256` write approvals, 24/24 smoke checks).
+- **[JPili/idempotent-webhook-ledger][repo-wh]** ([Engineering Note][note-wh]) - Clean-room Python 3 stdlib payment webhook and integer-cent ledger engine (15/15 CI tests, Python 3.10-3.13).
+- **[JPili/ai-lead-ops-agent][repo-lead]** ([Live Demo][demo-lead]) - Cloudflare Workers multi-channel lead qualification agent with pre-LLM TCPA and prompt-injection gates (9/9 tests).
+- **[JPili/ecom-ai-triage-agent][repo-triage]** ([Live Demo][demo-triage]) - Cloudflare Workers e-commerce support triage desk with anti-leakage retrieval and structured webhook output (11/11 test groups).
+- **[tensorpass/aiconnect#7][pr-aiconnect]** (Merged OSS PR) - PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix, verified with 12 PHP unit tests.
+
+## Repository Layout
+
+- `index.html` - Portfolio landing page served directly by GitHub Pages.
+- `resume.html` and `Joshua_Pili_Resume.pdf` - Web resume and matching ATS-clean 1-page PDF.
+- `notes/` - Four engineering write-ups covering architecture, failure modes, and trade-offs.
+- `demos/` - Anonymized 6-module ERP UI mirror and Open Graph preview assets.
+- `.nojekyll` - Disables Jekyll preprocessing so static HTML and assets serve unchanged.
+
+[portfolio]: https://jpili.github.io/
+[resume]: https://jpili.github.io/resume.html
+[pdf]: https://jpili.github.io/Joshua_Pili_Resume.pdf
+[profile]: https://github.com/JPili
+[linkedin]: https://www.linkedin.com/in/joshua-pili
+[note-erp]: https://jpili.github.io/notes/wholesale-erp.html
+[demo-erp]: https://jpili.github.io/demos/ledgercore-erp-anonymized.html
+[note-wh]: https://jpili.github.io/notes/idempotent-webhooks.html
+[note-stream]: https://jpili.github.io/notes/python-realtime-streaming.html
+[note-dns]: https://jpili.github.io/notes/edge-dns-engine.html
+[repo-orch]: https://github.com/JPili/ecom-agent-orchestrator
+[demo-orch]: https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev
+[repo-wh]: https://github.com/JPili/idempotent-webhook-ledger
+[repo-lead]: https://github.com/JPili/ai-lead-ops-agent
+[demo-lead]: https://ai-lead-ops-demo.statutorytelemetry.workers.dev
+[repo-triage]: https://github.com/JPili/ecom-ai-triage-agent
+[demo-triage]: https://ecom-ai-triage-demo.statutorytelemetry.workers.dev
+[pr-aiconnect]: https://github.com/tensorpass/aiconnect/pull/7
