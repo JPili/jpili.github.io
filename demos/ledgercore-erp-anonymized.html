@@ -353,7 +353,7 @@
   .pill-overdue { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
   .pill-blue { background: var(--blue-bg); border-color: var(--blue-border); color: var(--accent); }
 
-  /* Financial and warehouse KPI strips */
+  /* Financial and entity-allocation KPI strips */
   .metric-strip {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -595,9 +595,9 @@
         <option value="admin">Admin (Full Audit &amp; Settings)</option>
         <option value="accounting">Accounting (SOA &amp; Payments)</option>
         <option value="invoicing">Invoicing (Orders &amp; Booklets)</option>
-        <option value="inventory">Inventory (Warehouses)</option>
+        <option value="inventory">Operations (Entity Tracking)</option>
       </select>
-      <div class="role-caps" id="roleDesc">Full access: orders, payments, booklets, warehouses, edit approvals, and JSON audit rollback.</div>
+      <div class="role-caps" id="roleDesc">Full access: orders, payments, booklets, multi-entity tracking, edit approvals, and JSON audit rollback.</div>
     </div>
 
     <div class="nav-label">Core Operations</div>
@@ -619,7 +619,7 @@
       </button>
       <button type="button" class="nav-btn" data-view="inventory" data-roles="admin,inventory">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        <span>Multi-Warehouse Stock</span>
+        <span>Multi-Entity Tracking</span>
         <span class="nav-badge mono" id="badgeStockAlerts">2 low</span>
       </button>
       <button type="button" class="nav-btn" data-view="edits" data-roles="admin,invoicing">
@@ -700,15 +700,15 @@
         </div>
       </div>
 
-      <!-- Warehouse KPI Strip (Inventory role only - zero financial leakage) -->
-      <div class="metric-strip cols-4 tnum hidden-strip" id="inventoryKpiStrip" aria-label="Warehouse inventory metrics">
+      <!-- Operations KPI Strip (Entity Tracking role only - zero financial leakage) -->
+      <div class="metric-strip cols-4 tnum hidden-strip" id="inventoryKpiStrip" aria-label="Multi-entity tracking metrics">
         <div class="metric-cell">
-          <div class="metric-k">Active SKUs Tracked</div>
+          <div class="metric-k">Active Line Items Tracked</div>
           <div class="metric-v" id="kpiSkuCount">4</div>
-          <div class="metric-s">Multi-supplier wholesale catalog</div>
+          <div class="metric-s">Multi-entity B2B catalog</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-k">Total Units on Hand</div>
+          <div class="metric-k">Total Units Allocated</div>
           <div class="metric-v" style="color:var(--accent);" id="kpiTotalUnits">911</div>
           <div class="metric-s">Combined across Hubs A, B &amp; C</div>
         </div>
@@ -718,7 +718,7 @@
           <div class="metric-s">Below hub safety thresholds</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-k">Active Distribution Hubs</div>
+          <div class="metric-k">Active Operating Hubs</div>
           <div class="metric-v" style="color:var(--emerald);">3 Hubs</div>
           <div class="metric-s">Hub A Central · Hub B · Hub C</div>
         </div>
@@ -743,7 +743,7 @@
                   <option>Cedar Ridge Mechanical Supply</option>
                   <option>Great Lakes Electrical Co.</option>
                   <option>Summit Builders &amp; Hardware</option>
-                  <option>Northcoast Plumbing Wholesale</option>
+                  <option>Northcoast Industrial Supply</option>
                   <option>Heartland Industrial Parts</option>
                 </select>
               </div>
@@ -783,7 +783,7 @@
                     <th>Order Date</th>
                     <th>Serial &amp; Booklet</th>
                     <th>Client &amp; Agent</th>
-                    <th>Warehouse</th>
+                    <th>Entity Hub</th>
                     <th>Amount</th>
                     <th>Payment &amp; Terms</th>
                     <th>Status</th>
@@ -871,7 +871,7 @@
                 Every payment clears against a specific Order ID + Invoice Serial + Bank Reference. Open orders roll cleanly into 0-30d, 31-60d, and 61-90d+ SOA buckets without losing PDC records.
               </div>
               <div style="display:flex;flex-direction:column;gap:9px;font-size:0.79rem;color:var(--text-secondary);">
-                <div><strong style="color:var(--text-primary);">1. Multi-Supplier Splits:</strong> Supports split fulfillment across 3 distribution hubs on one client order.</div>
+                <div><strong style="color:var(--text-primary);">1. Multi-Entity Splits:</strong> Supports split allocation across 3 operating hubs on one client order.</div>
                 <div><strong style="color:var(--text-primary);">2. 2-Tier Agent Commissions:</strong> Auto-calculates primary &amp; override payouts strictly on cleared payments.</div>
                 <div><strong style="color:var(--text-primary);">3. Context-Aware Exports:</strong> Click <strong>Export View (.CSV)</strong> or <strong>Print / PDF</strong> in the top bar to export this live SOA aging table safely.</div>
               </div>
@@ -880,13 +880,13 @@
         </div>
       </section>
 
-      <!-- VIEW 4: MULTI-WAREHOUSE INVENTORY -->
+      <!-- VIEW 4: MULTI-ENTITY TRACKING -->
       <section id="view-inventory" class="view-panel">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Multi-Warehouse Inventory &amp; Supplier Allocation</h2>
-              <div class="panel-sub">Live SKU balances across 3 distribution hubs. Inventory &amp; Admin roles can restock or rebalance Hub A to Hub B with rollback logging.</div>
+              <h2 class="panel-title">Multi-Entity Allocation &amp; Supplier Tracking</h2>
+              <div class="panel-sub">Sample item balances across 3 operating hubs. Operations &amp; Admin roles can replenish or rebalance Hub A to Hub B with rollback logging.</div>
             </div>
           </div>
           <div class="table-wrap">
@@ -900,7 +900,7 @@
                   <th>Hub C (South)</th>
                   <th>Supplier</th>
                   <th>Stock State</th>
-                  <th class="col-action">Warehouse Actions</th>
+                  <th class="col-action">Hub Actions</th>
                 </tr>
               </thead>
               <tbody id="inventoryTbody" class="tnum"></tbody>
@@ -1025,7 +1025,7 @@ const erp = {
     { id: 'ORD-4286', orderDate: pastDateIso(8), serial: 'SI #10458', booklet: 'SI-MSS', client: 'Cedar Ridge Mechanical Supply', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 14200, payment: 'Wire Ref #88412 · Net 30', status: 'Paid', days: 8 },
     { id: 'ORD-4285', orderDate: pastDateIso(22), serial: 'SI #10086', booklet: 'SI-BEP', client: 'Great Lakes Electrical Co.', agent: 'J. Morales', hub: 'Hub B (North)', amount: 11850, payment: `PDC #048192 (Matures ${PDC_MATURITY})`, status: 'Pending', days: 22 },
     { id: 'ORD-4284', orderDate: pastDateIso(48), serial: 'SI #10457', booklet: 'SI-MSS', client: 'Summit Builders & Hardware', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 12640, payment: 'Unpaid · Net 30 (48d past due)', status: 'Overdue', days: 48 },
-    { id: 'ORD-4283', orderDate: pastDateIso(12), serial: 'CR #08214', booklet: 'CR-MSS', client: 'Northcoast Plumbing Wholesale', agent: 'A. Reyes', hub: 'Hub C (South)', amount: 21400, payment: 'ACH Settled · Full', status: 'Paid', days: 12 },
+    { id: 'ORD-4283', orderDate: pastDateIso(12), serial: 'CR #08214', booklet: 'CR-MSS', client: 'Northcoast Industrial Supply', agent: 'A. Reyes', hub: 'Hub C (South)', amount: 21400, payment: 'ACH Settled · Full', status: 'Paid', days: 12 },
     { id: 'ORD-4282', orderDate: pastDateIso(74), serial: 'SI #10085', booklet: 'SI-BEP', client: 'Heartland Industrial Parts', agent: 'J. Morales', hub: 'Hub B (North)', amount: 5780, payment: 'Unpaid · Net 30 (74d past due)', status: 'Overdue', days: 74 },
     { id: 'ORD-4281', orderDate: pastDateIso(15), serial: 'DR #05119', booklet: 'DR-MSS', client: 'Cedar Ridge Mechanical Supply', agent: 'M. Torres', hub: 'Hub A (Central)', amount: 17250, payment: 'ACH Settled · Full', status: 'Paid', days: 15 }
   ],
@@ -1106,7 +1106,7 @@ const erp = {
 const roleMeta = {
   admin: {
     actor: 'Admin (VP Finance)',
-    desc: 'Full access: orders, payments, booklets, warehouses, edit approvals, and JSON audit rollback.'
+    desc: 'Full access: orders, payments, booklets, multi-entity tracking, edit approvals, and JSON audit rollback.'
   },
   accounting: {
     actor: 'R. Alvarez (Accounting)',
@@ -1117,8 +1117,8 @@ const roleMeta = {
     desc: 'Scoped to order creation, sequential serial allocation, booklets, and edit queue (payment clearing locked).'
   },
   inventory: {
-    actor: 'K. Santos (Inventory)',
-    desc: 'Scoped strictly to Multi-Warehouse stock levels, restocks, hub transfers, and inventory CSV exports.'
+    actor: 'K. Santos (Operations)',
+    desc: 'Scoped strictly to Multi-Entity allocation balances, replenishments, hub transfers, and CSV exports.'
   }
 };
 
@@ -1126,7 +1126,7 @@ const viewTitles = {
   orders: 'Orders & Billing Ledger',
   booklets: 'Invoice Stock Booklets & Serial Audit',
   accounting: 'Payments & 31-90d+ Overdue SOA',
-  inventory: 'Multi-Warehouse Stock Allocation',
+  inventory: 'Multi-Entity Allocation & Tracking',
   edits: 'Controlled Edit Requests',
   audit: 'Activity Log & JSON Rollback'
 };
@@ -1557,7 +1557,7 @@ function renderInventory() {
         </div>
       </td>
     </tr>`;
-  }).join('') || '<tr><td colspan="8" class="empty-state">No warehouse SKUs match your search query.</td></tr>';
+  }).join('') || '<tr><td colspan="8" class="empty-state">No allocation items match your search query.</td></tr>';
 
   document.querySelectorAll('button[data-restock]').forEach(btn => {
     btn.onclick = () => {
@@ -2020,10 +2020,10 @@ document.getElementById('btnExportCsv').onclick = () => {
   const q = getSearchQuery();
   let header = [];
   let rows = [];
-  let filename = `wholesale_erp_${activeExport}_export.csv`;
+  let filename = `b2b_erp_${activeExport}_export.csv`;
 
   if (activeExport === 'orders') {
-    header = ['Order_ID', 'Order_Date', 'Invoice_Serial', 'Client', 'Agent', 'Warehouse', 'Amount_USD', 'Payment_Terms', 'Status', 'Days_Aged'];
+    header = ['Order_ID', 'Order_Date', 'Invoice_Serial', 'Client', 'Agent', 'Entity_Hub', 'Amount_USD', 'Payment_Terms', 'Status', 'Days_Aged'];
     rows = getFilteredOrders(q).map(o => [o.id, o.orderDate, o.serial, o.client, o.agent, o.hub, fmtCsvUsd(o.amount), o.payment, o.status, o.days]);
   } else if (activeExport === 'accounting') {
     header = ['Client', 'Current_0_30d_USD', 'Overdue_31_60d_USD', 'Overdue_61_90d_Plus_USD', 'PDC_On_File', 'Total_Due_USD'];
