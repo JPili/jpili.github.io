@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Idempotent Webhooks &amp; Integer-Cent Ledgers | Engineering Note | Joshua Pili</title>
-  <meta name="description" content="Engineering note on payment webhook and billing ledger invariants in Python 3: raw-body constant-time HMAC verification, transactional UNIQUE(event_id) deduplication, settled allowlists, integer-cent checks, and timeout reconciliation." />
+  <meta name="description" content="Engineering note on payment webhook and billing ledger invariants in Python 3: raw-body constant-time HMAC and replay-window verification, transactional UNIQUE(event_id) deduplication, settled allowlists, integer-cent checks, and timeout reconciliation across 15 CI tests." />
   <link rel="canonical" href="https://jpili.github.io/notes/idempotent-webhooks.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jpili.github.io/notes/idempotent-webhooks.html" />
   <meta property="og:title" content="Idempotent Webhooks &amp; Integer-Cent Ledgers | Engineering Note | Joshua Pili" />
-  <meta property="og:description" content="Payment webhook and billing ledger invariants in Python 3: raw-body constant-time HMAC verification, transactional UNIQUE(event_id) deduplication, settled allowlists, integer-cent checks, and timeout reconciliation." />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
+  <meta property="og:description" content="Payment webhook and billing ledger invariants in Python 3: raw-body constant-time HMAC and timestamp replay verification, transactional UNIQUE(event_id) deduplication, settled allowlists, integer-cent checks, and timeout reconciliation (15 CI tests)." />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261213" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Idempotent Webhooks and Integer-Cent Ledgers engineering note by Joshua Pili" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Idempotent Webhooks &amp; Integer-Cent Ledgers | Engineering Note | Joshua Pili" />
-  <meta name="twitter:description" content="Python 3 payment webhook and ledger invariants: raw-body HMAC, transactional UNIQUE(event_id) deduplication, integer-cent checks, and timeout reconciliation." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
+  <meta name="twitter:description" content="Python 3 payment webhook and ledger invariants: raw-body HMAC, replay-window checks, transactional UNIQUE(event_id) deduplication, integer-cent guards, and timeout reconciliation." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261213" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -240,7 +240,7 @@
       <header class="note-head">
         <h1>Idempotent Payment Webhooks &amp; Integer-Cent Ledgers</h1>
         <p class="note-meta">
-          Clean-Room Python 3 Code Sample · SQLite · HMAC-SHA256 · unittest
+          Clean-Room Python 3 Code Sample · SQLite · HMAC-SHA256 · 15/15 unittest CI (Python 3.10-3.13)
         </p>
         <div class="note-actions">
           <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">Inspect full source and tests on GitHub</a>
@@ -257,7 +257,10 @@
 
       <h2>How <code>src/webhook_ledger.py</code> Enforces Idempotency</h2>
       <p>
-        <strong>Raw-body HMAC before parsing:</strong> <code>verify_raw_signature()</code> digests exact raw request <code>bytes</code> with <code>HMAC-SHA256</code> and checks via <code>hmac.compare_digest()</code> before <code>json.loads()</code> runs. Re-serializing parsed JSON alters whitespace and key order and exposes the parser to unauthenticated payloads.
+        <strong>Raw-body HMAC and replay window before parsing:</strong> <code>verify_raw_signature()</code> digests exact raw request <code>bytes</code> with <code>HMAC-SHA256</code> and checks via <code>hmac.compare_digest()</code> before <code>json.loads()</code> runs. Passing <code>require_timestamp=True</code> to <code>handle_webhook()</code> enforces signed timestamped headers (<code>t=&lt;ts&gt;,v1=&lt;hex&gt;</code> via <code>sign_timestamped_body()</code> and <code>verify_timestamped_signature()</code>) and raises <code>ReplayWindowError</code> outside the configured tolerance window (default +/-300 seconds).
+      </p>
+      <p>
+        <strong>Strict payload and integer-cent guards:</strong> Before any SQL write, verified payloads must decode as strict UTF-8 JSON objects with non-empty string <code>id</code> and <code>type</code> fields (<code>PayloadValidationError</code>). Because Python treats <code>bool</code> as a subclass of <code>int</code>, all amount checks explicitly reject booleans and floats (and negative amounts on webhook and double-entry inputs) with <code>BalanceError</code>, and <code>validate_double_entry()</code> / <code>validate_batch_total()</code> enforce exact minor-unit parity.
       </p>
       <p>
         <strong>Database-enforced deduplication and event isolation:</strong> <code>ledger_entries</code> declares <code>event_id TEXT PRIMARY KEY</code>. Inside a transaction, settled events run <code>INSERT OR IGNORE</code> (PostgreSQL equivalent: <code>INSERT ... ON CONFLICT (event_id) DO NOTHING</code>) and inspect <code>cur.rowcount == 0</code> to skip retries atomically:
@@ -277,22 +280,22 @@ if cur.rowcount == 0:
         event_id, event_type, EventDisposition.DUPLICATE_SKIPPED
     )</code></pre>
       <p>
-        Only explicitly allowlisted settled events change ledger balances; <code>invoice.open</code> rows sit in <code>staged_events</code>, and unrecognized types store their raw JSON in <code>dead_letter_events</code> instead of failing silently. All amounts are validated as integer cents with <code>validate_double_entry()</code> (<code>sum(debits) == sum(credits)</code>) and <code>validate_batch_total()</code>.
+        Only explicitly allowlisted settled events change ledger balances; <code>invoice.open</code> rows sit in <code>staged_events</code> (also deduplicated via <code>UNIQUE(event_id)</code>), and unrecognized types store their raw JSON in <code>dead_letter_events</code> instead of failing silently.
       </p>
       <p>
-        <strong>Timeout reconciliation:</strong> <code>execute_idempotent_remote_write()</code> marks each outbound key <code>IN_FLIGHT</code>. If <code>create_fn</code> raises <code>TimeoutError</code>, state moves to <code>NEEDS_RECONCILIATION</code> and queries <code>lookup_fn(idem_key)</code> to inspect remote state before allowing another create call.
+        <strong>Timeout reconciliation and lifecycle cleanup:</strong> <code>execute_idempotent_remote_write()</code> claims each new outbound key atomically as <code>IN_FLIGHT</code> via <code>INSERT OR IGNORE</code>. If <code>create_fn</code> raises <code>TimeoutError</code>, state transitions to <code>NEEDS_RECONCILIATION</code> and immediately queries <code>lookup_fn(idem_key)</code> (catching lookup exceptions safely); if <code>create_fn</code> returns an invalid ID, the key is marked <code>NEEDS_RECONCILIATION</code> and raises <code>ValueError</code>; and any subsequent or concurrent call for an existing <code>IN_FLIGHT</code> or <code>NEEDS_RECONCILIATION</code> key reconciles via <code>lookup_fn</code> without re-invoking <code>create_fn</code>. <code>IdempotentWebhookLedger</code> implements idempotent <code>close()</code> and context-manager (<code>with</code>) support, verified by 15 stdlib unit tests on Python 3.10-3.13 CI.
       </p>
 
       <h2>Moving From the SQLite Sample to Postgres</h2>
       <p>
-        SQLite keeps the public repo self-contained for local review, but multi-worker production needs four additions: PostgreSQL with <code>ON CONFLICT (event_id) DO NOTHING</code> and row-level locking on account balances, a signed timestamp tolerance window (such as rejecting webhooks older than 5 minutes), an explicit ISO currency column alongside minor-unit amounts for multi-currency ledgers, and operational alerting on <code>dead_letter_events</code> and stuck <code>NEEDS_RECONCILIATION</code> rows.
+        SQLite keeps the public repo self-contained for local review, and timestamped replay-window protection is already implemented in <code>src/webhook_ledger.py</code>. Multi-worker production still needs three additions: PostgreSQL with <code>INSERT ... ON CONFLICT (event_id) DO NOTHING</code>, connection pooling, and row-level locking on account balance aggregates; an explicit ISO-4217 currency column alongside minor-unit amounts for multi-currency ledgers; and operational alerting plus replay runbooks on <code>dead_letter_events</code> and stuck <code>NEEDS_RECONCILIATION</code> rows.
       </p>
     </article>
 
     <footer>
       <div class="foot-links">
         <a href="../">Portfolio</a>
-        <a href="./edge-dns-engine.html">Prev: Edge DNS Diagnostics Engine</a>
+        <a href="./wholesale-erp.html">Next: Wholesale Order-to-Cash ERP</a>
         <a href="../resume.html">Resume</a>
       </div>
       <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>

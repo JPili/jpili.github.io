@@ -11,14 +11,14 @@
   <meta property="og:title" content="Joshua Pili | Full-Stack &amp; Systems Engineer" />
   <meta property="og:description" content="Applied AI workflows with server-side guardrails, idempotent Python webhook backends, B2B order-to-cash ERP, and Cloudflare Workers diagnostics. Daily US EST, UK GMT, and EU CET overlap." />
   <meta property="og:url" content="https://jpili.github.io/" />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261213" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Joshua Pili Full-Stack and Systems Engineer portfolio and engineering notes" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Joshua Pili | Full-Stack &amp; Systems Engineer" />
   <meta name="twitter:description" content="Applied AI guardrails, idempotent Python webhook backends, B2B order-to-cash ERP, and edge diagnostics." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261209" />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261213" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -387,9 +387,9 @@
 
     <main>
       <section aria-labelledby="sec-public">
-        <h2 id="sec-public">Public Code &amp; Working Prototype</h2>
+        <h2 id="sec-public">Public Code, Deployed Edge Workers &amp; OSS</h2>
         <p class="section-lead">
-          Inspectable clean-room backend code, deployed Cloudflare Workers edge agents, and one working prototype built on fictional storefront fixtures.
+          Inspectable clean-room Python code, a merged upstream PHP/WordPress MCP fix, and deployed Cloudflare Workers sandboxes running on synthetic fixtures with automated smoke suites.
         </p>
 
         <div class="grid-two">
@@ -397,18 +397,18 @@
             <div>
               <div class="entry-head">
                 <h3>Multi-Store E-Commerce AI Supervisor</h3>
-                <span class="entry-scope">Working prototype · sandbox data</span>
+                <span class="entry-scope">Live sandbox · 24/24 smoke checks</span>
               </div>
               <p>
-                Cloudflare Workers prototype on fictional store data showing read/write orchestration safety. Read tasks run directly, live store or ad writes pause for single-use HMAC approvals, HTTP 429 faults retry with backoff, and custom specialists stay clamped by server policy.
+                Cloudflare Workers supervisor on synthetic store fixtures showing fail-closed read/write orchestration. Read checks run directly, state-mutating writes pause for single-use HMAC-SHA256 approvals, HTTP 429 faults retry with backoff, and custom specialists stay clamped by server policy.
               </p>
               <p class="entry-stack">
-                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini Flash (with fallback), HMAC-SHA256
+                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini Flash (failover), HMAC-SHA256
               </p>
             </div>
             <div class="entry-links">
               <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Prototype Sandbox</span>
+                <span>Launch Live Sandbox</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">
@@ -422,13 +422,13 @@
             <div>
               <div class="entry-head">
                 <h3>Idempotent Payment Webhook &amp; Integer-Cent Ledger</h3>
-                <span class="entry-scope">Clean-room Python sample</span>
+                <span class="entry-scope">Clean-room Python · 15/15 CI tests</span>
               </div>
               <p>
-                Dependency-free Python 3 reference implementing raw-body <code>HMAC-SHA256</code> verification, transactional <code>UNIQUE(event_id)</code> deduplication, settled vs. staged vs. dead-letter routing, integer-cent balance guards, and timeout reconciliation before retries.
+                Dependency-free Python 3 reference implementing raw-body <code>HMAC-SHA256</code> with optional timestamp replay windows, strict UTF-8/JSON/<code>bool</code>-as-<code>int</code> validation, transactional <code>UNIQUE(event_id)</code> deduplication, settled/staged/dead-letter routing, timeout reconciliation, and context-manager cleanup across Python 3.10-3.13 CI.
               </p>
               <p class="entry-stack">
-                <strong>Stack:</strong> Python 3, SQLite, HMAC-SHA256, unittest
+                <strong>Stack:</strong> Python 3, SQLite, HMAC-SHA256, unittest, GitHub Actions
               </p>
             </div>
             <div class="entry-links">
@@ -447,26 +447,34 @@
             <div>
               <div class="entry-head">
                 <h3>Edge Workflow Agents &amp; Open-Source MCP PR #7</h3>
-                <span class="entry-scope">Deployed Workers &amp; OSS PR</span>
+                <span class="entry-scope">Merged OSS PR &amp; Deployed Workers</span>
               </div>
               <p>
-                Shipped a merged upstream PHP 8.3 / WordPress MCP HTML-sanitization fix (<code>tensorpass/aiconnect</code> PR #7, 12 unit tests) and deployed Cloudflare Workers lead-ops and e-commerce triage agents with TCPA/injection gates, Gemini failover, and automated smoke suites.
+                Shipped a merged upstream PHP 8.3 / WordPress MCP HTML-sanitization fix (<code>tensorpass/aiconnect</code> PR #7, verified with 12 PHP unit tests) and deployed two Cloudflare Workers sandboxes on synthetic fixtures with deterministic pre-LLM TCPA and prompt-injection gates, Gemini 3.6 Flash to 3.5 Flash Lite failover, and offline smoke suites (9/9 and 11/11 test groups).
               </p>
               <p class="entry-stack">
-                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini API, PHP 8.3, WordPress MCP, PHPUnit
+                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini API, PHP 8.3, WordPress MCP
               </p>
             </div>
             <div class="entry-links">
+              <a href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">
+                <span>Merged PR #7</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Lead-Ops Demo</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
               <a href="https://github.com/JPili/ai-lead-ops-agent" target="_blank" rel="noopener noreferrer">
-                <span>Lead-Ops Agent Repo</span>
+                <span>Lead-Ops Repo</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Triage Demo</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="https://github.com/JPili/ecom-ai-triage-agent" target="_blank" rel="noopener noreferrer">
-                <span>Triage Agent Repo</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">
-                <span>Merged PR #7</span>
+                <span>Triage Repo</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
@@ -506,31 +514,31 @@
             </div>
           </article>
 
-          <article class="entry full">
+          <article class="entry">
             <div>
               <div class="entry-head">
-                <h3>Real-Time Python Streaming Tooling</h3>
-                <span class="entry-scope">Private tooling · 2025 - 2026</span>
+                <h3>Real-Time Python Streaming Client</h3>
+                <span class="entry-scope">Private tooling · 13 Pytest modules</span>
               </div>
               <p>
-                Built a Python 3 real-time audio and screen streaming client on the Gemini Live API (asyncio, httpx, automatic failover, and Pytest coverage across 13 modules).
+                Dual-channel 16 kHz PipeWire PCM audio and change-gated screen streaming client on the Gemini Live API. Pairs bounded <code>asyncio</code> drop-oldest queues, RMS hybrid VAD with session resumption, thumbnail diff gating, and cooldown-cached dual-model failover with offline Pytest suites.
               </p>
               <p class="entry-stack">
                 <strong>Stack:</strong> Python 3, asyncio, httpx, Gemini Live API, Pytest
               </p>
             </div>
             <div class="entry-links">
-              <a href="./resume.html#experience">
-                <span>Experience &amp; Resume</span>
+              <a href="./notes/python-realtime-streaming.html">
+                <span>Read Engineering Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
           </article>
 
-          <article class="entry full">
+          <article class="entry">
             <div>
               <div class="entry-head">
-                <h3>Edge DNS &amp; Email Authentication Diagnostics Engine</h3>
+                <h3>Edge DNS &amp; Email Auth Diagnostics</h3>
                 <span class="entry-scope">Cloudflare Workers · 2025 - Present</span>
               </div>
               <p>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Time Python Audio &amp; Screen Streaming Client | Engineering Note | Joshua Pili</title>
+  <meta name="description" content="Engineering note on building a Python 3 real-time audio and screen streaming client on the Gemini Live API: PipeWire PCM capture, bounded asyncio queues, RMS hybrid VAD with session resumption, thumbnail frame diffing, dual-model failover, and deterministic Pytest coverage." />
+  <link rel="canonical" href="https://jpili.github.io/notes/python-realtime-streaming.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jpili.github.io/notes/python-realtime-streaming.html" />
+  <meta property="og:title" content="Real-Time Python Audio &amp; Screen Streaming Client | Engineering Note | Joshua Pili" />
+  <meta property="og:description" content="Python 3 real-time audio and screen streaming on the Gemini Live API: bounded asyncio backpressure, RMS hybrid VAD with session resumption, thumbnail diff gating, dual-model failover, and 13 Pytest modules." />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261213" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Real-Time Python Audio and Screen Streaming Client engineering note by Joshua Pili" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Real-Time Python Audio &amp; Screen Streaming Client | Engineering Note | Joshua Pili" />
+  <meta name="twitter:description" content="Bounded asyncio audio queues, RMS hybrid VAD with Gemini Live session resumption, frame diff gating, and dual-model failover in Python 3." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261213" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-tint: #f4f2ec;
+      --ink: #131a17;
+      --muted: #4a5550;
+      --border: #dfdcd3;
+      --border-strong: #c4c0b4;
+      --accent: #0f5132;
+      --accent-hover: #0a3b24;
+      --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
+    html {
+      font-size: 16px;
+      scrollbar-color: var(--border-strong) var(--bg);
+      scrollbar-width: thin;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 68px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .nav-link:hover { color: var(--accent); }
+
+    .article-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 38px 40px 42px;
+      box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 8px 24px rgba(19, 26, 23, 0.03);
+    }
+
+    header.note-head {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 3.8vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .note-meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      color: var(--ink);
+      margin: 30px 0 10px;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 0.975rem;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    p strong { color: var(--ink); font-weight: 600; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      padding: 0.1em 0.38em;
+      border-radius: 4px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    pre {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    pre code {
+      padding: 0;
+      border: none;
+      background: transparent;
+      font-size: inherit;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      .wrap { padding: 20px 14px 48px; }
+      .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .wrap { max-width: 100%; padding: 0; }
+      .top-nav, footer { display: none; }
+      .article-sheet { border: none; box-shadow: none; padding: 0; }
+      a { color: var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top-nav" aria-label="Note navigation">
+      <a class="nav-link" href="../">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Back to Portfolio</span>
+      </a>
+      <a class="nav-link" href="../resume.html#experience">Resume</a>
+    </nav>
+
+    <article class="article-sheet">
+      <header class="note-head">
+        <h1>Real-Time Python Audio &amp; Screen Streaming Client</h1>
+        <p class="note-meta">
+          Private Desktop Tooling · 2025 - 2026 · Python 3, asyncio, httpx, Gemini Live API, Pytest (13 modules)
+        </p>
+      </header>
+
+      <h2>Why Real-Time Audio Pipelines Drift Under Load</h2>
+      <p>
+        Streaming live audio and screen context into a remote model breaks differently than standard request-response APIs. If an unbounded capture queue absorbs network jitter, latency snowballs until responses arrive several turns late. If a streaming session rotates without saving its resumption handle, mid-sentence transcripts vanish. And if a screen watcher encodes unchanged frames on a timer, vision tokens and CPU burn climb while nothing on screen moved.
+      </p>
+      <p>
+        I built a local Linux Python 3 streaming client to handle dual-channel audio transcription, change-gated screen snapshots, and low-latency multimodal turns on the Gemini Live and Interactions APIs with bounded memory and deterministic failover.
+      </p>
+
+      <h2>Dual-Channel PCM Capture &amp; Bounded Backpressure</h2>
+      <p>
+        Each audio channel runs a dedicated PipeWire <code>parec</code> subprocess producing 16 kHz, 16-bit mono PCM in 1,600-byte (50 ms) frames, separating remote playback monitor audio from the local microphone without relying on third-party meeting bots. A producer coroutine reads frames into a bounded <code>asyncio.Queue(maxsize=80)</code> (~4 seconds of audio). When upstream writes stall, the producer drops the oldest frame via <code>get_nowait()</code> before enqueueing the newest chunk:
+      </p>
+      <pre><code>audio_queue: asyncio.Queue[Optional[bytes]] = asyncio.Queue(maxsize=80)
+
+while self.running:
+    data = await proc.stdout.read(1600)  # 50 ms of 16 kHz s16le mono PCM
+    if not data:
+        break
+    if audio_queue.full():
+        try:
+            audio_queue.get_nowait()
+        except asyncio.QueueEmpty:
+            pass
+    await audio_queue.put(data)</code></pre>
+      <p>
+        Dropping stale audio on backpressure keeps live latency bounded and memory flat. On shutdown, the supervisor cancels sibling tasks cleanly and terminates each subprocess with a 1-second wait timeout before falling back to <code>kill()</code>.
+      </p>
+
+      <h2>Hybrid RMS VAD &amp; Session Resumption</h2>
+      <p>
+        Rather than waiting for remote idle timeouts to finalize utterances, the sender computes 16-bit PCM RMS per 50 ms frame using stdlib <code>array.array("h")</code>. Active speech streams continuously through a short hangover window; once silence passes the hangover boundary, the client sends <code>audio_stream_end=True</code> to flush transcription promptly while emitting 20 ms (640-byte) zero-PCM keepalives every 15 seconds during extended quiet periods.
+      </p>
+      <p>
+        Long-lived Gemini Live sessions enable sliding-window context compression and cache every resumable <code>session_resumption_update.new_handle</code>. Inside each channel loop, send and receive coroutines run under <code>asyncio.wait(..., return_when=asyncio.FIRST_COMPLETED)</code> so a broken socket tears down both halves deterministically. When the server sends a <code>go_away</code> notice before rotating a connection, the receiver flushes buffered speech segments first, exits cleanly, and reconnects with the saved handle.
+      </p>
+
+      <h2>Change-Gated Frames, Failover &amp; Preemption</h2>
+      <p>
+        <strong>Low-CPU frame diffing:</strong> Before running JPEG encoding or attaching a screen image to a turn, candidate captures are downscaled via <code>Image.Resampling.NEAREST</code> to compact grayscale thumbnails (64x36 for live turns, 360x202 for idle watch polls) and compared against the last dispatched baseline using a threshold lookup table. Unchanged screens return <code>None</code> immediately with zero vision-token overhead.
+      </p>
+      <p>
+        <strong>Fast failover and latest-turn preemption:</strong> Streaming turns share a persistent SDK client backed by <code>httpx</code> keep-alive transport with single-attempt tight timeouts (<code>attempts=1</code>, fast-failing rather than stalling on hidden retries). Dropped idle TLS sockets retry once on a fresh client; <code>429</code>, <code>503</code>, and timeout spikes trip a cooldown-cached failover between primary and fallback Gemini Flash models. Every turn increments a monotonic <code>gen_id</code> under a lock so a slow older stream stops emitting the moment a newer turn arrives.
+      </p>
+
+      <h2>Deterministic Pytest Suite &amp; Scope Boundaries</h2>
+      <p>
+        Hardware audio devices, X11 capture, and live network streams make flaky tests if wired directly into CI. The offline test suite injects fake monotonic clocks, stubbed async live sessions, synthetic PCM buffers, and stubbed streaming clients raising <code>httpx.ReadTimeout</code> and stale-socket faults across 13 Pytest modules covering backpressure, VAD hangover edges, <code>go_away</code> draining, thumbnail diff thresholds, stale-socket recovery, failover cooldowns, and concurrency preemption with zero external API calls.
+      </p>
+      <p>
+        This design fits a single-user Linux desktop environment using PipeWire and X11. Supporting browser clients or multi-tenant server ingestion would require moving capture to a browser media transport, adding server-side speaker diarization, and replacing local JSONL transcripts with durable centralized storage and metrics.
+      </p>
+    </article>
+
+    <footer>
+      <div class="foot-links">
+        <a href="../">Portfolio</a>
+        <a href="./wholesale-erp.html">Prev: Wholesale ERP</a>
+        <a href="./edge-dns-engine.html">Next: Edge DNS Diagnostics Engine</a>
+        <a href="../resume.html">Resume</a>
+      </div>
+      <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+    </footer>
+  </div>
+</body>
+</html>
