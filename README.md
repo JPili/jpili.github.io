@@ -13,7 +13,7 @@ Source repository for **[jpili.github.io][portfolio]**, a zero-build static port
 
 | Document | Focus | Links |
 | :--- | :--- | :--- |
-| **Wholesale Order-to-Cash ERP** | 17-module PHP 8.3 / MySQL ERP (~$805K+ USD/yr, 4,200+ orders/yr), SI/CR/DR serials, Date Order SOA with PDCs, chunked Graph sync, keyset backups | [Note][note-erp] · [UI Mirror][demo-erp] |
+| **B2B Order-to-Cash ERP** | 17-module PHP 8.3 / MySQL ERP (Jul 2025 - Nov 2026, 1,350+ commits), SI/CR/DR serials, Date Order SOA with PDCs, chunked Graph sync, keyset backups | [Note][note-erp] · [UI Mirror][demo-erp] |
 | **Idempotent Payment Webhooks** | Raw-body `HMAC-SHA256`, signed-timestamp replay windows, transactional `UNIQUE(event_id)` dedup, integer-cent checks, timeout recovery | [Note][note-wh] · [Repo][repo-wh] |
 | **Real-Time Python Streaming Client** | Dual-channel 16 kHz PipeWire PCM audio and change-gated screen client on Gemini Live (`asyncio` queues, RMS hybrid VAD, failover, 13 Pytest modules) | [Note][note-stream] |
 | **Edge DNS & Email Auth Engine** | Wave-batched recursive DoH Cloudflare Worker (300s cache) for SPF budgets, MX, DMARC alignment, and MTA-STS across 44 sender platforms | [Note][note-dns] |

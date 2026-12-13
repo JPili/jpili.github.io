@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Joshua Pili | Resume | Full-Stack &amp; Systems Engineer</title>
-  <meta name="description" content="Resume of Joshua Pili, Full-Stack &amp; Systems Engineer (8+ yrs). Applied AI guardrails, idempotent payment webhooks, Python, JavaScript, PHP 8.3, SQL, and Cloudflare Workers." />
+  <meta name="description" content="Resume of Joshua Pili, Full-Stack &amp; Systems Engineer. Applied AI guardrails, idempotent payment webhooks, 17-module B2B Order-to-Cash ERP (1,350+ commits), Python 3, JavaScript, PHP 8.3, SQL, and Cloudflare Workers." />
   <link rel="canonical" href="https://jpili.github.io/resume.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Joshua Pili | Resume | Full-Stack &amp; Systems Engineer" />
-  <meta property="og:description" content="8+ years building applied AI workflows with server-side guardrails, idempotent webhook backends, B2B Order-to-Cash ERPs (~$805K+ USD/yr, 4,200+ orders), Python streaming tooling, and edge DNS diagnostics." />
+  <meta property="og:description" content="Applied AI workflows with server-side guardrails, idempotent webhook backends, 17-module B2B Order-to-Cash ERP (1,350+ commits), Python streaming tooling, edge DNS diagnostics (94/94 tests), and merged OSS." />
   <meta property="og:url" content="https://jpili.github.io/resume.html" />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261213" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Joshua Pili Full-Stack and Systems Engineer Resume" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Joshua Pili | Resume | Full-Stack &amp; Systems Engineer" />
-  <meta name="twitter:description" content="8+ years building applied AI guardrails, idempotent webhook backends, B2B Order-to-Cash ERPs, Python streaming tooling, and edge systems." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261213" />
+  <meta name="twitter:description" content="Applied AI guardrails, idempotent webhook backends, 17-module B2B Order-to-Cash ERP (1,350+ commits), Python streaming tooling, and edge diagnostics." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -206,6 +206,12 @@
       user-select: none;
     }
 
+    .headline .sep,
+    .role-org .sep,
+    .meta-items .sep {
+      color: inherit;
+    }
+
     section {
       margin-top: 28px;
     }
@@ -308,6 +314,10 @@
       font-weight: 600;
     }
 
+    ul.bullets li::marker {
+      color: var(--accent);
+    }
+
     .proof-links {
       font-weight: 600;
     }
@@ -324,14 +334,88 @@
       color: var(--muted);
     }
 
-    @media (max-width: 680px) {
+    @media screen {
+      .sep-list,
+      .note-sep-row {
+        --sep-gap: 19px;
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 4px;
+        column-gap: var(--sep-gap);
+        padding-inline: 5px;
+        margin-inline: -5px;
+        overflow-x: clip;
+        overflow-y: visible;
+      }
+
+      .note-sep-row {
+        --sep-gap: 17px;
+        align-items: baseline;
+        row-gap: 2px;
+      }
+
+      .sep-list .sep,
+      .note-sep-row .sep {
+        display: none;
+      }
+
+      .note-sep-row > strong {
+        max-width: 100%;
+        margin-right: calc(6px - var(--sep-gap));
+      }
+
+      .note-sep-row > .proof-links,
+      .note-sep-row > .meta-items {
+        display: contents;
+      }
+
+      .sep-list > :not(.sep):not(:first-child),
+      .note-sep-row > .proof-links > a:not(:first-of-type),
+      .note-sep-row > .meta-items > :not(.sep):not(:first-child) {
+        position: relative;
+      }
+
+      .sep-list > :not(.sep):not(:first-child)::before,
+      .note-sep-row > .proof-links > a:not(:first-of-type)::before {
+        content: "";
+        position: absolute;
+        left: calc((var(--sep-gap) + 1px) / -2);
+        top: 50%;
+        width: 0;
+        height: 0.85em;
+        border-left: 1px solid var(--border-strong);
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+
+      .note-sep-row.sep-dots > .meta-items > :not(.sep):not(:first-child)::before {
+        content: "";
+        position: absolute;
+        left: calc((var(--sep-gap) + 3px) / -2);
+        top: 50%;
+        width: 3px;
+        height: 3px;
+        box-sizing: border-box;
+        border: 1.5px solid var(--border-strong);
+        border-radius: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+    }
+
+    @media screen and (max-width: 680px) {
       .wrap { padding: 20px 14px 44px; }
       .sheet { padding: 24px 20px 26px; border-radius: 12px; }
+      .back-link { min-height: 44px; }
       .nav-actions { width: 100%; }
-      .nav-actions .btn { flex: 1 1 auto; }
+      .nav-actions .btn { flex: 1 1 auto; min-height: 44px; }
+      .headline .sep,
+      .role-org .sep { display: none; }
+      .headline-stack,
+      .role-org { display: block; margin-top: 2px; }
       .role-head { flex-wrap: wrap; }
-      .sep { display: none; }
-      .contact-row, .links-row { gap: 4px 12px; }
+      .sep-list,
+      .note-sep-row:not(.sep-dots) { --sep-gap: 15px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -342,7 +426,7 @@
     }
 
     @media print {
-      @page { margin: 0.38in 0.44in; size: letter portrait; }
+      @page { margin: 0.44in 0.45in; size: letter portrait; }
       :root {
         --display: 'Noto Sans Display', 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;
         --sans: 'Noto Sans', 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;
@@ -357,8 +441,10 @@
         background: #ffffff;
         color: var(--ink);
         font-family: var(--sans);
-        font-size: 8.45pt;
-        line-height: 1.32;
+        font-size: 9pt;
+        line-height: 1.35;
+        font-variant-ligatures: none;
+        font-feature-settings: "liga" 0, "clig" 0;
       }
       .wrap { max-width: 100%; padding: 0; margin: 0; }
       .top-nav, footer { display: none !important; }
@@ -371,11 +457,11 @@
       header.resume-head {
         border-bottom: 1pt solid var(--border-strong);
         padding-bottom: 6pt;
-        margin-bottom: 8.5pt;
+        margin-bottom: 9pt;
       }
       h1 {
         font-family: var(--display);
-        font-size: 18pt;
+        font-size: 19pt;
         font-weight: 700;
         line-height: 1.08;
         letter-spacing: -0.02em;
@@ -383,51 +469,51 @@
       }
       .headline {
         font-family: var(--sans);
-        font-size: 9.2pt;
+        font-size: 9.5pt;
         font-weight: 700;
         color: var(--accent);
         margin: 0 0 3.5pt;
         line-height: 1.24;
       }
       .contact-row {
-        font-size: 8.1pt;
-        line-height: 1.28;
+        font-size: 8.4pt;
+        line-height: 1.3;
         gap: 2pt 6pt;
-        margin: 0 0 1.5pt;
+        margin: 0 0 1.8pt;
       }
       .contact-row a { font-weight: 700; }
       .links-row {
         font-family: var(--mono);
-        font-size: 7.75pt;
-        line-height: 1.28;
+        font-size: 8pt;
+        line-height: 1.3;
         gap: 2pt 6pt;
         margin: 2pt 0 0;
       }
       .links-row a { font-weight: 400; }
-      section { margin-top: 10pt; }
+      section { margin-top: 9.5pt; }
       h2 {
         font-family: var(--display);
-        font-size: 9.4pt;
+        font-size: 9.6pt;
         font-weight: 700;
-        letter-spacing: 0.055em;
+        letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--accent);
         border-bottom: 0.75pt solid var(--border-strong);
-        padding-bottom: 1.8pt;
+        padding-bottom: 2pt;
         margin: 0 0 5pt;
       }
       .summary {
-        font-size: 8.4pt;
-        line-height: 1.33;
+        font-size: 9pt;
+        line-height: 1.35;
         max-width: none;
         color: var(--ink);
       }
-      .skills-grid { gap: 4.2pt; }
-      .notes-grid { gap: 4pt; }
+      .skills-grid { gap: 3.8pt; }
+      .notes-grid { gap: 3.8pt; }
       .skill-row,
       .note-row {
-        font-size: 8.3pt;
-        line-height: 1.32;
+        font-size: 8.85pt;
+        line-height: 1.34;
         color: var(--muted);
       }
       .skill-row strong,
@@ -435,7 +521,7 @@
         color: var(--ink);
         font-weight: 700;
       }
-      .role { margin-bottom: 8.5pt; break-inside: avoid; }
+      .role { margin-bottom: 9pt; break-inside: avoid; }
       .role:last-child { margin-bottom: 0; }
       .role-head {
         margin-bottom: 3.5pt;
@@ -443,7 +529,7 @@
       }
       .role-title {
         font-family: var(--display);
-        font-size: 9.25pt;
+        font-size: 9.5pt;
         font-weight: 700;
         line-height: 1.22;
       }
@@ -454,24 +540,26 @@
       }
       .role-dates {
         font-family: var(--mono);
-        font-size: 7.9pt;
+        font-size: 8.2pt;
         font-weight: 400;
         color: var(--muted);
       }
       ul.bullets {
         list-style: none;
-        padding-left: 8pt;
-        gap: 3.8pt;
+        padding-left: 9.5pt;
+        gap: 3.6pt;
       }
       ul.bullets li {
-        font-size: 8.3pt;
-        line-height: 1.32;
+        font-size: 8.85pt;
+        line-height: 1.34;
         color: var(--muted);
-        text-indent: -8pt;
+        text-indent: -9.5pt;
       }
       ul.bullets li::before {
         content: "\2022 ";
-        margin-right: 2.4pt;
+        display: inline-block;
+        width: 9.5pt;
+        text-indent: 0;
         color: var(--accent);
         font-weight: 700;
       }
@@ -480,6 +568,7 @@
         font-weight: 700;
       }
       .proof-links { font-weight: 700; }
+      .proof-links .sep { color: var(--muted); }
       a {
         color: var(--accent);
         text-decoration: none;
@@ -509,8 +598,8 @@
     <main class="sheet">
       <header class="resume-head">
         <h1>Joshua Pili</h1>
-        <p class="headline">Full-Stack &amp; Systems Engineer · Applied AI Guardrails, Idempotent Webhooks, Python, JS, PHP 8.3 &amp; Workers</p>
-        <p class="contact-row">
+        <p class="headline">Full-Stack &amp; Systems Engineer <span class="sep" aria-hidden="true">·</span> <span class="headline-stack">Applied AI Guardrails, Python 3, Node.js, PHP 8.3, SQL &amp; Cloudflare Workers</span></p>
+        <p class="contact-row sep-list">
           <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
           <span class="sep" aria-hidden="true">|</span>
           <span>+63 995 399 3482</span>
@@ -520,7 +609,7 @@
         <p class="contact-row">
           <span>Daily Live Overlap: APAC (UTC+8), US EST (08:00-12:00), UK GMT (09:00-16:00) &amp; EU CET (08:00-17:00)</span>
         </p>
-        <p class="links-row">
+        <p class="links-row sep-list">
           <a href="https://jpili.github.io/">jpili.github.io</a>
           <span class="sep" aria-hidden="true">|</span>
           <a href="https://github.com/JPili" target="_blank" rel="noopener noreferrer">github.com/JPili</a>
@@ -534,10 +623,9 @@
       <section aria-labelledby="sec-summary">
         <h2 id="sec-summary">Summary</h2>
         <p class="summary">
-          Full-Stack and Systems Engineer (8+ yrs) building applied AI workflows with server-side guardrails, idempotent payment webhook pipelines,
-          internal B2B Order-to-Cash ERPs (~$805K+ USD/yr, 4,200+ orders/yr), real-time Python streaming tooling, and edge DNS diagnostics.
-          Ships production systems end-to-end with automated CI/CD, Playwright E2E coverage, and clear technical documentation.
-          Available immediately for full-time remote / salaried EOR roles and remote B2B contracts.
+          Full-Stack and Systems Engineer shipping applied AI guardrails, idempotent payment webhooks, a 17-module B2B Order-to-Cash ERP (1,350+ commits),
+          Python streaming tooling, edge DNS diagnostics (94/94 tests), and merged OSS with automated CI/CD (Pytest, PHPUnit, Jest, Playwright).
+          Available immediately for full-time remote, salaried EOR, or remote B2B roles.
         </p>
       </section>
 
@@ -548,13 +636,13 @@
             <strong>AI Agents &amp; Guardrails:</strong> Gemini API (Live &amp; Flash Failover), Structured JSON Tool Calling, MCP Integrations, Server-Side Agent Guardrails, HMAC-SHA256 Human Approval Flows, Reversible Audit Logs &amp; Smoke Evals
           </div>
           <div class="skill-row">
-            <strong>Webhooks, Idempotency &amp; Edge:</strong> Idempotent Payment Webhooks, Raw-Body HMAC-SHA256 &amp; Replay Guards, Integer-Cent Double-Entry Ledgers, Timeout Reconciliation &amp; Retry Backoff, Cloudflare Workers &amp; KV, Edge Rate Limiting &amp; Host Isolation
+            <strong>Webhooks, Idempotency &amp; Edge:</strong> Idempotent Payment Webhooks, Raw-Body HMAC-SHA256 &amp; Replay Guards, Integer-Cent Ledgers &amp; Balance Validation, Timeout Reconciliation &amp; Retry Backoff, Cloudflare Workers &amp; KV, Edge Rate Limiting &amp; Host Isolation
           </div>
           <div class="skill-row">
-            <strong>Backend, SQL, Auth &amp; Testing:</strong> Python 3 (asyncio, httpx, Pytest), JavaScript (Node.js) &amp; REST APIs, SQL (MySQL/MariaDB, SQLite · Keyset &amp; Locking), RBAC / CSRF &amp; OAuth 2.0 Security, Playwright Chromium E2E &amp; GitHub Actions CI/CD, Linux/Bash &amp; PHPUnit/Jest Testing
+            <strong>Backend, SQL, Auth &amp; Testing:</strong> Python 3 (asyncio, httpx, Pytest), JavaScript (Node.js) &amp; REST APIs, SQL (MySQL/MariaDB, SQLite · Keyset &amp; Locking), RBAC / CSRF &amp; OAuth 2.0 Security, Playwright Chromium E2E &amp; GitHub Actions CI/CD, Linux/Bash &amp; PHPUnit/Jest
           </div>
           <div class="skill-row">
-            <strong>Scoped Domain &amp; Business Systems:</strong> PHP 8.3 &amp; WordPress Custom Engineering, B2B Order-to-Cash ERPs &amp; 30/60/90-Day SOA, Microsoft 365 (Graph API v1.0) &amp; Automated CSV/Excel ETL, Email Auth Diagnostics (SPF/DKIM/DMARC/MTA-STS)
+            <strong>Business Systems &amp; Integrations:</strong> PHP 8.3 &amp; WordPress Custom Engineering, B2B Order-to-Cash ERP &amp; 30/60/90-Day SOA, Microsoft 365 (Graph API v1.0) &amp; Automated CSV/Excel ETL, Email Auth Diagnostics (SPF/DKIM/DMARC/MTA-STS)
           </div>
         </div>
       </section>
@@ -564,68 +652,55 @@
 
         <article class="role">
           <div class="role-head">
-            <h3 class="role-title">Independent Full-Stack &amp; Systems Engineer <span class="role-org">| Project-Based, Remote</span></h3>
-            <span class="role-dates">Jan 2025 - Present</span>
+            <h3 class="role-title">Full-Stack &amp; Systems Engineer <span class="role-org"><span class="sep" aria-hidden="true">|</span> Independent Engineering &amp; Open Source, Remote</span></h3>
+            <span class="role-dates">Nov 2026 - Present</span>
           </div>
           <ul class="bullets">
             <li>
               <strong>Multi-Agent Orchestration Sandbox</strong>
               (<span class="proof-links"><a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev/" target="_blank" rel="noopener noreferrer">Live Sandbox</a> | <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
-              Built a Cloudflare Workers multi-store supervisor on synthetic fixtures with fail-closed allowlists, Gemini Flash failover, single-use HMAC approvals, 429 retry backoff, rate limits, and 24/24 smoke checks.
+              Built a Cloudflare Workers multi-store supervisor on synthetic fixtures: fail-closed allowlists, Gemini Flash failover, single-use HMAC approvals, HTTP 429 backoff, rate limits, and 24/24 smoke checks.
             </li>
             <li>
-              <strong>Edge Workflow Agents &amp; Open-Source MCP Contributions</strong>
+              <strong>Python Streaming &amp; Idempotent Webhook Ledger</strong>
+              (<span class="proof-links"><a href="https://jpili.github.io/notes/python-realtime-streaming.html">Streaming Note</a> | <a href="https://jpili.github.io/notes/idempotent-webhooks.html">Webhook Note</a> | <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">Ledger Repo</a></span>):
+              Built a Python 3 Gemini Live audio/screen client (bounded asyncio queues, RMS VAD, session resumption, httpx failover, 13 Pytest modules) and stdlib raw-body HMAC-SHA256 webhook ledger (replay window, SQLite UNIQUE(event_id), integer-cent checks, 15/15 CI, Python 3.10-3.13).
+            </li>
+            <li>
+              <strong>Edge Workflow Agents &amp; Merged OSS MCP Fix</strong>
               (<span class="proof-links"><a href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">Merged PR #7</a> | <a href="https://github.com/JPili/ai-lead-ops-agent" target="_blank" rel="noopener noreferrer">Lead-Ops Repo</a> | <a href="https://github.com/JPili/ecom-ai-triage-agent" target="_blank" rel="noopener noreferrer">Triage Repo</a></span>):
-              Shipped an upstream PHP 8.3 / WordPress MCP HTML-sanitization fix (tensorpass/aiconnect PR #7, 12 PHP unit tests) and deployed two Workers sandboxes on synthetic fixtures with pre-LLM TCPA/injection gates and 9/9 and 11/11 smoke suites.
-            </li>
-            <li>
-              <strong>Real-Time Python Streaming &amp; Idempotent Webhook Ledger</strong>
-              (<span class="proof-links"><a href="https://jpili.github.io/notes/python-realtime-streaming.html">Streaming Note</a> | <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">Python Repo</a> | <a href="https://jpili.github.io/notes/idempotent-webhooks.html">Webhook Note</a></span>):
-              Built a Python 3 audio/screen streaming client on Gemini Live API (bounded asyncio queues, RMS hybrid VAD, session resumption, httpx failover, 13 Pytest modules) and a stdlib raw-body HMAC-SHA256 webhook and integer-cent ledger (15/15 CI tests, Python 3.10-3.13).
+              Shipped a merged PHP 8.3 / WordPress MCP HTML-sanitization fix (tensorpass/aiconnect PR #7, 12 PHP unit tests) and two Cloudflare Workers sandboxes on synthetic fixtures with pre-LLM TCPA/injection gates, Gemini failover, and 9/9 tests and 11/11 test groups.
             </li>
             <li id="edge-qa">
-              <strong>Edge DNS Diagnostics &amp; Automated CI/CD</strong>
+              <strong>Edge DNS Diagnostics &amp; 3-Stage CI/CD</strong>
               (<span class="proof-links"><a href="https://jpili.github.io/notes/edge-dns-engine.html">Engineering Note</a></span>):
-              Built a wave-batched DNS-over-HTTPS (DoH) worker on Cloudflare Workers (300s cache) evaluating recursive SPF lookup budgets, MX, DMARC alignment, and TLS/MTA-STS across 44 sender platforms, with host isolation, bot filtering, and Playwright-gated staging, preview, and prod CI/CD.
+              Built a wave-batched recursive DoH Cloudflare Worker (300s cache) auditing SPF lookup budgets, MX, DMARC alignment, and TLS/MTA-STS across 44 sender platforms, with host isolation, bot filtering, and Playwright-gated staging, preview, and prod CI/CD (94/94 tests).
             </li>
           </ul>
         </article>
 
         <article class="role">
           <div class="role-head">
-            <h3 class="role-title">Lead ERP &amp; Systems Engineer <span class="role-org">| Wholesale Distributor</span></h3>
-            <span class="role-dates">Jan 2024 - Nov 2026</span>
+            <h3 class="role-title">Lead ERP &amp; Systems Engineer <span class="role-org"><span class="sep" aria-hidden="true">|</span> Confidential B2B Client</span></h3>
+            <span class="role-dates">Jul 2025 - Nov 2026</span>
           </div>
           <ul class="bullets">
             <li>
-              <strong>Order-to-Cash ERP (~$805K+ USD/yr, 4,200+ Orders)</strong>
+              <strong>Order-to-Cash &amp; Invoicing ERP</strong>
               (<span class="proof-links"><a href="https://jpili.github.io/notes/wholesale-erp.html">Engineering Note</a> | <a href="https://jpili.github.io/demos/ledgercore-erp-anonymized.html">Anonymized UI Mirror</a></span>):
-              Built and maintained a 17-module wholesale ERP (PHP 8.3, JS, MySQL, 1,350+ commits) governing supplier-scoped sequential tax serials (SI/CR/DR), AR check clearing, and multi-supplier fulfillment with PHPUnit, Jest, and Playwright CI.
+              Built and owned a 17-module PHP 8.3, JavaScript, and MySQL ERP (1,350+ commits) for multi-entity billing, row-locked supplier-scoped SI/CR/DR serials, and AR check clearing.
             </li>
             <li>
               <strong>Microsoft Graph Sync &amp; Streaming Backups:</strong>
-              Engineered SharePoint/OneDrive sync via X.509 certificate OAuth 2.0, 8 MiB chunked uploads, and retry backoff; replaced memory-heavy table dumps with streaming gzipped keyset-paginated DB backups.
+              Engineered SharePoint/OneDrive sync via X.509 certificate OAuth 2.0, 8 MiB chunked uploads, and retry backoff; replaced offset dumps with streaming gzipped keyset-paginated MySQL backups.
             </li>
             <li>
-              <strong>Financial Reconciliation &amp; Audit Controls:</strong>
-              Pinned 30/60/90-day SOA/Aging periods to Date Order with PDC tracking and multi-tier agent commission ledgers, backed by 4-role RBAC, reversible JSON before-state rollback logs, and formula-safe CSV/XLSX exports.
-            </li>
-          </ul>
-        </article>
-
-        <article class="role">
-          <div class="role-head">
-            <h3 class="role-title">Full-Stack Web &amp; Systems Engineer <span class="role-org">| Independent B2B Consulting</span></h3>
-            <span class="role-dates">Jun 2018 - Dec 2023</span>
-          </div>
-          <ul class="bullets">
-            <li>
-              <strong>Custom Web Portals &amp; Billing APIs:</strong>
-              Built and maintained B2B web portals, invoicing and webhook handlers, and external REST/OAuth 2.0 API integrations in JavaScript (Node.js), Python 3, and PHP for SMB operations teams.
+              <strong>Financial Reconciliation &amp; Commissions:</strong>
+              Pinned 30/60/90-day SOA/Aging periods to Date Order with post-dated check (PDC) tracking, partial remittances, and multi-tier agent commission ledgers backed by idempotent repair passes.
             </li>
             <li>
-              <strong>Relational Schema &amp; ETL Automation:</strong>
-              Designed normalized MySQL/MariaDB and SQLite schemas, indexed reporting views, RBAC/CSRF access controls, and automated CSV/Excel reconciliation pipelines replacing error-prone manual spreadsheet workflows.
+              <strong>RBAC Security, Audit Undo &amp; CI:</strong>
+              Enforced 4-role RBAC, CSRF-verified replay-safe rollback logs (JSON before-state snapshots with compensating Graph cleanup), formula-safe CSV/XLSX exports, and PHPUnit, Jest, and Playwright CI.
             </li>
           </ul>
         </article>
@@ -634,14 +709,37 @@
       <section aria-labelledby="sec-notes">
         <h2 id="sec-notes">Engineering Notes &amp; Additional Details</h2>
         <div class="notes-grid">
-          <div class="note-row">
-            <strong>Public Write-Ups &amp; Code:</strong>
-            <span class="proof-links"><a href="https://jpili.github.io/">jpili.github.io</a> | <a href="https://jpili.github.io/notes/wholesale-erp.html">Wholesale ERP</a> | <a href="https://jpili.github.io/notes/python-realtime-streaming.html">Python Streaming</a> | <a href="https://jpili.github.io/notes/idempotent-webhooks.html">Idempotent Webhooks</a> | <a href="https://jpili.github.io/notes/edge-dns-engine.html">Edge DNS</a> | <a href="https://github.com/JPili" target="_blank" rel="noopener noreferrer">github.com/JPili</a></span><br />
-            4 engineering notes, anonymized 6-module ERP UI mirror, clean-room Python repo, and 3 deployed Workers sandboxes on synthetic fixtures.
+          <div class="note-row note-sep-row">
+            <strong>Write-Ups &amp; Code:</strong>
+            <span class="proof-links">
+              <a href="https://jpili.github.io/">jpili.github.io</a>
+              <span class="sep" aria-hidden="true">|</span>
+              <a href="https://jpili.github.io/notes/wholesale-erp.html">B2B ERP</a>
+              <span class="sep" aria-hidden="true">|</span>
+              <a href="https://jpili.github.io/notes/python-realtime-streaming.html">Python Streaming</a>
+              <span class="sep" aria-hidden="true">|</span>
+              <a href="https://jpili.github.io/notes/idempotent-webhooks.html">Idempotent Webhooks</a>
+              <span class="sep" aria-hidden="true">|</span>
+              <a href="https://jpili.github.io/notes/edge-dns-engine.html">Edge DNS</a>
+              <span class="sep" aria-hidden="true">|</span>
+              <a href="https://github.com/JPili" target="_blank" rel="noopener noreferrer">github.com/JPili</a>
+            </span>
           </div>
           <div class="note-row">
-            <strong>Work Authorization &amp; Languages:</strong>
-            EU &amp; PH Citizen · Full-Time Remote, EOR, or B2B · Relocation (EU/APAC) · English (Native-Fluent).
+            <strong>Personal Tooling (2021 - 2026):</strong>
+            Python 3 automation, REST API scripts, simulation/fuzz verification suites, and desktop utilities.
+          </div>
+          <div class="note-row note-sep-row sep-dots">
+            <strong>Work Auth &amp; Languages:</strong>
+            <span class="meta-items">
+              <span>EU &amp; PH Citizen</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Full-Time Remote, Salaried EOR, or B2B</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Relocation (EU/APAC)</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>English (Native-Fluent).</span>
+            </span>
           </div>
         </div>
       </section>
