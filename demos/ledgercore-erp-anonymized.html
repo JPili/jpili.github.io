@@ -19,6 +19,29 @@
 <meta name="twitter:title" content="B2B Order-to-Cash ERP | Anonymized Static Mirror" />
 <meta name="twitter:description" content="Anonymized 6-module static UI mirror of a 17-module PHP/MySQL B2B ERP built and maintained Jul 2025 - Nov 2026 (1,350+ commits)." />
 <meta name="twitter:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261214b" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "B2B Order-to-Cash ERP | Anonymized Static Mirror",
+  "url": "https://jpili.github.io/demos/ledgercore-erp-anonymized.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requires JavaScript. Modern HTML5 browser.",
+  "description": "Anonymized interactive 6-module static UI mirror of a 17-module PHP/MySQL B2B order-to-cash ERP (1,350+ commits) with 4-role RBAC, supplier-scoped invoice serials, PDC clearing, JSON rollback, and CSV/PDF export.",
+  "image": "https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261214b",
+  "author": {
+    "@type": "Person",
+    "name": "Joshua Pili",
+    "url": "https://jpili.github.io/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,12 +57,15 @@
     --sidebar-hover: #1e2d4a;
     --sidebar-active: rgba(59, 130, 246, 0.24);
     --sidebar-border: #25344f;
+    --sidebar-control-border: #7287a6;
     --sidebar-text: #e2e8f0;
     --sidebar-muted: #94a3b8;
 
     --border: #cbd5e1;
     --border-subtle: #e2e8f0;
-    --border-strong: #94a3b8;
+    --border-strong: #64748b;
+    --control-border: #64748b;
+    --control-border-hover: #334155;
 
     --text-primary: #0f172a;
     --text-secondary: #334155;
@@ -54,6 +80,7 @@
     --emerald-bg: #ecfdf5;
     --emerald-hover: #d1fae5;
     --emerald-border: #86efac;
+    --emerald-btn-border: #059669;
 
     --amber: #92400e;
     --amber-bg: #fef3c7;
@@ -64,6 +91,7 @@
     --rose-bg: #fef2f2;
     --rose-hover: #fee2e2;
     --rose-border: #fca5a5;
+    --rose-btn-border: #dc2626;
 
     --radius-sm: 6px;
     --radius-md: 9px;
@@ -101,8 +129,11 @@
   .skip-link {
     position: absolute;
     left: -9999px;
-    top: 8px;
+    top: 12px;
     z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 8px 14px;
     border-radius: var(--radius-sm);
     background: var(--sidebar-bg);
@@ -111,14 +142,16 @@
     font-weight: 700;
     text-decoration: none;
   }
-  .skip-link:focus {
+  .skip-link:focus, .skip-link:focus-visible {
     left: 12px;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
   }
 
   .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
   .tnum { font-variant-numeric: tabular-nums; }
   button, input, select, a { font: inherit; color: inherit; }
-  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
@@ -149,19 +182,20 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 7px 9px;
+    padding: 7px 10px;
     margin-bottom: 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--sidebar-border);
-    background: rgba(226, 232, 240, 0.05);
+    border: 1px solid var(--sidebar-control-border);
+    background: rgba(226, 232, 240, 0.06);
     color: var(--sidebar-text);
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 600;
     min-height: 36px;
+    flex-shrink: 0;
     transition: background 150ms var(--ease), border-color 150ms var(--ease);
   }
-  .back-link:hover { background: var(--sidebar-hover); border-color: #60a5fa; color: #ffffff; }
+  .back-link:hover { background: var(--sidebar-hover); border-color: #93c5fd; color: #ffffff; }
   .back-link svg { width: 14px; height: 14px; flex-shrink: 0; }
 
   .brand-row {
@@ -171,6 +205,7 @@
     padding: 2px 6px 14px;
     border-bottom: 1px solid var(--sidebar-border);
     margin-bottom: 12px;
+    flex-shrink: 0;
   }
   .brand-mark {
     width: 32px;
@@ -191,6 +226,7 @@
     border-radius: var(--radius-md);
     padding: 10px;
     margin-bottom: 14px;
+    flex-shrink: 0;
   }
   .role-head {
     display: flex;
@@ -204,7 +240,7 @@
   .role-select {
     width: 100%;
     background: #0b1222;
-    border: 1px solid #354666;
+    border: 1px solid var(--sidebar-control-border);
     border-radius: var(--radius-sm);
     padding: 7px 8px;
     min-height: 36px;
@@ -213,7 +249,7 @@
     color: #ffffff;
     cursor: pointer;
   }
-  .role-select:hover { border-color: #60a5fa; }
+  .role-select:hover { border-color: #93c5fd; }
   .role-caps { margin-top: 7px; font-size: 0.75rem; color: var(--sidebar-muted); line-height: 1.4; }
 
   .nav-label {
@@ -222,7 +258,7 @@
     color: var(--sidebar-muted);
     padding: 4px 8px 6px;
   }
-  .nav-list { display: flex; flex-direction: column; gap: 3px; }
+  .nav-list { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
   .nav-btn {
     width: 100%;
     display: flex;
@@ -241,7 +277,7 @@
     transition: background 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
   }
   .nav-btn:hover { background: var(--sidebar-hover); color: #ffffff; }
-  .nav-btn.active { background: var(--sidebar-active); border-color: rgba(96, 165, 250, 0.45); color: #ffffff; font-weight: 600; }
+  .nav-btn.active { background: var(--sidebar-active); border-color: #60a5fa; color: #ffffff; font-weight: 600; }
   .nav-btn svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.85; }
   .nav-btn.active svg { color: #93c5fd; opacity: 1; }
   .nav-btn.hidden-role { display: none; }
@@ -267,7 +303,18 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
+    flex-shrink: 0;
   }
+  .footer-note-link {
+    display: inline-flex;
+    align-items: center;
+    color: #93c5fd;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+  }
+  .footer-note-link:hover { color: #dbeafe; }
 
   /* Main workspace */
   .main { display: flex; flex-direction: column; min-width: 0; }
@@ -279,19 +326,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 10px 14px;
     position: sticky;
     top: 0;
     z-index: 20;
   }
-  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
-  .page-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); white-space: nowrap; }
-  .search-wrap { position: relative; width: 290px; max-width: 38vw; }
+  .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; min-width: 0; flex: 1 1 320px; }
+  .page-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.25; overflow-wrap: break-word; }
+  .search-wrap { position: relative; flex: 1 1 220px; max-width: 310px; min-width: 180px; }
   .search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--text-muted); pointer-events: none; }
   .search-input {
     width: 100%;
     background: var(--bg-canvas);
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-border);
     border-radius: var(--radius-sm);
     padding: 7px 10px 7px 31px;
     min-height: 36px;
@@ -301,7 +349,7 @@
   }
   .search-input::placeholder { color: var(--text-muted); }
   .search-input:focus { border-color: var(--accent); background: #ffffff; }
-  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 
   .content { padding: 18px 22px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 1500px; width: 100%; }
 
@@ -314,7 +362,7 @@
     padding: 7px 12px;
     min-height: 36px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--control-border);
     background: #ffffff;
     color: var(--text-primary);
     font-size: 0.78rem;
@@ -323,16 +371,16 @@
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 110ms var(--ease);
   }
-  .btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: #64748b; }
+  .btn:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--control-border-hover); }
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .btn:disabled { opacity: 0.48; cursor: not-allowed; }
   .btn-sm { padding: 5px 10px; min-height: 32px; font-size: 0.75rem; }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
   .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .btn-emerald { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald); }
-  .btn-emerald:hover:not(:disabled) { background: var(--emerald-hover); border-color: #34d399; }
-  .btn-rose { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
-  .btn-rose:hover:not(:disabled) { background: var(--rose-hover); border-color: #f87171; }
+  .btn-emerald { background: var(--emerald-bg); border-color: var(--emerald-btn-border); color: var(--emerald); }
+  .btn-emerald:hover:not(:disabled) { background: var(--emerald-hover); border-color: var(--emerald); }
+  .btn-rose { background: var(--rose-bg); border-color: var(--rose-btn-border); color: var(--rose); }
+  .btn-rose:hover:not(:disabled) { background: var(--rose-hover); border-color: var(--rose); }
   .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 
   .pill {
@@ -377,6 +425,7 @@
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
     overflow: hidden;
+    min-width: 0;
   }
   .panel-header {
     padding: 13px 16px;
@@ -417,21 +466,22 @@
   tbody tr:hover { background: var(--bg-row-hover); }
   tbody tr:last-child td { border-bottom: none; }
 
-  .seg-bar { display: inline-flex; flex-wrap: wrap; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
-  .seg-btn { padding: 5px 10px; min-height: 32px; font-size: 0.76rem; font-weight: 500; border: none; background: transparent; color: var(--text-secondary); border-radius: 4px; cursor: pointer; }
+  .seg-bar { display: inline-flex; flex-wrap: wrap; background: var(--bg-subtle); border: 1px solid var(--control-border); border-radius: var(--radius-sm); padding: 3px; gap: 3px; max-width: 100%; }
+  .seg-btn { padding: 5px 10px; min-height: 32px; font-size: 0.76rem; font-weight: 500; border: 1px solid transparent; background: transparent; color: var(--text-secondary); border-radius: 4px; cursor: pointer; }
   .seg-btn:hover { color: var(--text-primary); }
-  .seg-btn.active { background: #ffffff; color: var(--text-primary); font-weight: 700; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+  .seg-btn.active { background: #ffffff; border-color: var(--control-border); color: var(--text-primary); font-weight: 700; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 
-  .view-panel { display: none; flex-direction: column; gap: 16px; }
+  .view-panel { display: none; flex-direction: column; gap: 16px; min-width: 0; }
   .view-panel.active { display: flex; }
 
   .form-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; margin-bottom: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+  .field { min-width: 0; }
   .field label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
   .field input, .field select {
     width: 100%;
     padding: 7px 9px;
     min-height: 36px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--control-border);
     border-radius: var(--radius-sm);
     background: #ffffff;
     font-size: 0.79rem;
@@ -439,11 +489,12 @@
   }
   .field input.input-error { border-color: var(--rose); background: var(--rose-bg); }
 
-  .inline-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .inline-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
   .inline-select {
     padding: 6px 9px;
     min-height: 36px;
-    border: 1px solid var(--border-strong);
+    max-width: 100%;
+    border: 1px solid var(--control-border);
     border-radius: var(--radius-sm);
     background: #ffffff;
     font-size: 0.78rem;
@@ -492,14 +543,14 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
-  @media (max-width: 1280px) {
+  @media (max-width: 80em) {
     .metric-strip:not(.cols-4) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .metric-strip:not(.cols-4) .metric-cell { border-bottom: 1px solid var(--border-subtle); }
     .metric-strip:not(.cols-4) .metric-cell:nth-child(3n) { border-right: none; }
     .metric-strip:not(.cols-4) .metric-cell:nth-child(n+4) { border-bottom: none; }
   }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 68.75em) {
     .app-shell { grid-template-columns: 1fr; }
     .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--sidebar-border); }
     .split-grid { grid-template-columns: 1fr; }
@@ -507,31 +558,33 @@
     .metric-strip.cols-4 .metric-cell { border-bottom: 1px solid var(--border-subtle); }
     .metric-strip.cols-4 .metric-cell:nth-child(2n) { border-right: none; }
     .metric-strip.cols-4 .metric-cell:nth-child(n+3) { border-bottom: none; }
-    .form-row { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .topbar { flex-direction: column; align-items: stretch; position: static; padding: 12px 16px; gap: 10px; }
-    .topbar-left { flex-direction: column; align-items: stretch; gap: 8px; }
-    .search-wrap { width: 100%; max-width: 100%; }
+    .topbar-left { flex-direction: column; align-items: stretch; gap: 8px; flex: 1 1 auto; }
+    .search-wrap { flex: 1 1 auto; width: 100%; max-width: 100%; min-width: 0; }
     .content { padding: 16px; }
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 47.5em) {
     .sidebar { padding: 12px; gap: 10px; }
-    .back-link { margin-bottom: 4px; align-self: flex-start; }
+    .back-link { margin-bottom: 2px; align-self: flex-start; }
     .brand-row { padding: 0 0 10px; margin-bottom: 0; }
     .role-box { margin-bottom: 0; }
-    .nav-label, .nav-divider, .sidebar-footer { display: none; }
+    .nav-label, .nav-divider, .sidebar-footer-title, .sidebar-footer-desc { display: none; }
+    .sidebar-footer { padding-top: 4px; border-top: none; }
     .nav-list {
       flex-direction: row;
       overflow-x: auto;
       gap: 6px;
-      padding-bottom: 4px;
+      padding: 4px 4px 8px;
+      margin: -4px -4px 0;
       -webkit-overflow-scrolling: touch;
     }
     .nav-btn {
       width: auto;
       flex: 0 0 auto;
       white-space: nowrap;
-      border: 1px solid var(--sidebar-border);
+      border: 1px solid var(--sidebar-control-border);
       background: var(--sidebar-surface);
     }
     .nav-badge { margin-left: 6px; }
@@ -542,9 +595,56 @@
     .metric-strip:not(.cols-4) .metric-cell:nth-child(n+4) { border-bottom: 1px solid var(--border-subtle); }
     .metric-strip:not(.cols-4) .metric-cell:nth-child(n+5) { border-bottom: none; }
     .form-row { grid-template-columns: 1fr; }
+    .inline-controls { width: 100%; }
+    .inline-select { width: 100%; }
     .content { padding: 12px; }
     .panel-header, .panel-body { padding: 12px; }
     .toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  }
+
+  @media (max-width: 47.5em), (pointer: coarse) {
+    .back-link,
+    .role-select,
+    .nav-btn,
+    .search-input,
+    .btn,
+    .btn-sm,
+    .seg-btn,
+    .field input,
+    .field select,
+    .inline-select,
+    .footer-note-link {
+      min-height: 44px;
+    }
+    .back-link,
+    .btn,
+    .btn-sm,
+    .seg-btn,
+    .footer-note-link {
+      min-width: 44px;
+    }
+    .seg-btn {
+      padding: 8px 12px;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+    }
+    .nav-btn {
+      padding: 10px 12px;
+    }
+    .role-select,
+    .search-input,
+    .field input,
+    .field select,
+    .inline-select {
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+  }
+
+  @media (max-width: 24em) {
+    .topbar-actions .btn { flex: 1 1 120px; }
+    .pill { white-space: normal; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -556,21 +656,27 @@
   }
 
   @media print {
-    .sidebar, .topbar-actions, .search-wrap, .form-row, .seg-bar, .print-hide, .col-action, .btn, .inline-controls, .toast { display: none !important; }
+    .skip-link, .sidebar, .topbar-actions, .search-wrap, .form-row, .seg-bar, .print-hide, .col-action, .btn, .inline-controls, .toast, #orderFormError { display: none !important; }
     .app-shell { display: block; }
-    body, .panel, .metric-strip { background: #ffffff !important; box-shadow: none !important; }
+    body { background: #ffffff !important; color: #000000 !important; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .panel, .metric-strip { background: #ffffff !important; box-shadow: none !important; border-color: #94a3b8 !important; }
+    .metric-strip:not(.cols-4) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; break-inside: avoid; }
+    .metric-strip.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; break-inside: avoid; }
     .topbar { position: static; border-bottom: 2px solid #0f172a; padding: 0 0 10px; }
     .content { padding: 12px 0; max-width: 100%; }
     .panel, .table-wrap { overflow: visible !important; }
     .split-grid { grid-template-columns: 1fr; }
-    tr { break-inside: avoid; }
+    table { font-size: 9pt; }
+    th, td { padding: 6px 8px; white-space: normal; }
+    thead { display: table-header-group; }
+    tr, .callout { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#mainWorkspace">Skip to ERP workspace</a>
 <div class="app-shell">
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="ERP navigation and role controls">
     <a class="back-link" href="../index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       <span>Back to Portfolio</span>
@@ -636,9 +742,9 @@
     </nav>
 
     <div class="sidebar-footer">
-      <div style="color:#f1f5f9;font-weight:600;">Static UI Mirror</div>
-      <div>Anonymized 6-module mirror of a 17-module PHP/MySQL B2B ERP built and maintained Jul 2025 - Nov 2026 (1,350+ commits, 4 roles). All names and figures are synthetic sample data.</div>
-      <div style="padding-top:3px;"><a href="../notes/b2b-erp.html" style="color:#93c5fd;text-decoration:none;font-weight:600;">Read Engineering Note</a></div>
+      <div class="sidebar-footer-title" style="color:#f1f5f9;font-weight:600;">Static UI Mirror</div>
+      <div class="sidebar-footer-desc">Anonymized 6-module mirror of a 17-module PHP/MySQL B2B ERP built and maintained Jul 2025 - Nov 2026 (1,350+ commits, 4 roles). All names and figures are synthetic sample data.</div>
+      <div><a class="footer-note-link" href="../notes/b2b-erp.html">Read Engineering Note</a></div>
     </div>
   </aside>
 
@@ -649,7 +755,7 @@
         <div class="search-wrap">
           <label class="sr-only" for="searchBox">Filter active ERP module records</label>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="searchBox" class="search-input" type="search" aria-label="Filter active module records" placeholder="Filter orders, serials, clients, hubs..." />
+          <input id="searchBox" class="search-input" type="search" placeholder="Filter orders, serials, clients, hubs..." />
         </div>
       </div>
       <div class="topbar-actions">
@@ -725,11 +831,11 @@
       </div>
 
       <!-- VIEW 1: ORDERS -->
-      <section id="view-orders" class="view-panel active">
+      <section id="view-orders" class="view-panel active" aria-labelledby="heading-orders">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Create Client Order &amp; Auto-Assign Next Invoice Serial</h2>
+              <h2 class="panel-title" id="heading-orders">Create Client Order &amp; Auto-Assign Next Invoice Serial</h2>
               <div class="panel-sub">Allocates the next sequential invoice serial from active booklet stock and prevents duplicate or out-of-range numbers.</div>
             </div>
           </div>
@@ -779,15 +885,15 @@
               <table>
                 <thead>
                   <tr>
-                    <th>Order #</th>
-                    <th>Order Date</th>
-                    <th>Serial &amp; Booklet</th>
-                    <th>Client &amp; Agent</th>
-                    <th>Entity Hub</th>
-                    <th>Amount</th>
-                    <th>Payment &amp; Terms</th>
-                    <th>Status</th>
-                    <th class="col-action">Action</th>
+                    <th scope="col">Order #</th>
+                    <th scope="col">Order Date</th>
+                    <th scope="col">Serial &amp; Booklet</th>
+                    <th scope="col">Client &amp; Agent</th>
+                    <th scope="col">Entity Hub</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Payment &amp; Terms</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="col-action">Action</th>
                   </tr>
                 </thead>
                 <tbody id="ordersTbody" class="tnum"></tbody>
@@ -798,11 +904,11 @@
       </section>
 
       <!-- VIEW 2: INVOICE STOCK BOOKLETS -->
-      <section id="view-booklets" class="view-panel">
+      <section id="view-booklets" class="view-panel" aria-labelledby="heading-booklets">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Physical Invoice Booklet Stock &amp; Serial Consumption Tracker</h2>
+              <h2 class="panel-title" id="heading-booklets">Physical Invoice Booklet Stock &amp; Serial Consumption Tracker</h2>
               <div class="panel-sub">Tracks Sales Invoice (SI), Collection Receipt (CR), and Delivery Receipt (DR) serial ranges, active leaves, and reorder capacity.</div>
             </div>
             <div class="inline-controls">
@@ -820,13 +926,13 @@
             <table>
               <thead>
                 <tr>
-                  <th>Booklet Type</th>
-                  <th>Supplier</th>
-                  <th>Batch / Serial Range</th>
-                  <th>Booklets Used / Total</th>
-                  <th>Next Active Serial</th>
-                  <th>Voided Serials</th>
-                  <th>Consumption</th>
+                  <th scope="col">Booklet Type</th>
+                  <th scope="col">Supplier</th>
+                  <th scope="col">Batch / Serial Range</th>
+                  <th scope="col">Booklets Used / Total</th>
+                  <th scope="col">Next Active Serial</th>
+                  <th scope="col">Voided Serials</th>
+                  <th scope="col">Consumption</th>
                 </tr>
               </thead>
               <tbody id="bookletsTbody" class="tnum"></tbody>
@@ -836,12 +942,12 @@
       </section>
 
       <!-- VIEW 3: ACCOUNTING & OVERDUE SOA -->
-      <section id="view-accounting" class="view-panel">
+      <section id="view-accounting" class="view-panel" aria-labelledby="heading-accounting">
         <div class="split-grid">
           <div class="panel">
             <div class="panel-header">
               <div>
-                <h2 class="panel-title">Client Statement of Account (SOA) &amp; 31-90d+ Overdue Aging</h2>
+                <h2 class="panel-title" id="heading-accounting">Client Statement of Account (SOA) &amp; 31-90d+ Overdue Aging</h2>
                 <div class="panel-sub">Real-time delinquency tracking with post-dated check (PDC) preservation across all open client orders.</div>
               </div>
             </div>
@@ -849,12 +955,12 @@
               <table class="soa-table">
                 <thead>
                   <tr>
-                    <th>Client</th>
-                    <th>Current<br>(0-30d)</th>
-                    <th>31-60d<br>Overdue</th>
-                    <th>61-90d+<br>Overdue</th>
-                    <th>Post-Dated<br>Check (PDC)</th>
-                    <th>Total<br>Due</th>
+                    <th scope="col">Client</th>
+                    <th scope="col">Current<br>(0-30d)</th>
+                    <th scope="col">31-60d<br>Overdue</th>
+                    <th scope="col">61-90d+<br>Overdue</th>
+                    <th scope="col">Post-Dated<br>Check (PDC)</th>
+                    <th scope="col">Total<br>Due</th>
                   </tr>
                 </thead>
                 <tbody id="agingTbody" class="tnum"></tbody>
@@ -881,11 +987,11 @@
       </section>
 
       <!-- VIEW 4: MULTI-ENTITY TRACKING -->
-      <section id="view-inventory" class="view-panel">
+      <section id="view-inventory" class="view-panel" aria-labelledby="heading-inventory">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Multi-Entity Allocation &amp; Supplier Tracking</h2>
+              <h2 class="panel-title" id="heading-inventory">Multi-Entity Allocation &amp; Supplier Tracking</h2>
               <div class="panel-sub">Sample item balances across 3 operating hubs. Operations &amp; Admin roles can replenish or rebalance Hub A to Hub B with rollback logging.</div>
             </div>
           </div>
@@ -893,14 +999,14 @@
             <table>
               <thead>
                 <tr>
-                  <th>SKU</th>
-                  <th>Product Description</th>
-                  <th>Hub A (Central)</th>
-                  <th>Hub B (North)</th>
-                  <th>Hub C (South)</th>
-                  <th>Supplier</th>
-                  <th>Stock State</th>
-                  <th class="col-action">Hub Actions</th>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Product Description</th>
+                  <th scope="col">Hub A (Central)</th>
+                  <th scope="col">Hub B (North)</th>
+                  <th scope="col">Hub C (South)</th>
+                  <th scope="col">Supplier</th>
+                  <th scope="col">Stock State</th>
+                  <th scope="col" class="col-action">Hub Actions</th>
                 </tr>
               </thead>
               <tbody id="inventoryTbody" class="tnum"></tbody>
@@ -910,11 +1016,11 @@
       </section>
 
       <!-- VIEW 5: EDIT REQUESTS -->
-      <section id="view-edits" class="view-panel">
+      <section id="view-edits" class="view-panel" aria-labelledby="heading-edits">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Controlled Edit Request Queue (Prevents Silent Invoice Tampering)</h2>
+              <h2 class="panel-title" id="heading-edits">Controlled Edit Request Queue (Prevents Silent Invoice Tampering)</h2>
               <div class="panel-sub">Non-admin staff cannot overwrite issued invoices; Admin approval applies the live change and writes a reversible before/after JSON snapshot.</div>
             </div>
           </div>
@@ -922,12 +1028,12 @@
             <table>
               <thead>
                 <tr>
-                  <th>Req ID</th>
-                  <th>Target Order</th>
-                  <th>Requested By</th>
-                  <th>Proposed Change (Before to After)</th>
-                  <th>Status</th>
-                  <th class="col-action">Admin Decision</th>
+                  <th scope="col">Req ID</th>
+                  <th scope="col">Target Order</th>
+                  <th scope="col">Requested By</th>
+                  <th scope="col">Proposed Change (Before to After)</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="col-action">Admin Decision</th>
                 </tr>
               </thead>
               <tbody id="editsTbody"></tbody>
@@ -937,11 +1043,11 @@
       </section>
 
       <!-- VIEW 6: ACTIVITY LOG -->
-      <section id="view-audit" class="view-panel">
+      <section id="view-audit" class="view-panel" aria-labelledby="heading-audit">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Immutable Activity Log &amp; JSON Rollback History (Admin Only)</h2>
+              <h2 class="panel-title" id="heading-audit">Immutable Activity Log &amp; JSON Rollback History (Admin Only)</h2>
               <div class="panel-sub">Every order creation, serial allocation, payment reconciliation, stock update, and edit decision stores structured before/after snapshots for 1-click rollback.</div>
             </div>
           </div>
@@ -949,11 +1055,11 @@
             <table>
               <thead>
                 <tr>
-                  <th>Timestamp</th>
-                  <th>Actor &amp; Role</th>
-                  <th>Action</th>
-                  <th>Before / After Snapshot</th>
-                  <th class="col-action">Rollback</th>
+                  <th scope="col">Timestamp</th>
+                  <th scope="col">Actor &amp; Role</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Before / After Snapshot</th>
+                  <th scope="col" class="col-action">Rollback</th>
                 </tr>
               </thead>
               <tbody id="auditTbody" class="mono" style="font-size: 0.75rem;"></tbody>
@@ -965,7 +1071,7 @@
   </main>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 function escapeHtml(val) {
@@ -1187,14 +1293,16 @@ function captureFocusAttrs(container, attrNames) {
   if (!active || !container || typeof container.contains !== 'function' || !container.contains(active)) return null;
   for (const attr of attrNames) {
     const val = typeof active.getAttribute === 'function' ? active.getAttribute(attr) : null;
-    if (val) return `[${attr}="${val.replace(/"/g, '\\"')}"]`;
+    if (val !== null && val !== '') return { attr, val };
   }
   return null;
 }
 
-function restoreFocusAttr(container, selector) {
-  if (!selector || !container || typeof container.querySelector !== 'function') return;
-  const el = container.querySelector(selector);
+function restoreFocusAttr(container, token) {
+  if (!token || !container || typeof container.querySelectorAll !== 'function') return;
+  const el = Array.from(container.querySelectorAll(`[${token.attr}]`)).find(
+    node => node.getAttribute(token.attr) === token.val
+  );
   if (el && !el.disabled && typeof el.focus === 'function') {
     el.focus({ preventScroll: true });
   }
@@ -1207,7 +1315,24 @@ function clearOrderFormError() {
     errBox.textContent = '';
     errBox.style.display = 'none';
   }
-  if (amtInput) amtInput.classList.remove('input-error');
+  if (amtInput) {
+    amtInput.classList.remove('input-error');
+    amtInput.removeAttribute('aria-invalid');
+    amtInput.removeAttribute('aria-describedby');
+  }
+}
+
+function setRichText(el, parts) {
+  el.textContent = '';
+  for (const part of parts) {
+    if (typeof part === 'string') {
+      el.appendChild(document.createTextNode(part));
+    } else if (part && part.strong) {
+      const s = document.createElement('strong');
+      s.textContent = part.strong;
+      el.appendChild(s);
+    }
+  }
 }
 
 function bookletStats(b) {
@@ -1414,15 +1539,27 @@ function renderOrders() {
   const roleNotice = document.getElementById('orderRoleNotice');
   if (canCreate) {
     createForm.style.display = 'grid';
-    roleNotice.innerHTML = '';
+    roleNotice.textContent = '';
   } else {
     createForm.style.display = 'none';
-    roleNotice.innerHTML = '<div class="callout callout-warn"><strong>Read-Only Order Entry (Accounting Role):</strong> Order creation and serial allocation are reserved for Invoicing and Admin roles. Use <strong>Mark Paid</strong> below to reconcile open receivables.</div>';
+    roleNotice.textContent = '';
+    const box = document.createElement('div');
+    box.className = 'callout callout-warn';
+    setRichText(box, [
+      { strong: 'Read-Only Order Entry (Accounting Role):' },
+      ' Order creation and serial allocation are reserved for Invoicing and Admin roles. Use ',
+      { strong: 'Mark Paid' },
+      ' below to reconcile open receivables.'
+    ]);
+    roleNotice.appendChild(box);
   }
 
-  document.getElementById('orderActionHint').innerHTML = canMarkPaid
-    ? 'Click <strong>Mark Paid</strong> on any unpaid order to reconcile A/R and write a rollback snapshot.'
-    : 'Payment clearing is locked for Invoicing; switch to Accounting or Admin to click <strong>Mark Paid</strong>.';
+  setRichText(
+    document.getElementById('orderActionHint'),
+    canMarkPaid
+      ? ['Click ', { strong: 'Mark Paid' }, ' on any unpaid order to reconcile A/R and write a rollback snapshot.']
+      : ['Payment clearing is locked for Invoicing; switch to Accounting or Admin to click ', { strong: 'Mark Paid' }, '.']
+  );
 
   const tbody = document.getElementById('ordersTbody');
   const prevFocus = captureFocusAttrs(tbody, ['data-pay']);
@@ -1443,14 +1580,14 @@ function renderOrders() {
       <td class="mono">${escapeHtml(o.serial)}</td>
       <td><strong>${escapeHtml(o.client)}</strong><div class="panel-sub">Agent: ${escapeHtml(o.agent)}</div></td>
       <td>${escapeHtml(o.hub)}</td>
-      <td class="mono"><strong>${fmtUsd(o.amount)}</strong></td>
+      <td class="mono"><strong>${escapeHtml(fmtUsd(o.amount))}</strong></td>
       <td style="color:var(--text-secondary);">${escapeHtml(o.payment)}</td>
       <td><span class="pill ${cls}">${escapeHtml(o.status)}</span></td>
       <td class="col-action">${act}</td>
     </tr>`;
   }).join('') || '<tr><td colspan="9" class="empty-state">No matching orders found. Clear your search or status filter.</td></tr>';
 
-  document.querySelectorAll('button[data-pay]').forEach(btn => {
+  tbody.querySelectorAll('button[data-pay]').forEach(btn => {
     btn.onclick = () => {
       if (erp.role !== 'admin' && erp.role !== 'accounting') return;
       const ord = erp.orders.find(x => x.id === btn.dataset.pay);
@@ -1488,22 +1625,23 @@ function renderBooklets() {
   document.getElementById('bookletsTbody').innerHTML = rows.map(b => {
     const s = bookletStats(b);
     const barCls = s.remaining === 0 ? 'full' : s.pct >= 85 ? 'warn' : '';
+    const safePct = Math.max(0, Math.min(100, Number(s.pct) || 0));
     const nextText = s.remaining > 0
       ? `#${String(s.nextSerial).padStart(5, '0')}`
       : 'EXHAUSTED';
     return `<tr>
-      <td><strong>${escapeHtml(b.type)}</strong><div class="panel-sub">${s.remaining} leaves remaining</div></td>
+      <td><strong>${escapeHtml(b.type)}</strong><div class="panel-sub">${escapeHtml(s.remaining)} leaves remaining</div></td>
       <td>${escapeHtml(b.supplier)}</td>
       <td class="mono">${escapeHtml(s.range)}</td>
-      <td><strong>${s.usedBooklets}</strong> / ${b.total} booklets</td>
+      <td><strong>${escapeHtml(s.usedBooklets)}</strong> / ${escapeHtml(b.total)} booklets</td>
       <td class="mono" style="color:${s.remaining > 0 ? 'var(--accent)' : 'var(--rose)'};font-weight:700;">${escapeHtml(nextText)}</td>
       <td class="mono" style="color:var(--text-secondary);">${escapeHtml(b.voided)}</td>
       <td style="min-width:155px;">
         <div style="display:flex;justify-content:space-between;font-size: 0.75rem;color:var(--text-secondary);">
-          <span>${s.pct}% used</span>
-          <span class="mono">${b.leavesUsed}/${s.capacity}</span>
+          <span>${escapeHtml(safePct)}% used</span>
+          <span class="mono">${escapeHtml(b.leavesUsed)}/${escapeHtml(s.capacity)}</span>
         </div>
-        <div class="bar-track"><div class="bar-fill ${barCls}" style="width:${s.pct}%;"></div></div>
+        <div class="bar-track" role="progressbar" aria-valuenow="${escapeHtml(safePct)}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(b.type)} (${escapeHtml(b.supplier)}) consumption"><div class="bar-fill ${barCls}" style="width:${safePct}%;"></div></div>
       </td>
     </tr>`;
   }).join('') || '<tr><td colspan="7" class="empty-state">No invoice booklets match your filter query.</td></tr>';
@@ -1515,11 +1653,11 @@ function renderAging() {
 
   document.getElementById('agingTbody').innerHTML = rows.map(a => `<tr>
     <td><strong>${escapeHtml(a.client)}</strong></td>
-    <td class="mono">${fmtUsd(a.c30)}</td>
-    <td class="mono" style="color:${a.c60 ? 'var(--amber)' : 'inherit'};font-weight:${a.c60 ? 600 : 400};">${fmtUsd(a.c60)}</td>
-    <td class="mono" style="color:${a.c90 ? 'var(--rose)' : 'inherit'};font-weight:${a.c90 ? 700 : 400};">${fmtUsd(a.c90)}</td>
+    <td class="mono">${escapeHtml(fmtUsd(a.c30))}</td>
+    <td class="mono" style="color:${a.c60 ? 'var(--amber)' : 'inherit'};font-weight:${a.c60 ? 600 : 400};">${escapeHtml(fmtUsd(a.c60))}</td>
+    <td class="mono" style="color:${a.c90 ? 'var(--rose)' : 'inherit'};font-weight:${a.c90 ? 700 : 400};">${escapeHtml(fmtUsd(a.c90))}</td>
     <td>${escapeHtml(a.pdcText)}</td>
-    <td class="mono"><strong>${fmtUsd(a.total)}</strong></td>
+    <td class="mono"><strong>${escapeHtml(fmtUsd(a.total))}</strong></td>
   </tr>`).join('') || (
     q
       ? '<tr><td colspan="6" class="empty-state">No SOA client balances match your search query.</td></tr>'
@@ -1544,10 +1682,10 @@ function renderInventory() {
         : `Transfer 10 units of ${s.sku} from Hub A to Hub B`;
     return `<tr>
       <td class="mono"><strong>${escapeHtml(s.sku)}</strong></td>
-      <td><strong>${escapeHtml(s.name)}</strong><div class="panel-sub">Total: ${st.total} units · Reorder below ${s.reorderAt}</div></td>
-      <td class="mono">${s.hubA}</td>
-      <td class="mono">${s.hubB}</td>
-      <td class="mono">${s.hubC}</td>
+      <td><strong>${escapeHtml(s.name)}</strong><div class="panel-sub">Total: ${escapeHtml(st.total)} units · Reorder below ${escapeHtml(s.reorderAt)}</div></td>
+      <td class="mono">${escapeHtml(s.hubA)}</td>
+      <td class="mono">${escapeHtml(s.hubB)}</td>
+      <td class="mono">${escapeHtml(s.hubC)}</td>
       <td>${escapeHtml(s.supplier)}</td>
       <td><span class="pill ${st.cls}">${escapeHtml(st.label)}</span></td>
       <td class="col-action">
@@ -1559,7 +1697,7 @@ function renderInventory() {
     </tr>`;
   }).join('') || '<tr><td colspan="8" class="empty-state">No allocation items match your search query.</td></tr>';
 
-  document.querySelectorAll('button[data-restock]').forEach(btn => {
+  tbody.querySelectorAll('button[data-restock]').forEach(btn => {
     btn.onclick = () => {
       if (erp.role !== 'admin' && erp.role !== 'inventory') return;
       const sku = erp.inventory.find(x => x.sku === btn.dataset.restock);
@@ -1582,7 +1720,7 @@ function renderInventory() {
     };
   });
 
-  document.querySelectorAll('button[data-transfer]').forEach(btn => {
+  tbody.querySelectorAll('button[data-transfer]').forEach(btn => {
     btn.onclick = () => {
       if (erp.role !== 'admin' && erp.role !== 'inventory') return;
       const sku = erp.inventory.find(x => x.sku === btn.dataset.transfer);
@@ -1646,7 +1784,7 @@ function renderEdits() {
     </tr>`;
   }).join('') || '<tr><td colspan="6" class="empty-state">No edit requests match your filter query.</td></tr>';
 
-  document.querySelectorAll('button[data-edit-approve]').forEach(btn => {
+  tbody.querySelectorAll('button[data-edit-approve]').forEach(btn => {
     btn.onclick = () => {
       if (erp.role !== 'admin') return;
       const item = erp.edits.find(x => x.id === btn.dataset.editApprove);
@@ -1679,7 +1817,7 @@ function renderEdits() {
     };
   });
 
-  document.querySelectorAll('button[data-edit-reject]').forEach(btn => {
+  tbody.querySelectorAll('button[data-edit-reject]').forEach(btn => {
     btn.onclick = () => {
       if (erp.role !== 'admin') return;
       const item = erp.edits.find(x => x.id === btn.dataset.editReject);
@@ -1821,7 +1959,7 @@ function renderAudit() {
     </tr>`;
   }).join('') || '<tr><td colspan="5" class="empty-state">No audit log entries match your search query.</td></tr>';
 
-  document.querySelectorAll('button[data-rollback]').forEach(btn => {
+  tbody.querySelectorAll('button[data-rollback]').forEach(btn => {
     btn.onclick = () => executeRollback(btn.dataset.rollback);
   });
   restoreFocusAttr(tbody, prevFocus);
@@ -1836,8 +1974,17 @@ function renderAllViews() {
   renderAudit();
 }
 
+function getAllowedViews(role) {
+  const allowed = [];
+  document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
+    if (btn.dataset.roles.split(',').includes(role)) allowed.push(btn.dataset.view);
+  });
+  return allowed;
+}
+
 function applyRole() {
   clearOrderFormError();
+  if (!roleMeta[erp.role]) erp.role = 'admin';
   const role = erp.role;
   const visible = [];
   document.querySelectorAll('.nav-btn[data-view]').forEach(btn => {
@@ -1853,7 +2000,7 @@ function applyRole() {
   document.getElementById('financialKpiStrip').classList.toggle('hidden-strip', isInventoryOnly);
   document.getElementById('inventoryKpiStrip').classList.toggle('hidden-strip', !isInventoryOnly);
 
-  if (!visible.includes(erp.view)) switchView(visible[0]);
+  if (!visible.includes(erp.view) && visible.length > 0) switchView(visible[0]);
   updateExportLabel();
   recomputeKpis();
   renderAllViews();
@@ -1873,6 +2020,7 @@ function updateExportLabel() {
 }
 
 function switchView(v) {
+  if (!viewTitles[v] || !getAllowedViews(erp.role).includes(v)) return;
   clearOrderFormError();
   erp.view = v;
   document.querySelectorAll('.nav-btn[data-view]').forEach(b => {
@@ -1890,7 +2038,7 @@ function switchView(v) {
 
 function csvCell(val) {
   let s = String(val == null ? '' : val);
-  if (/^[=+\-@\t\r]/.test(s.trimStart())) {
+  if (/^[=+\-@\t\r\n]/.test(s) || /^[=+\-@]/.test(s.trimStart())) {
     s = "'" + s;
   }
   return `"${s.replace(/"/g, '""')}"`;
@@ -1920,6 +2068,8 @@ document.querySelectorAll('#orderFilterBar .seg-btn').forEach(btn => {
   };
 });
 
+document.getElementById('newAmount').oninput = () => clearOrderFormError();
+
 document.getElementById('btnAddOrder').onclick = () => {
   if (erp.role !== 'admin' && erp.role !== 'invoicing') return;
   const errBox = document.getElementById('orderFormError');
@@ -1929,6 +2079,8 @@ document.getElementById('btnAddOrder').onclick = () => {
 
   if (!rawVal || !Number.isFinite(parsed) || parsed < 1 || parsed > 500000) {
     amtInput.classList.add('input-error');
+    amtInput.setAttribute('aria-invalid', 'true');
+    amtInput.setAttribute('aria-describedby', 'orderFormError');
     errBox.textContent = 'Validation Error: Order amount must be a valid USD number between $1 and $500,000.';
     errBox.style.display = 'block';
     amtInput.focus();
@@ -1937,20 +2089,32 @@ document.getElementById('btnAddOrder').onclick = () => {
 
   const bId = document.getElementById('newBooklet').value;
   const bObj = erp.booklets.find(b => b.id === bId);
+  if (!bObj) {
+    errBox.textContent = 'Validation Error: Select a valid supplier booklet series.';
+    errBox.style.display = 'block';
+    return;
+  }
   const stats = bookletStats(bObj);
 
   if (stats.remaining <= 0) {
     amtInput.classList.remove('input-error');
+    amtInput.removeAttribute('aria-invalid');
     errBox.textContent = `Serial Capacity Exhausted: ${bObj.type} (${bObj.supplier}) has 0 leaves left. Register a new 50-leaf booklet in Invoice Stock Booklets first.`;
     errBox.style.display = 'block';
     toast(`Cannot allocate ${bObj.code} serial: booklet stock exhausted.`);
     return;
   }
 
+  const client = document.getElementById('newClient').value;
+  if (!client || !client.trim()) {
+    errBox.textContent = 'Validation Error: Select a valid client account.';
+    errBox.style.display = 'block';
+    return;
+  }
+
   clearOrderFormError();
 
   const amt = roundUsd(parsed);
-  const client = document.getElementById('newClient').value;
   const serial = `${bObj.code} #${String(stats.nextSerial).padStart(5, '0')}`;
   bObj.leavesUsed += 1;
 
@@ -2016,7 +2180,10 @@ document.getElementById('btnIssueBooklet').onclick = () => {
 };
 
 document.getElementById('btnExportCsv').onclick = () => {
-  const activeExport = erp.role === 'inventory' ? 'inventory' : erp.view;
+  const allowedViews = getAllowedViews(erp.role);
+  const activeExport = erp.role === 'inventory'
+    ? 'inventory'
+    : allowedViews.includes(erp.view) ? erp.view : allowedViews[0];
   const q = getSearchQuery();
   let header = [];
   let rows = [];

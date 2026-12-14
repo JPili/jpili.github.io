@@ -29,6 +29,8 @@
     --rail-surface: #17302c;
     --rail-hover: #1e3d38;
     --rail-border: rgba(246, 245, 240, 0.14);
+    --rail-control-border: rgba(246, 245, 240, 0.52);
+    --rail-active-border: rgba(226, 184, 100, 0.78);
     --rail-text: #f6f5f0;
     --rail-muted: #a9bcb7;
     --rail-accent: #e2b864;
@@ -38,7 +40,9 @@
     --sheet-tint: #fbfbf8;
     --sheet-hover: #f2f1eb;
     --border: #d8d6ce;
-    --border-strong: #b9b6ab;
+    --border-strong: #76746a;
+    --control-border: #76746a;
+    --control-border-hover: #4d4b44;
 
     --ink: #131c19;
     --ink-secondary: #34403c;
@@ -52,6 +56,7 @@
     --verified-fg: #0d583f;
     --verified-bg: #ecf7f2;
     --verified-bd: #a8d9c4;
+    --verified-btn-bd: #0d7a59;
 
     --estimate-fg: #92400e;
     --estimate-bg: #fef3c7;
@@ -60,6 +65,10 @@
     --blocked-fg: #b91c1c;
     --blocked-bg: #fef2f2;
     --blocked-bd: #f0b5b5;
+    --blocked-btn-bd: #c93b3b;
+
+    --switch-off-bg: #6e6c63;
+    --switch-off-bd: #55534b;
 
     --info-fg: #1d4b75;
     --info-bg: #eff6fc;
@@ -101,8 +110,11 @@
   .skip-link {
     position: absolute;
     left: -9999px;
-    top: 8px;
+    top: 12px;
     z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 8px 14px;
     border-radius: var(--radius-sm);
     background: var(--rail-bg);
@@ -111,8 +123,10 @@
     font-weight: 700;
     text-decoration: none;
   }
-  .skip-link:focus {
+  .skip-link:focus, .skip-link:focus-visible {
     left: 12px;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
   }
 
   .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
@@ -149,21 +163,22 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 7px 9px;
+    padding: 7px 10px;
     margin-bottom: 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--rail-border);
-    background: rgba(246, 245, 240, 0.05);
+    border: 1px solid var(--rail-control-border);
+    background: rgba(246, 245, 240, 0.06);
     color: var(--rail-text);
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 600;
     min-height: 36px;
+    flex-shrink: 0;
     transition: background 150ms var(--ease), border-color 150ms var(--ease);
   }
   .back-link:hover {
     background: var(--rail-hover);
-    border-color: rgba(226, 184, 100, 0.45);
+    border-color: var(--rail-accent);
   }
   .back-link svg { width: 14px; height: 14px; flex-shrink: 0; }
 
@@ -174,6 +189,7 @@
     padding: 4px 4px 14px;
     border-bottom: 1px solid var(--rail-border);
     margin-bottom: 14px;
+    flex-shrink: 0;
   }
   .brand-mark {
     width: 34px;
@@ -195,12 +211,14 @@
     border-radius: var(--radius-md);
     padding: 11px;
     margin-bottom: 14px;
+    flex-shrink: 0;
   }
   .role-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
     margin-bottom: 8px;
     font-size: 0.75rem;
     color: var(--rail-muted);
@@ -208,7 +226,7 @@
   .role-select {
     width: 100%;
     background: #0b1b18;
-    border: 1px solid rgba(246, 245, 240, 0.24);
+    border: 1px solid var(--rail-control-border);
     border-radius: var(--radius-sm);
     padding: 7px 9px;
     font-size: 0.78rem;
@@ -218,7 +236,7 @@
     min-height: 36px;
     transition: border-color 150ms var(--ease);
   }
-  .role-select:hover { border-color: rgba(226, 184, 100, 0.6); }
+  .role-select:hover { border-color: var(--rail-accent); }
   .role-meta {
     display: flex;
     justify-content: space-between;
@@ -237,6 +255,7 @@
     color: var(--rail-muted);
     padding: 2px 8px 6px;
   }
+  .nav-wrap { min-width: 0; flex-shrink: 0; }
   .nav-list { display: flex; flex-direction: column; gap: 3px; }
   .nav-btn {
     width: 100%;
@@ -258,7 +277,7 @@
   .nav-btn:hover { background: var(--rail-hover); color: #ffffff; }
   .nav-btn.active {
     background: rgba(226, 184, 100, 0.14);
-    border-color: rgba(226, 184, 100, 0.36);
+    border-color: var(--rail-active-border);
     color: #ffffff;
     font-weight: 600;
   }
@@ -288,6 +307,7 @@
     gap: 6px;
     font-size: 0.75rem;
     color: var(--rail-muted);
+    flex-shrink: 0;
   }
   .guard-live {
     display: flex;
@@ -314,21 +334,23 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 10px 14px;
     position: sticky;
     top: 0;
     z-index: 20;
   }
-  .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+  .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; min-width: 0; flex: 1 1 340px; }
   .page-title {
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink);
-    white-space: nowrap;
+    line-height: 1.25;
+    overflow-wrap: break-word;
   }
   .v-rule { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
-  .search-wrap { position: relative; width: 310px; max-width: 36vw; }
+  .search-wrap { position: relative; flex: 1 1 220px; max-width: 320px; min-width: 180px; }
   .search-wrap svg {
     position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
     width: 14px; height: 14px; color: var(--ink-muted); pointer-events: none;
@@ -336,7 +358,7 @@
   .search-input {
     width: 100%;
     background: var(--ground);
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-border);
     border-radius: 7px;
     padding: 7px 10px 7px 32px;
     min-height: 36px;
@@ -347,7 +369,7 @@
   .search-input::placeholder { color: var(--ink-muted); }
   .search-input:focus { border-color: var(--brand); background: var(--sheet); }
 
-  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
   .meta-chip {
     display: inline-flex;
     align-items: center;
@@ -403,6 +425,7 @@
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sheet);
     overflow: hidden;
+    min-width: 0;
   }
   .sheet-head {
     padding: 14px 18px;
@@ -467,26 +490,28 @@
     display: inline-flex;
     flex-wrap: wrap;
     background: var(--ground);
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-border);
     border-radius: 7px;
-    padding: 2px;
-    gap: 2px;
+    padding: 3px;
+    gap: 3px;
+    max-width: 100%;
   }
   .seg-btn {
     padding: 5px 11px;
     min-height: 32px;
     font-size: 0.76rem;
     font-weight: 500;
-    border: none;
+    border: 1px solid transparent;
     background: transparent;
     color: var(--ink-secondary);
     border-radius: 5px;
     cursor: pointer;
-    transition: background 140ms var(--ease), color 140ms var(--ease);
+    transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
   }
   .seg-btn:hover { color: var(--ink); }
   .seg-btn.active {
     background: var(--sheet);
+    border-color: var(--control-border);
     color: var(--ink);
     font-weight: 700;
     box-shadow: 0 1px 2px rgba(19, 28, 25, 0.08);
@@ -501,7 +526,7 @@
     padding: 8px 13px;
     min-height: 36px;
     border-radius: 7px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--control-border);
     background: var(--sheet);
     color: var(--ink);
     font-size: 0.79rem;
@@ -509,15 +534,15 @@
     cursor: pointer;
     transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
   }
-  .btn:hover:not(:disabled) { background: var(--sheet-hover); border-color: #969386; }
+  .btn:hover:not(:disabled) { background: var(--sheet-hover); border-color: var(--control-border-hover); }
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .btn:disabled { opacity: 0.52; cursor: not-allowed; }
   .btn-primary { background: var(--brand); border-color: var(--brand); color: #ffffff; }
   .btn-primary:hover:not(:disabled) { background: var(--brand-hover); border-color: var(--brand-hover); }
-  .btn-verified { background: var(--verified-bg); border-color: var(--verified-bd); color: var(--verified-fg); }
-  .btn-verified:hover:not(:disabled) { background: #daf0e6; border-color: #7cc4a7; }
-  .btn-blocked { background: var(--blocked-bg); border-color: var(--blocked-bd); color: var(--blocked-fg); }
-  .btn-blocked:hover:not(:disabled) { background: #fde2e2; border-color: #e48f8f; }
+  .btn-verified { background: var(--verified-bg); border-color: var(--verified-btn-bd); color: var(--verified-fg); }
+  .btn-verified:hover:not(:disabled) { background: #daf0e6; border-color: var(--verified-fg); }
+  .btn-blocked { background: var(--blocked-bg); border-color: var(--blocked-btn-bd); color: var(--blocked-fg); }
+  .btn-blocked:hover:not(:disabled) { background: #fde2e2; border-color: var(--blocked-fg); }
 
   /* Accessible Switch Controls (Connector Entitlements) */
   .ent-row {
@@ -533,27 +558,42 @@
   .ent-info { flex: 1 1 170px; min-width: 0; }
   .ent-name { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
   .ent-desc { font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px; }
-  .ent-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .ent-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
   .switch-btn {
     position: relative;
-    width: 42px;
-    height: 24px;
+    width: 48px;
+    height: 44px;
+    padding: 0;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: #d3d1c9;
+    border: none;
+    background: transparent;
     cursor: pointer;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .switch-btn::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 2px;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--switch-off-bd);
+    background: var(--switch-off-bg);
     transition: background 160ms var(--ease), border-color 160ms var(--ease);
   }
-  .switch-btn[aria-checked="true"] {
+  .switch-btn[aria-checked="true"]::before {
     background: var(--brand);
     border-color: var(--brand);
   }
   .switch-btn::after {
     content: "";
     position: absolute;
-    top: 2px;
-    left: 2px;
+    top: 13px;
+    left: 5px;
     width: 18px;
     height: 18px;
     border-radius: 50%;
@@ -561,7 +601,7 @@
     box-shadow: 0 1px 2px rgba(19, 28, 25, 0.25);
     transition: transform 160ms var(--ease);
   }
-  .switch-btn[aria-checked="true"]::after { transform: translateX(18px); }
+  .switch-btn[aria-checked="true"]::after { transform: translateX(20px); }
   .switch-btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
   /* Tables */
@@ -606,7 +646,7 @@
   .row-select-btn {
     background: transparent;
     border: none;
-    padding: 2px 0;
+    padding: 4px 2px;
     text-align: left;
     cursor: pointer;
     font-weight: 700;
@@ -655,7 +695,7 @@
 
   .json-drawer {
     display: none;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
     margin-top: 12px;
   }
@@ -666,6 +706,7 @@
     border: 1px solid #253b35;
     border-radius: 8px;
     overflow: hidden;
+    min-width: 0;
   }
   .code-bar {
     display: flex;
@@ -706,7 +747,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     padding: 10px 0;
     border-bottom: 1px solid var(--border);
     font-size: 0.79rem;
@@ -722,7 +764,7 @@
 
   .kv-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
     margin: 12px 0;
   }
@@ -747,7 +789,8 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
     margin-bottom: 8px;
     font-size: 0.76rem;
   }
@@ -775,7 +818,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
     padding: 8px 0;
     border-bottom: 1px solid var(--border);
     font-size: 0.78rem;
@@ -833,7 +877,7 @@
   .action-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
   .rbac-hint { font-size: 0.75rem; color: var(--ink-muted); margin-top: 8px; }
 
-  .phase-view { display: none; flex-direction: column; gap: 18px; }
+  .phase-view { display: none; flex-direction: column; gap: 18px; min-width: 0; }
   .phase-view.active { display: flex; animation: phaseIn 180ms var(--ease); }
   @keyframes phaseIn {
     from { opacity: 0.5; transform: translateY(3px); }
@@ -866,14 +910,14 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
-  @media (max-width: 1240px) {
+  @media (max-width: 77.5em) {
     .ledger-ribbon.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ledger-ribbon.cols-6 .ribbon-cell { border-bottom: 1px solid var(--border); }
     .ledger-ribbon.cols-6 .ribbon-cell:nth-child(3n) { border-right: none; }
     .ledger-ribbon.cols-6 .ribbon-cell:nth-child(n+4) { border-bottom: none; }
   }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 68.75em) {
     .app-shell { grid-template-columns: 1fr; }
     .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid #091714; padding: 14px 16px; }
     .split-layout, .split-equal { grid-template-columns: 1fr; }
@@ -885,10 +929,10 @@
     .ledger-ribbon:not(.cols-6) .ribbon-cell:nth-child(4),
     .ledger-ribbon:not(.cols-6) .ribbon-cell:nth-child(5) { border-bottom: none; }
     .topbar { flex-direction: column; align-items: stretch; position: static; padding: 12px 16px; gap: 10px; }
-    .topbar-left { flex-direction: column; align-items: stretch; gap: 8px; }
+    .topbar-left { flex-direction: column; align-items: stretch; gap: 8px; flex: 1 1 auto; }
     .page-title { white-space: normal; }
     .v-rule { display: none; }
-    .search-wrap { width: 100%; max-width: 100%; }
+    .search-wrap { flex: 1 1 auto; width: 100%; max-width: 100%; min-width: 0; }
     .content { padding: 16px; }
     .diff-head { display: none; }
     .diff-row { grid-template-columns: 1fr; gap: 4px; }
@@ -898,7 +942,7 @@
     .kv-grid { grid-template-columns: 1fr; }
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 47.5em) {
     .sidebar { padding: 12px; gap: 10px; }
     .brand-row { padding: 0 0 10px; margin-bottom: 0; }
     .back-link { margin-bottom: 4px; align-self: flex-start; }
@@ -908,15 +952,16 @@
       flex-direction: row;
       overflow-x: auto;
       gap: 6px;
-      padding-bottom: 4px;
+      padding: 4px 4px 8px;
+      margin: -4px -4px 0;
       -webkit-overflow-scrolling: touch;
     }
     .nav-btn {
       width: auto;
       flex: 0 0 auto;
-      padding: 8px 11px;
+      padding: 10px 12px;
       white-space: nowrap;
-      border: 1px solid var(--rail-border);
+      border: 1px solid var(--rail-control-border);
       background: var(--rail-surface);
     }
     .nav-badge { margin-left: 6px; }
@@ -933,6 +978,39 @@
     .toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
   }
 
+  @media (max-width: 47.5em), (pointer: coarse) {
+    .back-link,
+    .role-select,
+    .nav-btn,
+    .search-input,
+    .seg-btn,
+    .btn,
+    .row-select-btn {
+      min-height: 44px;
+    }
+    .back-link,
+    .seg-btn,
+    .btn,
+    .row-select-btn {
+      min-width: 44px;
+    }
+    .seg-btn {
+      padding: 8px 12px;
+    }
+    .row-select-btn {
+      padding: 8px 4px;
+    }
+    .role-select,
+    .search-input {
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+  }
+
+  @media (max-width: 24em) {
+    .pill, .meta-chip { white-space: normal; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -942,21 +1020,33 @@
   }
 
   @media print {
-    .sidebar, .topbar-right, .search-wrap, .v-rule, .seg-bar, .action-row, .toast, .switch-btn { display: none !important; }
+    .skip-link, .sidebar, .topbar-right, .search-wrap, .v-rule, .seg-bar, .action-row, .rbac-hint, .toast, .switch-btn { display: none !important; }
     .app-shell { display: block; }
-    body, .sheet, .ledger-ribbon { background: #ffffff !important; box-shadow: none !important; }
+    body { background: #ffffff !important; color: #000000 !important; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet, .ledger-ribbon { background: #ffffff !important; box-shadow: none !important; border-color: #8c8a80 !important; }
+    .ledger-ribbon, .ledger-ribbon.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; break-inside: avoid; }
     .topbar { position: static; border-bottom: 2px solid #131c19; padding: 0 0 10px; }
     .content { padding: 12px 0; max-width: 100%; }
     .sheet, .table-wrap { overflow: visible !important; }
-    .split-layout, .split-equal { grid-template-columns: 1fr; }
-    tr { break-inside: avoid; }
+    .split-layout, .split-equal, .json-drawer.open { grid-template-columns: 1fr; }
+    .diff-head { display: none; }
+    .diff-row { grid-template-columns: 1fr; gap: 4px; }
+    .diff-arrow { display: none; }
+    .diff-tier { text-align: left; }
+    .code-sheet { background: #f8faf9 !important; color: #131c19 !important; border: 1px solid #8c8a80 !important; }
+    .code-bar { background: #eef2f0 !important; color: #131c19 !important; border-bottom: 1px solid #8c8a80 !important; }
+    .code-sheet pre { color: #131c19 !important; white-space: pre-wrap; word-break: break-word; overflow: visible !important; }
+    table { font-size: 9pt; }
+    th, td { padding: 6px 8px; white-space: normal; }
+    thead { display: table-header-group; }
+    tr, .tl-item, .gate-row, .kv-box, .diff-row, .ent-row, .notice { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#mainWorkspace">Skip to main workspace</a>
 <div class="app-shell">
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="Workspace navigation and role controls">
     <a class="back-link" href="../index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       <span>Back to Portfolio</span>
@@ -989,7 +1079,8 @@
     </div>
 
     <div class="nav-label" id="navPhasesLabel">Platform Phases</div>
-    <nav class="nav-list" role="tablist" aria-orientation="vertical" aria-labelledby="navPhasesLabel">
+    <nav class="nav-wrap" aria-label="Platform phases">
+      <div class="nav-list" id="phaseTablist" role="tablist" aria-orientation="vertical" aria-labelledby="navPhasesLabel">
       <button type="button" class="nav-btn active" id="tab-p1" data-phase="p1" role="tab" aria-selected="true" aria-controls="phase-p1" tabindex="0">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
         <span>Data Foundation</span>
@@ -1015,6 +1106,7 @@
         <span>Analytics &amp; Scale</span>
         <span class="nav-badge mono" id="badgeP5">97.2%</span>
       </button>
+      </div>
     </nav>
 
     <div class="sidebar-footer">
@@ -1088,11 +1180,11 @@
             <table class="selectable-table">
               <thead>
                 <tr>
-                  <th>Import ID</th>
-                  <th>Source Feed</th>
-                  <th>Entity &amp; Property</th>
-                  <th>Normalization Finding</th>
-                  <th>Status</th>
+                  <th scope="col">Import ID</th>
+                  <th scope="col">Source Feed</th>
+                  <th scope="col">Entity &amp; Property</th>
+                  <th scope="col">Normalization Finding</th>
+                  <th scope="col">Status</th>
                 </tr>
               </thead>
               <tbody id="p1TableBody"></tbody>
@@ -1172,11 +1264,11 @@
               <table class="selectable-table compact-table">
                 <thead>
                   <tr>
-                    <th>Owner &amp; Borrowing Entity</th>
-                    <th>Asset &amp; Product</th>
-                    <th>Score</th>
-                    <th>Evidence</th>
-                    <th>Assigned Officer</th>
+                    <th scope="col">Owner &amp; Borrowing Entity</th>
+                    <th scope="col">Asset &amp; Product</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Evidence</th>
+                    <th scope="col">Assigned Officer</th>
                   </tr>
                 </thead>
                 <tbody id="p2TableBody"></tbody>
@@ -1200,7 +1292,7 @@
                   <strong>Score Composition Breakdown</strong>
                   <span class="mono" id="p2MeterRatio">51 verified · 38 inferred</span>
                 </div>
-                <div class="score-track" role="img" aria-label="Score split between verified facts and AI estimates">
+                <div class="score-track" id="p2ScoreTrack" role="img" aria-label="Score split between verified facts and AI estimates">
                   <div class="score-seg-verified" id="p2BarVerified" style="width:51%;"></div>
                   <div class="score-seg-estimate" id="p2BarEstimate" style="width:38%;"></div>
                 </div>
@@ -1299,11 +1391,11 @@
             <table>
               <thead>
                 <tr>
-                  <th>Received</th>
-                  <th>Contact &amp; Company</th>
-                  <th>Financing Request</th>
-                  <th>Source &amp; Consent Evidence</th>
-                  <th>Qualification &amp; Routing</th>
+                  <th scope="col">Received</th>
+                  <th scope="col">Contact &amp; Company</th>
+                  <th scope="col">Financing Request</th>
+                  <th scope="col">Source &amp; Consent Evidence</th>
+                  <th scope="col">Qualification &amp; Routing</th>
                 </tr>
               </thead>
               <tbody id="p4TableBody"></tbody>
@@ -1360,12 +1452,12 @@
               <table class="compact-table">
                 <thead>
                   <tr>
-                    <th>Pilot Cohort</th>
-                    <th>Eligible</th>
-                    <th>Duplicate Lock</th>
-                    <th>Response Rate<br><span style="font-weight:500;">(0-25% scale)</span></th>
-                    <th>Appts</th>
-                    <th>Handoff SLA</th>
+                    <th scope="col">Pilot Cohort</th>
+                    <th scope="col">Eligible</th>
+                    <th scope="col">Duplicate Lock</th>
+                    <th scope="col">Response Rate<br><span style="font-weight:500;">(0-25% scale)</span></th>
+                    <th scope="col">Appts</th>
+                    <th scope="col">Handoff SLA</th>
                   </tr>
                 </thead>
                 <tbody id="p5CohortBody" class="tnum"></tbody>
@@ -1408,7 +1500,7 @@
   </main>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 function escapeHtml(val) {
@@ -1764,15 +1856,49 @@ function captureFocusAttr(container, attrName) {
   const active = document.activeElement;
   if (!active || !container || typeof container.contains !== 'function' || !container.contains(active)) return null;
   const val = typeof active.getAttribute === 'function' ? active.getAttribute(attrName) : null;
-  return val ? `[${attrName}="${val.replace(/"/g, '\\"')}"]` : null;
+  return val !== null && val !== '' ? { attr: attrName, val } : null;
 }
 
-function restoreFocusAttr(container, selector) {
-  if (!selector || !container || typeof container.querySelector !== 'function') return;
-  const nextEl = container.querySelector(selector);
+function restoreFocusAttr(container, token) {
+  if (!token || !container || typeof container.querySelectorAll !== 'function') return;
+  const nextEl = Array.from(container.querySelectorAll(`[${token.attr}]`)).find(
+    node => node.getAttribute(token.attr) === token.val
+  );
   if (nextEl && !nextEl.disabled && typeof nextEl.focus === 'function') {
     nextEl.focus({ preventScroll: true });
   }
+}
+
+function setNoticeBox(container, cls, strongPrefix, text) {
+  container.textContent = '';
+  const box = document.createElement('div');
+  box.className = cls;
+  if (strongPrefix) {
+    const strong = document.createElement('strong');
+    strong.textContent = strongPrefix;
+    box.appendChild(strong);
+    box.appendChild(document.createTextNode(' ' + text));
+  } else {
+    box.textContent = text;
+  }
+  container.appendChild(box);
+}
+
+function setTaskBanner(container, isCancelled, strongPrefix, bodyText, pillCls, pillText) {
+  container.textContent = '';
+  const banner = document.createElement('div');
+  banner.className = isCancelled ? 'task-banner task-cancelled' : 'task-banner';
+  const msgSpan = document.createElement('span');
+  const strong = document.createElement('strong');
+  strong.textContent = strongPrefix;
+  msgSpan.appendChild(strong);
+  msgSpan.appendChild(document.createTextNode(' ' + bodyText));
+  const pill = document.createElement('span');
+  pill.className = `pill ${pillCls}`;
+  pill.textContent = pillText;
+  banner.appendChild(msgSpan);
+  banner.appendChild(pill);
+  container.appendChild(banner);
 }
 
 function toast(msg, recordAudit = false) {
@@ -1799,6 +1925,7 @@ function getPhase1Metrics() {
 }
 
 function renderRole() {
+  if (!['admin', 'lo', 'analyst'].includes(state.role)) state.role = 'admin';
   const tag = document.getElementById('roleAccessTag');
   const reg = document.getElementById('roleRegion');
   if (isAdmin()) {
@@ -1922,9 +2049,9 @@ function renderP1() {
     document.getElementById('p1InspTitle').textContent = 'No Record Selected';
     document.getElementById('p1InspSub').textContent = 'Adjust search or filter criteria to inspect field provenance.';
     document.getElementById('p1SourceTag').textContent = '0 matches';
-    document.getElementById('p1GuardCallout').innerHTML = '<div class="notice notice-info">No ingestion records match the current filter query.</div>';
+    setNoticeBox(document.getElementById('p1GuardCallout'), 'notice notice-info', '', 'No ingestion records match the current filter query.');
     const emptyDiff = document.getElementById('p1VisualDiff');
-    emptyDiff.innerHTML = '';
+    emptyDiff.textContent = '';
     emptyDiff.style.display = 'none';
     document.getElementById('p1JsonDrawer').classList.remove('open');
     approveBtn.disabled = true;
@@ -1939,7 +2066,7 @@ function renderP1() {
   document.getElementById('p1SourceTag').textContent = sel.raw.source_id;
 
   const calloutClass = sel.status === 'excluded' ? 'notice notice-blocked' : sel.status === 'approved' ? 'notice notice-verified' : 'notice';
-  document.getElementById('p1GuardCallout').innerHTML = `<div class="${calloutClass}">${escapeHtml(sel.note)}</div>`;
+  setNoticeBox(document.getElementById('p1GuardCallout'), calloutClass, '', sel.note);
 
   const diffEl = document.getElementById('p1VisualDiff');
   const jsonEl = document.getElementById('p1JsonDrawer');
@@ -2033,7 +2160,7 @@ function renderP2() {
         <div class="sheet-sub mono">${escapeHtml(r.id)}${taskTag}</div>
       </td>
       <td>${escapeHtml(r.asset)}</td>
-      <td class="mono" style="font-weight:700;color:${r.suppressed ? 'var(--blocked-fg)' : 'var(--brand)'};">${r.suppressed ? 'BLK' : r.score}</td>
+      <td class="mono" style="font-weight:700;color:${r.suppressed ? 'var(--blocked-fg)' : 'var(--brand)'};">${r.suppressed ? 'BLK' : escapeHtml(r.score)}</td>
       <td><span class="pill ${tierCls}">${escapeHtml(r.tier)}</span></td>
       <td>${escapeHtml(r.officer)}</td>
     </tr>`;
@@ -2058,16 +2185,17 @@ function renderP2() {
     document.getElementById('p2DetailSub').textContent = 'Clear your search filter to inspect opportunity provenance.';
     scorePill.className = 'pill mono';
     scorePill.textContent = '0 matches';
-    document.getElementById('p2PayoffWarning').innerHTML = '<div class="notice notice-info">No opportunity matches the current filter.</div>';
+    setNoticeBox(document.getElementById('p2PayoffWarning'), 'notice notice-info', '', 'No opportunity matches the current filter.');
     document.getElementById('p2MeterRatio').textContent = '0 verified · 0 inferred';
+    document.getElementById('p2ScoreTrack').setAttribute('aria-label', 'Score breakdown: 0 verified points, 0 AI inferred points out of 100');
     document.getElementById('p2BarVerified').style.width = '0%';
     document.getElementById('p2BarEstimate').style.width = '0%';
     document.getElementById('p2Entity').textContent = 'N/A';
     document.getElementById('p2Props').textContent = 'N/A';
     document.getElementById('p2RouteRule').textContent = 'N/A';
     document.getElementById('p2CrmState').textContent = 'N/A';
-    document.getElementById('p2TaskContainer').innerHTML = '';
-    document.getElementById('p2Factors').innerHTML = '';
+    document.getElementById('p2TaskContainer').textContent = '';
+    document.getElementById('p2Factors').textContent = '';
     routeBtn.disabled = true;
     routeBtn.textContent = 'Sync & Assign';
     routeBtn.title = 'Clear filter to select an opportunity';
@@ -2084,28 +2212,45 @@ function renderP2() {
   scorePill.textContent = sel.suppressed ? 'Suppressed' : `Score ${sel.score}/100`;
 
   const warnClass = sel.suppressed ? 'notice notice-blocked' : sel.locked ? 'notice notice-info' : 'notice';
-  document.getElementById('p2PayoffWarning').innerHTML = `<div class="${warnClass}"><strong>${sel.suppressed ? 'Cross-Phase Suppression Lock:' : 'Fact vs. Inference Guard:'}</strong> ${escapeHtml(sel.payoff)}</div>`;
+  setNoticeBox(
+    document.getElementById('p2PayoffWarning'),
+    warnClass,
+    sel.suppressed ? 'Cross-Phase Suppression Lock:' : 'Fact vs. Inference Guard:',
+    sel.payoff
+  );
 
-  document.getElementById('p2MeterRatio').textContent = `${sel.verifiedPts} verified · ${sel.estimatePts} inferred`;
-  document.getElementById('p2BarVerified').style.width = `${sel.verifiedPts}%`;
-  document.getElementById('p2BarEstimate').style.width = `${sel.estimatePts}%`;
+  const safeVerified = Math.max(0, Math.min(100, Number(sel.verifiedPts) || 0));
+  const safeEstimate = Math.max(0, Math.min(100 - safeVerified, Number(sel.estimatePts) || 0));
+  document.getElementById('p2MeterRatio').textContent = `${safeVerified} verified · ${safeEstimate} inferred`;
+  document.getElementById('p2ScoreTrack').setAttribute('aria-label', `Score breakdown: ${safeVerified} verified points, ${safeEstimate} AI inferred points out of 100`);
+  document.getElementById('p2BarVerified').style.width = `${safeVerified}%`;
+  document.getElementById('p2BarEstimate').style.width = `${safeEstimate}%`;
   document.getElementById('p2Entity').textContent = sel.entity;
   document.getElementById('p2Props').textContent = sel.props;
   document.getElementById('p2RouteRule').textContent = sel.routeRule;
   document.getElementById('p2CrmState').textContent = sel.crmState;
 
+  const taskContainer = document.getElementById('p2TaskContainer');
   if (sel.taskId && sel.taskStatus === 'cancelled') {
-    document.getElementById('p2TaskContainer').innerHTML = `<div class="task-banner task-cancelled">
-        <span><strong>Verification Task Cancelled (${escapeHtml(sel.taskId)}):</strong> Automatically closed because the parent entity was suppressed in Phase 1.</span>
-        <span class="pill pill-blocked">Cancelled</span>
-      </div>`;
+    setTaskBanner(
+      taskContainer,
+      true,
+      `Verification Task Cancelled (${sel.taskId}):`,
+      'Automatically closed because the parent entity was suppressed in Phase 1.',
+      'pill-blocked',
+      'Cancelled'
+    );
   } else if (sel.taskId) {
-    document.getElementById('p2TaskContainer').innerHTML = `<div class="task-banner">
-        <span><strong>Active Verification Task (${escapeHtml(sel.taskId)}):</strong> Payoff &amp; title confirmation queued for ${escapeHtml(sel.officer)}.</span>
-        <span class="pill pill-verified">Open · SLA 48h</span>
-      </div>`;
+    setTaskBanner(
+      taskContainer,
+      false,
+      `Active Verification Task (${sel.taskId}):`,
+      `Payoff & title confirmation queued for ${sel.officer}.`,
+      'pill-verified',
+      'Open · SLA 48h'
+    );
   } else {
-    document.getElementById('p2TaskContainer').innerHTML = '';
+    taskContainer.textContent = '';
   }
 
   document.getElementById('p2Factors').innerHTML = sel.factors.map(f => `<div class="factor-row">
@@ -2182,22 +2327,42 @@ function renderP3() {
     statusEl.className = 'pill pill-blocked';
     statusEl.textContent = 'Suppressed · Entity Blocked';
     badgeP3.textContent = 'BLOCKED';
-    gateCallout.innerHTML = '<div class="notice notice-blocked"><strong>CROSS-PHASE SUPPRESSION:</strong> IMP-9041 (Harborview Holdings LLC) was rejected in Phase 1. All Voice, SMS, and Email orchestrators are permanently locked for this entity.</div>';
+    setNoticeBox(
+      gateCallout,
+      'notice notice-blocked',
+      'CROSS-PHASE SUPPRESSION:',
+      'IMP-9041 (Harborview Holdings LLC) was rejected in Phase 1. All Voice, SMS, and Email orchestrators are permanently locked for this entity.'
+    );
   } else if (state.p3OptedOut) {
     statusEl.className = 'pill pill-blocked';
     statusEl.textContent = 'Suppressed · Opt-Out Locked';
     badgeP3.textContent = 'BLOCKED';
-    gateCallout.innerHTML = '<div class="notice notice-blocked"><strong>SUPPRESSION ACTIVE:</strong> Borrower STOP opt-out recognized. Voice, SMS, and Email orchestrators are hard-blocked across all 114 users and written to the global suppression table.</div>';
+    setNoticeBox(
+      gateCallout,
+      'notice notice-blocked',
+      'SUPPRESSION ACTIVE:',
+      'Borrower STOP opt-out recognized. Voice, SMS, and Email orchestrators are hard-blocked across all 114 users and written to the global suppression table.'
+    );
   } else if (state.p3HandedOff) {
     statusEl.className = 'pill pill-info';
     statusEl.textContent = 'Handed Off · Human Officer';
     badgeP3.textContent = 'Human LO';
-    gateCallout.innerHTML = '<div class="notice notice-verified"><strong>HUMAN HANDOFF COMPLETE:</strong> AI automation paused cleanly. Full transcript, ownership verification, and provenance delivered to Sarah Jenkins (Authorized Midwest LO).</div>';
+    setNoticeBox(
+      gateCallout,
+      'notice notice-verified',
+      'HUMAN HANDOFF COMPLETE:',
+      'AI automation paused cleanly. Full transcript, ownership verification, and provenance delivered to Sarah Jenkins (Authorized Midwest LO).'
+    );
   } else {
     statusEl.className = 'pill pill-verified';
     statusEl.textContent = 'Active · Permitted';
     badgeP3.textContent = 'Gate ON';
-    gateCallout.innerHTML = '<div class="notice notice-verified"><strong>PERMISSION GATE CLEAR:</strong> Business purpose verified, weekly frequency within cap (1/3), zero duplicate internal outreach, zero opt-out flags.</div>';
+    setNoticeBox(
+      gateCallout,
+      'notice notice-verified',
+      'PERMISSION GATE CLEAR:',
+      'Business purpose verified, weekly frequency within cap (1/3), zero duplicate internal outreach, zero opt-out flags.'
+    );
   }
 
   const handoffState = blockedAll
@@ -2275,9 +2440,16 @@ function renderP4() {
   document.getElementById('badgeP4').textContent = `${activeCount} active`;
 
   const banner = document.getElementById('p4ScopeBanner');
-  banner.innerHTML = isLO()
-    ? `<div class="notice notice-info"><strong>Regional RBAC Scope Active (Loan Officer - Midwest Desk):</strong> Showing MI, OH, IL, and IN website inquiries only. ${hiddenByRegion} Southwest (TX) commercial inquiry is hidden by geography permissions.</div>`
-    : '';
+  if (isLO()) {
+    setNoticeBox(
+      banner,
+      'notice notice-info',
+      'Regional RBAC Scope Active (Loan Officer - Midwest Desk):',
+      `Showing MI, OH, IL, and IN website inquiries only. ${hiddenByRegion} Southwest (TX) commercial ${hiddenByRegion === 1 ? 'inquiry is' : 'inquiries are'} hidden by geography permissions.`
+    );
+  } else {
+    banner.textContent = '';
+  }
 
   const filtered = scoped.filter(r => {
     if (!q) return true;
@@ -2312,10 +2484,14 @@ function renderP5() {
   const qualityPassPct = (((m.normalized + m.deduped) / m.raw) * 100).toFixed(1);
   const dedupeConflictPct = (((m.deduped + m.pendingCount) / m.raw) * 100).toFixed(1);
 
-  const totalEligible = state.p5Cohorts.reduce((acc, c) => acc + c.eligible, 0);
-  const weightedResp = (state.p5Cohorts.reduce((acc, c) => acc + (c.eligible * c.responseRate), 0) / totalEligible).toFixed(1);
-  const totalAppts = state.p5Cohorts.reduce((acc, c) => acc + c.appts, 0);
-  const weightedSlaSec = Math.round(state.p5Cohorts.reduce((acc, c) => acc + (c.eligible * c.slaSec), 0) / totalEligible);
+  const totalEligible = state.p5Cohorts.reduce((acc, c) => acc + (Number(c.eligible) || 0), 0);
+  const weightedResp = totalEligible > 0
+    ? (state.p5Cohorts.reduce((acc, c) => acc + ((Number(c.eligible) || 0) * (Number(c.responseRate) || 0)), 0) / totalEligible).toFixed(1)
+    : '0.0';
+  const totalAppts = state.p5Cohorts.reduce((acc, c) => acc + (Number(c.appts) || 0), 0);
+  const weightedSlaSec = totalEligible > 0
+    ? Math.round(state.p5Cohorts.reduce((acc, c) => acc + ((Number(c.eligible) || 0) * (Number(c.slaSec) || 0)), 0) / totalEligible)
+    : 0;
   const slaMin = Math.floor(weightedSlaSec / 60);
   const slaRem = String(weightedSlaSec % 60).padStart(2, '0');
 
@@ -2330,20 +2506,21 @@ function renderP5() {
 
   const cohorts = state.p5Cohorts.filter(c => !q || `${c.name} ${c.sub} ${c.lock} ${c.slaLabel}`.toLowerCase().includes(q));
   document.getElementById('p5CohortBody').innerHTML = cohorts.map(c => {
-    const pctWidth = Math.min(100, ((c.responseRate / 25) * 100)).toFixed(1);
+    const rateNum = Number(c.responseRate) || 0;
+    const pctWidth = Math.max(0, Math.min(100, (rateNum / 25) * 100)).toFixed(1);
     return `<tr>
       <td><strong>${escapeHtml(c.name)}</strong><div class="sheet-sub">${escapeHtml(c.sub)}</div></td>
-      <td>${c.eligible}</td>
+      <td>${escapeHtml(c.eligible)}</td>
       <td><span class="pill pill-verified">${escapeHtml(c.lock)}</span></td>
       <td>
-        <div class="bar-cell" title="${c.responseRate}% response rate on 0-25% scale">
-          <div class="mini-track" role="progressbar" aria-valuenow="${c.responseRate}" aria-valuemin="0" aria-valuemax="25" aria-label="${escapeHtml(c.name)} response rate">
+        <div class="bar-cell" title="${escapeHtml(rateNum.toFixed(1))}% response rate on 0-25% scale">
+          <div class="mini-track" role="progressbar" aria-valuenow="${escapeHtml(rateNum)}" aria-valuemin="0" aria-valuemax="25" aria-label="${escapeHtml(c.name)} response rate">
             <div class="mini-fill" style="width:${pctWidth}%;"></div>
           </div>
-          <span class="mono">${c.responseRate.toFixed(1)}%</span>
+          <span class="mono">${escapeHtml(rateNum.toFixed(1))}%</span>
         </div>
       </td>
-      <td class="mono"><strong>${c.appts}</strong></td>
+      <td class="mono"><strong>${escapeHtml(c.appts)}</strong></td>
       <td class="mono">${escapeHtml(c.slaLabel)}</td>
     </tr>`;
   }).join('') || '<tr><td colspan="6" class="empty-state">No pilot cohorts match your filter query.</td></tr>';
@@ -2358,6 +2535,7 @@ function renderAll() {
 }
 
 function activatePhase(phaseId) {
+  if (!phaseTitles[phaseId]) return;
   state.phase = phaseId;
   const tabs = Array.from(document.querySelectorAll('.nav-btn[data-phase]'));
   tabs.forEach(b => {
@@ -2369,6 +2547,18 @@ function activatePhase(phaseId) {
   document.querySelectorAll('.phase-view').forEach(v => v.classList.toggle('active', v.id === `phase-${phaseId}`));
   document.getElementById('topbarTitle').textContent = phaseTitles[phaseId];
   document.getElementById('globalSearch').placeholder = searchPlaceholders[phaseId];
+}
+
+const phaseTablist = document.getElementById('phaseTablist');
+const mobileTabQuery = window.matchMedia('(max-width: 47.5em)');
+function syncTablistOrientation() {
+  if (phaseTablist) {
+    phaseTablist.setAttribute('aria-orientation', mobileTabQuery.matches ? 'horizontal' : 'vertical');
+  }
+}
+syncTablistOrientation();
+if (typeof mobileTabQuery.addEventListener === 'function') {
+  mobileTabQuery.addEventListener('change', syncTablistOrientation);
 }
 
 const navTabs = Array.from(document.querySelectorAll('.nav-btn[data-phase]'));
