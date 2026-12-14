@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page Not Found | Joshua Pili</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="The requested page on jpili.github.io could not be found. Browse the portfolio, resume, and engineering notes." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-tint: #f4f2ec;
+      --ink: #131a17;
+      --muted: #4a5550;
+      --border: #dfdcd3;
+      --border-strong: #c4c0b4;
+      --border-control: #878378;
+      --accent: #0f5132;
+      --accent-hover: #0a3b24;
+      --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
+    html {
+      font-size: 16px;
+      scrollbar-color: var(--border-strong) var(--bg);
+      scrollbar-width: thin;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
+    }
+
+    a:not(.btn) {
+      border-radius: 4px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    main:focus { outline: none; }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 20px 68px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 38px 38px;
+      box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 8px 24px rgba(19, 26, 23, 0.03);
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(1.85rem, 4vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 22px;
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      min-height: 40px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-control);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 150ms var(--ease), background 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:hover { border-color: var(--ink); background: var(--surface-tint); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 10px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .quick-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    .quick-links a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+    footer a:hover { color: var(--accent); text-decoration: underline; }
+
+    @media (max-width: 47.5em) {
+      .wrap { padding: 28px 16px 48px; }
+      .card { padding: 24px 20px 28px; border-radius: 12px; }
+      .actions .btn { flex: 1 1 auto; min-height: 44px; }
+      .quick-links a, footer a { min-height: 44px; }
+    }
+
+    @media (pointer: coarse) {
+      .actions .btn, .quick-links a, footer a { min-height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+      .btn:hover, .btn:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main id="main-content" class="card" tabindex="-1">
+      <h1>404: Page not found</h1>
+      <p>
+        The requested path does not exist on this site or moved to a canonical route. Use the links below to open the portfolio, resume, or engineering notes.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="/">Back to Portfolio</a>
+        <a class="btn" href="/resume.html">Resume (Web)</a>
+        <a class="btn" href="/Joshua_Pili_Resume.pdf" target="_blank" rel="noopener noreferrer">Download 1-Page PDF</a>
+      </div>
+
+      <h2>Canonical Engineering Notes &amp; Mirror</h2>
+      <ul class="quick-links">
+        <li><a href="/notes/b2b-erp.html">B2B Order-to-Cash &amp; Invoicing ERP (Engineering Note)</a></li>
+        <li><a href="/demos/ledgercore-erp-anonymized.html">B2B Order-to-Cash ERP (Anonymized 6-Module UI Mirror)</a></li>
+        <li><a href="/notes/idempotent-webhooks.html">Idempotent Payment Webhooks &amp; Integer-Cent Ledgers</a></li>
+        <li><a href="/notes/python-realtime-streaming.html">Real-Time Python Audio &amp; Screen Streaming Client</a></li>
+        <li><a href="/notes/edge-dns-engine.html">Edge DNS &amp; Email Authentication Diagnostics Engine</a></li>
+      </ul>
+    </main>
+
+    <footer>
+      <span>Joshua Pili · Full-Stack &amp; Systems Engineer</span>
+      <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+    </footer>
+  </div>
+</body>
+</html>

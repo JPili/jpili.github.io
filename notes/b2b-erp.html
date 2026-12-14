@@ -19,6 +19,26 @@
   <meta name="twitter:title" content="B2B Order-to-Cash ERP | Engineering Note | Joshua Pili" />
   <meta name="twitter:description" content="17-module PHP/MySQL B2B ERP built and maintained Jul 2025 - Nov 2026: supplier-scoped serials, Date Order SOA aging, and streaming keyset backups." />
   <meta name="twitter:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261214b" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "B2B Order-to-Cash & Invoicing ERP",
+    "description": "Engineering note on a 17-module PHP/MySQL B2B order-to-cash ERP built and maintained Jul 2025 - Nov 2026 (1,350+ commits): supplier-scoped document serials, Date Order SOA aging with PDCs, chunked Microsoft Graph uploads, and streaming keyset backups.",
+    "url": "https://jpili.github.io/notes/b2b-erp.html",
+    "mainEntityOfPage": "https://jpili.github.io/notes/b2b-erp.html",
+    "image": "https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261214b",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-14",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Joshua Pili",
+      "url": "https://jpili.github.io/"
+    },
+    "keywords": ["PHP 8.3", "MySQL", "JavaScript", "Microsoft Graph API", "PHPUnit", "Jest", "Playwright", "B2B ERP", "Order-to-Cash"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -63,11 +83,43 @@
       text-decoration-thickness: 1.5px;
     }
     a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:not(.skip-link) {
+      border-radius: 4px;
+    }
     a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-      border-radius: 4px;
     }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      clip-path: none;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    main:focus { outline: none; }
 
     .wrap {
       max-width: 780px;
@@ -170,6 +222,7 @@
       background: var(--surface-tint);
       border: 1px solid var(--border);
       color: var(--ink);
+      overflow-wrap: anywhere;
     }
 
     pre {
@@ -189,6 +242,7 @@
       border: none;
       background: transparent;
       font-size: inherit;
+      overflow-wrap: normal;
     }
 
     footer {
@@ -209,21 +263,31 @@
       font-weight: 600;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 47.5em) {
       .wrap { padding: 20px 14px 48px; }
       .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
+      .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer .foot-links { gap: 4px 16px; }
+    }
+
+    @media (pointer: coarse) {
+      .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
     }
 
     @media print {
+      @page { margin: 0.55in; }
       body { background: #ffffff; }
       .wrap { max-width: 100%; padding: 0; }
-      .top-nav, footer { display: none; }
+      .skip-link, .top-nav, footer { display: none !important; }
       .article-sheet { border: none; box-shadow: none; padding: 0; }
+      h1, h2 { break-after: avoid; page-break-after: avoid; }
+      pre { break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
       a { color: var(--ink); }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="wrap">
     <nav class="top-nav" aria-label="Note navigation">
       <a class="nav-link" href="../">
@@ -236,7 +300,8 @@
       </div>
     </nav>
 
-    <article class="article-sheet">
+    <main id="main-content" tabindex="-1">
+      <article class="article-sheet">
       <header class="note-head">
         <h1>B2B Order-to-Cash &amp; Invoicing ERP</h1>
         <p class="note-meta">
@@ -313,7 +378,8 @@ CREATE TABLE activity_log (
       <p>
         Keeping the ERP as a single PHP 8.3 and MySQL codebase was deliberate. One engineer could trace a ledger discrepancy from browser form to SQL query in minutes and kept ongoing maintenance lightweight without running message brokers or container clusters. At 10x order volume or multi-entity, multi-currency scale, I would move Graph uploads and report exports onto a persistent job queue, move invoice-row <code>SELECT ... FOR UPDATE</code> locking onto a dedicated sequence table, and migrate analytical reporting to partitioned PostgreSQL views.
       </p>
-    </article>
+      </article>
+    </main>
 
     <footer>
       <div class="foot-links">

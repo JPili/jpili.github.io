@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Real-Time Python Audio &amp; Screen Streaming Client | Engineering Note | Joshua Pili</title>
-  <meta name="description" content="Engineering note on building a Python 3 real-time audio and screen streaming client on the Gemini Live API: PipeWire PCM capture, bounded asyncio queues, RMS hybrid VAD with session resumption, thumbnail frame diffing, dual-model failover, and deterministic Pytest coverage." />
+  <meta name="description" content="Engineering note on building a Python 3 real-time audio and screen streaming client on the Gemini Live API: PipeWire PCM capture, bounded asyncio queues, RMS hybrid VAD with session resumption, thumbnail frame diffing, dual-model failover, and 13 deterministic Pytest modules." />
   <link rel="canonical" href="https://jpili.github.io/notes/python-realtime-streaming.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="article" />
@@ -19,6 +19,26 @@
   <meta name="twitter:title" content="Real-Time Python Audio &amp; Screen Streaming Client | Engineering Note | Joshua Pili" />
   <meta name="twitter:description" content="Bounded asyncio audio queues, RMS hybrid VAD with Gemini Live session resumption, frame diff gating, and dual-model failover in Python 3." />
   <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Real-Time Python Audio & Screen Streaming Client",
+    "description": "Engineering note on building a Python 3 real-time audio and screen streaming client on the Gemini Live API: PipeWire PCM capture, bounded asyncio queues, RMS hybrid VAD with session resumption, thumbnail frame diffing, dual-model failover, and 13 Pytest modules.",
+    "url": "https://jpili.github.io/notes/python-realtime-streaming.html",
+    "mainEntityOfPage": "https://jpili.github.io/notes/python-realtime-streaming.html",
+    "image": "https://jpili.github.io/demos/og-portfolio.png?v=20261214",
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-14",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Joshua Pili",
+      "url": "https://jpili.github.io/"
+    },
+    "keywords": ["Python 3", "asyncio", "httpx", "Gemini Live API", "PipeWire", "VAD", "Pytest"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -63,11 +83,43 @@
       text-decoration-thickness: 1.5px;
     }
     a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:not(.skip-link) {
+      border-radius: 4px;
+    }
     a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-      border-radius: 4px;
     }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      clip-path: none;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    main:focus { outline: none; }
 
     .wrap {
       max-width: 780px;
@@ -155,6 +207,7 @@
       background: var(--surface-tint);
       border: 1px solid var(--border);
       color: var(--ink);
+      overflow-wrap: anywhere;
     }
 
     pre {
@@ -174,6 +227,7 @@
       border: none;
       background: transparent;
       font-size: inherit;
+      overflow-wrap: normal;
     }
 
     footer {
@@ -194,31 +248,42 @@
       font-weight: 600;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 47.5em) {
       .wrap { padding: 20px 14px 48px; }
       .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
+      .nav-link, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer .foot-links { gap: 4px 16px; }
+    }
+
+    @media (pointer: coarse) {
+      .nav-link, footer a { min-height: 44px; display: inline-flex; align-items: center; }
     }
 
     @media print {
+      @page { margin: 0.55in; }
       body { background: #ffffff; }
       .wrap { max-width: 100%; padding: 0; }
-      .top-nav, footer { display: none; }
+      .skip-link, .top-nav, footer { display: none !important; }
       .article-sheet { border: none; box-shadow: none; padding: 0; }
+      h1, h2 { break-after: avoid; page-break-after: avoid; }
+      pre { break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
       a { color: var(--ink); }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="wrap">
     <nav class="top-nav" aria-label="Note navigation">
       <a class="nav-link" href="../">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         <span>Back to Portfolio</span>
       </a>
-      <a class="nav-link" href="../resume.html#experience">Resume</a>
+      <a class="nav-link" href="../resume.html">Resume</a>
     </nav>
 
-    <article class="article-sheet">
+    <main id="main-content" tabindex="-1">
+      <article class="article-sheet">
       <header class="note-head">
         <h1>Real-Time Python Audio &amp; Screen Streaming Client</h1>
         <p class="note-meta">
@@ -277,7 +342,8 @@ while self.running:
       <p>
         This design fits a single-user Linux desktop environment using PipeWire and X11. Supporting browser clients or multi-tenant server ingestion would require moving capture to a browser media transport, adding server-side speaker diarization, and replacing local JSONL transcripts with durable centralized storage and metrics.
       </p>
-    </article>
+      </article>
+    </main>
 
     <footer>
       <div class="foot-links">

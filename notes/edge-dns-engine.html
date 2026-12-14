@@ -4,21 +4,41 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Edge DNS &amp; Email Auth Diagnostics Engine | Engineering Note | Joshua Pili</title>
-  <meta name="description" content="Engineering note on building a wave-batched recursive DNS-over-HTTPS diagnostics worker on Cloudflare Workers: RFC 7208 SPF tree evaluation, MTA-STS host isolation, Cache API rate limiting, multi-layer bot filtering, and 3-tier Playwright CI/CD." />
+  <meta name="description" content="Engineering note on building a wave-batched recursive DNS-over-HTTPS diagnostics worker on Cloudflare Workers: RFC 7208 SPF tree evaluation, MTA-STS host isolation, Cache API rate limiting, multi-layer bot filtering, and 3-tier Playwright CI/CD (94/94 tests)." />
   <link rel="canonical" href="https://jpili.github.io/notes/edge-dns-engine.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jpili.github.io/notes/edge-dns-engine.html" />
   <meta property="og:title" content="Edge DNS &amp; Email Auth Diagnostics Engine | Engineering Note | Joshua Pili" />
-  <meta property="og:description" content="Wave-batched recursive DNS-over-HTTPS diagnostics worker on Cloudflare Workers: RFC 7208 SPF tree evaluation, MTA-STS host isolation, Cache API rate limiting, multi-layer bot filtering, and 3-tier Playwright CI/CD." />
+  <meta property="og:description" content="Wave-batched recursive DNS-over-HTTPS diagnostics worker on Cloudflare Workers: RFC 7208 SPF tree evaluation, MTA-STS host isolation, Cache API rate limiting, multi-layer bot filtering, and 3-tier Playwright CI/CD (94/94 tests)." />
   <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Edge DNS and Email Authentication Diagnostics Engine engineering note by Joshua Pili" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Edge DNS &amp; Email Auth Diagnostics Engine | Engineering Note | Joshua Pili" />
-  <meta name="twitter:description" content="Wave-batched recursive DoH diagnostics worker on Cloudflare Workers with RFC 7208 SPF evaluation, MTA-STS host isolation, and Playwright CI/CD." />
+  <meta name="twitter:description" content="Wave-batched recursive DoH diagnostics worker on Cloudflare Workers with RFC 7208 SPF evaluation, MTA-STS host isolation, and Playwright CI/CD (94/94 tests)." />
   <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Edge DNS & Email Authentication Diagnostics Engine",
+    "description": "Engineering note on building a wave-batched recursive DNS-over-HTTPS diagnostics worker on Cloudflare Workers: RFC 7208 SPF tree evaluation, MTA-STS host isolation, Cache API rate limiting, multi-layer bot filtering, and 3-tier Playwright CI/CD (94/94 tests).",
+    "url": "https://jpili.github.io/notes/edge-dns-engine.html",
+    "mainEntityOfPage": "https://jpili.github.io/notes/edge-dns-engine.html",
+    "image": "https://jpili.github.io/demos/og-portfolio.png?v=20261214",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-14",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Joshua Pili",
+      "url": "https://jpili.github.io/"
+    },
+    "keywords": ["Cloudflare Workers", "JavaScript", "DNS-over-HTTPS", "SPF", "DMARC", "MTA-STS", "Cache API", "GitHub Actions", "Playwright"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -63,11 +83,43 @@
       text-decoration-thickness: 1.5px;
     }
     a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:not(.skip-link) {
+      border-radius: 4px;
+    }
     a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-      border-radius: 4px;
     }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      clip-path: none;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    main:focus { outline: none; }
 
     .wrap {
       max-width: 780px;
@@ -155,6 +207,7 @@
       background: var(--surface-tint);
       border: 1px solid var(--border);
       color: var(--ink);
+      overflow-wrap: anywhere;
     }
 
     pre {
@@ -174,6 +227,7 @@
       border: none;
       background: transparent;
       font-size: inherit;
+      overflow-wrap: normal;
     }
 
     footer {
@@ -194,35 +248,46 @@
       font-weight: 600;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 47.5em) {
       .wrap { padding: 20px 14px 48px; }
       .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
+      .nav-link, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer .foot-links { gap: 4px 16px; }
+    }
+
+    @media (pointer: coarse) {
+      .nav-link, footer a { min-height: 44px; display: inline-flex; align-items: center; }
     }
 
     @media print {
+      @page { margin: 0.55in; }
       body { background: #ffffff; }
       .wrap { max-width: 100%; padding: 0; }
-      .top-nav, footer { display: none; }
+      .skip-link, .top-nav, footer { display: none !important; }
       .article-sheet { border: none; box-shadow: none; padding: 0; }
+      h1, h2 { break-after: avoid; page-break-after: avoid; }
+      pre { break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
       a { color: var(--ink); }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="wrap">
     <nav class="top-nav" aria-label="Note navigation">
       <a class="nav-link" href="../">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         <span>Back to Portfolio</span>
       </a>
-      <a class="nav-link" href="../resume.html#edge-qa">Resume</a>
+      <a class="nav-link" href="../resume.html">Resume</a>
     </nav>
 
-    <article class="article-sheet">
+    <main id="main-content" tabindex="-1">
+      <article class="article-sheet">
       <header class="note-head">
         <h1>Edge DNS &amp; Email Authentication Diagnostics Engine</h1>
         <p class="note-meta">
-          Cloudflare Workers · Nov 2026 - Present · JavaScript, DNS-over-HTTPS, Cache API, GitHub Actions, Playwright
+          Cloudflare Workers · Nov 2026 - Present · JavaScript, DNS-over-HTTPS, Cache API, GitHub Actions, Playwright (94/94 tests)
         </p>
       </header>
 
@@ -256,14 +321,15 @@ for (let d = 2; d &lt;= 5 &amp;&amp; frontier.length &amp;&amp; used &lt; maxSpf
 
       <h2>Staging, Preview, and Prod Gates</h2>
       <p>
-        GitHub Actions runs automated unit, integration, and Playwright headless Chromium E2E suites before touching Cloudflare. Pushes to staging update an isolated staging worker, pull requests upload non-live <code>wrangler versions upload</code> preview URLs, and production deploys only after all checks pass, followed by live health and MTA-STS verification.
+        GitHub Actions runs automated unit, integration, and Playwright headless Chromium E2E suites (94/94 tests) before touching Cloudflare. Pushes to staging update an isolated staging worker, pull requests upload non-live <code>wrangler versions upload</code> preview URLs, and production deploys only after all checks pass, followed by live health and MTA-STS verification.
       </p>
 
       <h2>Where Workers Stop Fitting</h2>
       <p>
         Stateless Workers keep latency tight and operational overhead near zero, with two known limits. Bounding SPF traversal to 12 DoH queries protects Worker subrequest budgets by truncating extreme chains (which already exceed RFC 7208's 10-lookup cap). Likewise, <code>caches.default</code> rate limiting is regional per edge PoP rather than globally strict; under sustained multi-tenant abuse, I would move counters to Durable Objects or Cloudflare's native Rate Limiting binding and persist historical DNS diffs in D1 or PostgreSQL for regression alerts.
       </p>
-    </article>
+      </article>
+    </main>
 
     <footer>
       <div class="foot-links">

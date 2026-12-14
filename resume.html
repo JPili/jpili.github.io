@@ -31,6 +31,7 @@
       --muted: #414c47;
       --border: #dfdcd3;
       --border-strong: #c4c0b4;
+      --border-control: #878378;
       --accent: #0f5132;
       --accent-hover: #0a3b24;
       --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -64,11 +65,43 @@
       text-decoration-thickness: 1.5px;
     }
     a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:not(.btn):not(.skip-link) {
+      border-radius: 4px;
+    }
     a:focus-visible, button:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-      border-radius: 4px;
     }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      clip-path: none;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    main:focus { outline: none; }
 
     .wrap {
       max-width: 840px;
@@ -115,7 +148,7 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-control);
       background: var(--surface);
       color: var(--ink);
       transition: border-color 150ms var(--ease), background 150ms var(--ease), transform 120ms var(--ease);
@@ -400,7 +433,7 @@
       }
     }
 
-    @media screen and (max-width: 680px) {
+    @media screen and (max-width: 47.5em) {
       .wrap { padding: 20px 14px 44px; }
       .sheet { padding: 24px 20px 26px; border-radius: 12px; }
       .back-link { min-height: 44px; }
@@ -413,13 +446,20 @@
       .role-head { flex-wrap: wrap; }
       .sep-list,
       .note-sep-row:not(.sep-dots) { --sep-gap: 15px; }
+      .contact-row a,
+      .links-row a { min-height: 44px; display: inline-flex; align-items: center; }
+      .contact-row,
+      .links-row { row-gap: 0; }
+      footer a { min-height: 44px; display: inline-flex; align-items: center; }
+    }
+
+    @media screen and (pointer: coarse) {
+      .back-link, .nav-actions .btn, footer a { min-height: 44px; display: inline-flex; align-items: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
+      .btn { transition: none; }
+      .btn:hover, .btn:active { transform: none; }
     }
 
     @media print {
@@ -444,7 +484,7 @@
         font-feature-settings: "liga" 0, "clig" 0;
       }
       .wrap { max-width: 100%; padding: 0; margin: 0; }
-      .top-nav, footer { display: none !important; }
+      .skip-link, .top-nav, footer { display: none !important; }
       .sheet {
         border: none;
         box-shadow: none;
@@ -575,6 +615,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="wrap">
     <nav class="top-nav" aria-label="Resume navigation and actions">
       <a class="back-link" href="./">
@@ -593,7 +634,7 @@
       </div>
     </nav>
 
-    <main class="sheet">
+    <main id="main-content" class="sheet" tabindex="-1">
       <header class="resume-head">
         <h1>Joshua Pili</h1>
         <p class="headline">Full-Stack &amp; Systems Engineer <span class="sep" aria-hidden="true">·</span> <span class="headline-stack">Applied AI Guardrails, Python 3, Node.js, PHP 8.3, SQL &amp; Cloudflare Workers</span></p>
@@ -610,9 +651,9 @@
         <p class="links-row sep-list">
           <a href="https://jpili.github.io/" target="_blank" rel="noopener noreferrer">jpili.github.io</a>
           <span class="sep" aria-hidden="true">|</span>
-          <a href="https://github.com/JPili" target="_blank" rel="noopener noreferrer">github.com/JPili</a>
+          <a href="https://github.com/JPili" target="_blank" rel="me noopener noreferrer">github.com/JPili</a>
           <span class="sep" aria-hidden="true">|</span>
-          <a href="https://www.linkedin.com/in/joshua-pili" target="_blank" rel="noopener noreferrer">linkedin.com/in/joshua-pili</a>
+          <a href="https://www.linkedin.com/in/joshua-pili" target="_blank" rel="me noopener noreferrer">linkedin.com/in/joshua-pili</a>
           <span class="sep" aria-hidden="true">|</span>
           <a href="https://jpili.github.io/#sec-production" target="_blank" rel="noopener noreferrer">Engineering Notes</a>
         </p>
