@@ -26,16 +26,17 @@ Source repository for **[jpili.github.io][portfolio]**, a zero-build static port
 
 Workers sandboxes run on synthetic fixtures; the Python ledger is clean-room stdlib code.
 
-- **[JPili/ecom-agent-orchestrator][repo-orch]** ([Live Sandbox][demo-orch]) - Cloudflare Workers multi-store AI supervisor sandbox (synthetic fixtures, single-use `HMAC-SHA256` write approvals, 24/24 smoke checks).
-- **[JPili/idempotent-webhook-ledger][repo-wh]** ([Engineering Note][note-wh]) - Clean-room Python 3 stdlib payment webhook and integer-cent ledger engine (15/15 CI tests, Python 3.10-3.13).
+- **[JPili/ecom-agent-orchestrator][repo-orch]** ([Live Sandbox][demo-orch]) - Cloudflare Workers multi-store AI supervisor sandbox (synthetic fixtures, single-use `HMAC-SHA256` write approvals, 35/35 smoke checks).
+- **[JPili/idempotent-webhook-ledger][repo-wh]** ([Engineering Note][note-wh]) - Clean-room Python 3 stdlib payment webhook and integer-cent ledger engine (24/24 CI tests, Python 3.10-3.13).
 - **[JPili/ai-lead-ops-agent][repo-lead]** ([Live Demo][demo-lead]) - Cloudflare Workers multi-channel lead qualification agent with pre-LLM TCPA and prompt-injection gates (9/9 tests).
 - **[JPili/ecom-ai-triage-agent][repo-triage]** ([Live Demo][demo-triage]) - Cloudflare Workers e-commerce support triage desk with anti-leakage retrieval and structured webhook output (11/11 test groups).
 
 ## Open-Source Contributions
 
-- **Merged:** [tensorpass/aiconnect#7][pr-aiconnect] - PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix (`plain_text()`), verified with 12 PHP unit tests.
+- **Merged:**
+  - [tensorpass/aiconnect#7][pr-aiconnect] - PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix (`plain_text()`), verified with 12 PHP unit tests.
+  - [taskdeskdev/taskdesk#3158][pr-taskdesk] (co-authored from [#2530][pr-taskdesk-orig]) - Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (`kit/lib/inboxsync.mjs`).
 - **Open (under review):**
-  - [taskdeskdev/taskdesk#2530][pr-taskdesk] - Node.js Gmail RFC 2047 address-header parsing and display-name quoting for commas in encoded sender names (`kit/lib/inboxsync.mjs`).
   - [open-finance-ai/financy#55][pr-financy] - Optional `idempotencyKey` support and header validation on local MCP draft tools.
   - [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] - Optional `Idempotency-Key` header support on `POST /tools/batch`.
 
@@ -71,6 +72,7 @@ Workers sandboxes run on synthetic fixtures; the Python ledger is clean-room std
 [demo-triage]: https://ecom-ai-triage-demo.statutorytelemetry.workers.dev
 
 [pr-aiconnect]: https://github.com/tensorpass/aiconnect/pull/7
-[pr-taskdesk]: https://github.com/taskdeskdev/taskdesk/pull/2530
+[pr-taskdesk]: https://github.com/taskdeskdev/taskdesk/pull/3158
+[pr-taskdesk-orig]: https://github.com/taskdeskdev/taskdesk/pull/2530
 [pr-financy]: https://github.com/open-finance-ai/financy/pull/55
 [pr-crawl4ai]: https://github.com/crawl4ai-cloud/crawl4ai-sdk/pull/13

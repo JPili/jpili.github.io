@@ -11,14 +11,14 @@
   <meta property="og:title" content="Joshua Pili | Full-Stack &amp; Systems Engineer" />
   <meta property="og:description" content="Full-Time Remote, Salaried EOR &amp; B2B. Applied AI guardrails, idempotent Python webhook backends, 17-module B2B Order-to-Cash ERP (1,350+ commits), and edge diagnostics (94/94 CI tests). APAC, EU CET, UK GMT &amp; US EST overlap." />
   <meta property="og:url" content="https://jpili.github.io/" />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214c" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Joshua Pili Full-Stack and Systems Engineer portfolio and engineering notes" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Joshua Pili | Full-Stack &amp; Systems Engineer" />
   <meta name="twitter:description" content="Full-Time Remote, Salaried EOR &amp; B2B. Applied AI guardrails, idempotent Python webhooks, 17-module B2B ERP, edge diagnostics (94/94 CI tests), and OSS." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214" />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214c" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@
       "jobTitle": "Full-Stack & Systems Engineer",
       "url": "https://jpili.github.io/",
       "email": "mailto:joshua@statutorytelemetry.com",
-      "image": "https://jpili.github.io/demos/og-portfolio.png?v=20261214",
+      "image": "https://jpili.github.io/demos/og-portfolio.png?v=20261214c",
       "sameAs": [
         "https://github.com/JPili",
         "https://www.linkedin.com/in/joshua-pili"
@@ -441,6 +441,15 @@
     .oss-summary {
       min-width: 0;
     }
+    .oss-summary a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+    .oss-summary a:hover {
+      color: var(--accent-hover);
+    }
 
     .entry-links {
       display: flex;
@@ -611,11 +620,11 @@
           <article class="entry">
             <div class="entry-body">
               <a class="preview-frame" href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Store E-Commerce AI Supervisor sandbox">
-                <img src="./demos/og-ecom-orchestrator.png?v=20261214" alt="Multi-Store E-Commerce AI Supervisor sandbox showing post-LLM tool allowlists, single-use HMAC-SHA256 human write approvals, 403 tamper and 409 replay blocks, and HTTP 429 retry recovery" width="1200" height="630" decoding="async" />
+                <img src="./demos/og-ecom-orchestrator.png?v=20261214c" alt="Multi-Store E-Commerce AI Supervisor sandbox showing post-LLM tool allowlists, single-use HMAC-SHA256 human write approvals, 403 tamper and 409 replay blocks, and HTTP 429 retry recovery" width="1200" height="630" decoding="async" />
               </a>
               <div class="entry-head">
                 <h3>Multi-Store E-Commerce AI Supervisor</h3>
-                <span class="entry-scope">Live sandbox · 24/24 smoke checks</span>
+                <span class="entry-scope">Live sandbox · 35/35 smoke checks</span>
               </div>
               <p>
                 Cloudflare Workers supervisor on synthetic store fixtures showing fail-closed read/write orchestration. Read checks run directly, state-mutating writes pause for single-use HMAC-SHA256 approvals, HTTP 429 faults retry with backoff, and custom specialists stay clamped by server policy.
@@ -639,11 +648,11 @@
           <article class="entry">
             <div class="entry-body">
               <a class="preview-frame" href="./notes/idempotent-webhooks.html" aria-label="Read Idempotent Payment Webhook and Integer-Cent Ledger engineering note">
-                <img src="./demos/og-webhook-ledger.png?v=20261214" alt="Idempotent Payment Webhook and Integer-Cent Ledger architecture showing raw-body HMAC-SHA256 verification, SQLite UNIQUE event deduplication, integer-cent parity checks, and outbound timeout reconciliation" width="1200" height="630" decoding="async" />
+                <img src="./demos/og-webhook-ledger.png?v=20261214c" alt="Idempotent Payment Webhook and Integer-Cent Ledger architecture showing raw-body HMAC-SHA256 verification, SQLite UNIQUE event deduplication, integer-cent parity checks, and outbound timeout reconciliation" width="1200" height="630" decoding="async" />
               </a>
               <div class="entry-head">
                 <h3>Idempotent Payment Webhook &amp; Integer-Cent Ledger</h3>
-                <span class="entry-scope">Clean-room Python · 15/15 CI tests</span>
+                <span class="entry-scope">Clean-room Python · 24/24 CI tests</span>
               </div>
               <p>
                 Dependency-free Python 3 reference implementing raw-body <code>HMAC-SHA256</code> with optional timestamp replay windows, strict UTF-8/JSON/<code>bool</code>-as-<code>int</code> validation, transactional <code>UNIQUE(event_id)</code> deduplication, settled/staged/dead-letter routing, timeout reconciliation, and context-manager cleanup across Python 3.10-3.13 CI.
@@ -724,7 +733,7 @@
             <div class="entry-body">
               <div class="entry-head">
                 <h3 id="oss-heading">Open-Source Contributions</h3>
-                <span class="entry-scope">1 merged · 3 open under review</span>
+                <span class="entry-scope">2 merged · 2 open under review</span>
               </div>
               <ul class="oss-list">
                 <li class="oss-item">
@@ -735,10 +744,10 @@
                   </div>
                 </li>
                 <li class="oss-item">
-                  <span class="pr-badge open">Open</span>
+                  <span class="pr-badge merged">Merged</span>
                   <div class="oss-detail">
-                    <a class="pr-link" href="https://github.com/taskdeskdev/taskdesk/pull/2530" target="_blank" rel="noopener noreferrer">taskdeskdev/taskdesk#2530</a>
-                    <span class="oss-summary">Node.js Gmail RFC 2047 address-header parsing and display-name quoting for commas in encoded sender names (<code>kit/lib/inboxsync.mjs</code>).</span>
+                    <a class="pr-link" href="https://github.com/taskdeskdev/taskdesk/pull/3158" target="_blank" rel="noopener noreferrer">taskdeskdev/taskdesk#3158</a>
+                    <span class="oss-summary">Co-authored from <a href="https://github.com/taskdeskdev/taskdesk/pull/2530" target="_blank" rel="noopener noreferrer">#2530</a>: Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (<code>kit/lib/inboxsync.mjs</code>).</span>
                   </div>
                 </li>
                 <li class="oss-item">
