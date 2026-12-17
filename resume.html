@@ -703,12 +703,12 @@
             <li>
               <strong>VeriLedger Cryptographic Ledger</strong>
               (<span class="proof-links"><a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Live</a> | <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
-              Built Rust static-musl (sub-25 MB distroless) checked i64 double-entry ledger and SHA-256 Merkle chain over Axum REST, Tonic HTTP/2 gRPC, PostgreSQL 16, and Kafka/Redpanda outbox; validates Peppol BIS 3.0 / EU ViDA / JP-PINT XML with 10k-case Proptest (27.9 us append, 7.53 ms 1k-chain verify, 459.9 req/s, 12.3 ms p50, 11.2-20.3 MB RSS; 3/3 CI).
+              Built Rust static-musl (sub-25 MB distroless) checked i64 double-entry ledger and SHA-256 Merkle chain (10k-case Proptest) over Axum REST, Tonic HTTP/2 gRPC, PostgreSQL 16, and Kafka/Redpanda outbox, plus Peppol BIS 3.0 / EU ViDA / JP-PINT XML validation (27.9 us append, 7.53 ms 1k-chain verify, 459.9 req/s, 12.3 ms p50, 11.2-20.3 MB RSS; 3/3 CI).
             </li>
             <li>
               <strong>ActGuard Infra &amp; Chaos Suite</strong>
               (<span class="proof-links"><a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Live</a> | <a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
-              Shipped Python 3.12 FastAPI / Pydantic v2 chaos engine (Pytest), consolidated Docker container (3-process, 512 MB RAM / 0.1 vCPU soak), Helm v3 chart (PDB, HPA, default-deny NetworkPolicy) with 3-node kind pod-kill chaos CI, dual-cloud OpenTofu / Terraform IaC (zero-idle GCP Cloud Run + AWS, mock-tested via tofu test, tflint, checkov), k6 load scripts, and Next.js W3C Trace Waterfall UI (8/8 CI).
+              Shipped Python 3.12 FastAPI / Pydantic v2 chaos engine (Pytest), multi-target Docker build (3-process 512 MB Render image &amp; 512 MB / 0.1 vCPU CI soak), Helm v3 chart (PDB, HPA, default-deny NetworkPolicy) with 3-node kind pod-kill chaos CI, dual-cloud OpenTofu / Terraform IaC (zero-idle GCP Cloud Run + AWS, mock-tested via tofu test, tflint, checkov), k6 load scripts, and Next.js W3C Trace Waterfall UI (8/8 CI).
             </li>
             <li id="edge-qa">
               <strong>Merged Upstream OSS &amp; Edge</strong>
