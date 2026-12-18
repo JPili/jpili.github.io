@@ -119,6 +119,11 @@
       color: #ffffff;
       text-decoration: none;
     }
+    .skip-link:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      text-decoration: none;
+    }
     main:focus { outline: none; }
 
     .wrap {
@@ -263,14 +268,14 @@
       font-weight: 600;
     }
 
-    @media (max-width: 47.5em) {
+    @media screen and (max-width: 47.5em) {
       .wrap { padding: 20px 14px 48px; }
       .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
       .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
       footer .foot-links { gap: 4px 16px; }
     }
 
-    @media (pointer: coarse) {
+    @media screen and (pointer: coarse) {
       .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
     }
 
@@ -361,8 +366,8 @@ if cur.rowcount == 0:
     <footer>
       <div class="foot-links">
         <a href="../">Portfolio</a>
-        <a href="./distributed-systems-suite.html">Prev: Distributed Systems Suite</a>
-        <a href="./b2b-erp.html">Next: B2B Order-to-Cash ERP</a>
+        <a href="./distributed-systems-suite.html">Prev: AI Governance &amp; Audit Suite</a>
+        <a href="./python-realtime-streaming.html">Next: Python Real-Time Streaming</a>
         <a href="../resume.html">Resume</a>
       </div>
       <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>

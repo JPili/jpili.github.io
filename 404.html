@@ -210,20 +210,35 @@
     }
     footer a:hover { color: var(--accent); text-decoration: underline; }
 
-    @media (max-width: 47.5em) {
+    @media screen and (max-width: 47.5em) {
       .wrap { padding: 28px 16px 48px; }
       .card { padding: 24px 20px 28px; border-radius: 12px; }
       .actions .btn { flex: 1 1 auto; min-height: 44px; }
       .quick-links a, footer a { min-height: 44px; }
     }
 
-    @media (pointer: coarse) {
+    @media screen and (pointer: coarse) {
       .actions .btn, .quick-links a, footer a { min-height: 44px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .btn { transition: none; }
       .btn:hover, .btn:active { transform: none; }
+    }
+
+    @media print {
+      @page { margin: 0.5in; }
+      body { background: #ffffff; font-size: 13px; line-height: 1.45; }
+      .wrap { max-width: 100%; padding: 0; }
+      .skip-link, .actions { display: none !important; }
+      .card { border: none; box-shadow: none; padding: 0; border-radius: 0; }
+      h1 { font-size: 1.7rem; margin-bottom: 8px; break-after: avoid; page-break-after: avoid; }
+      p { margin-bottom: 14px; font-size: 0.9rem; max-width: none; }
+      h2 { font-size: 1rem; padding-top: 12px; margin-bottom: 6px; break-after: avoid; page-break-after: avoid; }
+      .quick-links + h2 { margin-top: 12px; }
+      .quick-links { gap: 2px; break-inside: avoid; page-break-inside: avoid; }
+      .quick-links a, footer a { min-height: auto; padding: 2px 0; font-size: 0.86rem; color: var(--ink); }
+      footer { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.82rem; break-inside: avoid; }
     }
   </style>
 </head>
@@ -243,24 +258,27 @@
 
       <h2>Canonical Engineering Notes &amp; Mirror</h2>
       <ul class="quick-links">
-        <li><a href="/notes/distributed-systems-suite.html">Fail-Closed Distributed Systems Suite (ActGuard, VeriLedger &amp; Chaos IaC)</a></li>
         <li><a href="/notes/b2b-erp.html">B2B Order-to-Cash &amp; Invoicing ERP (Engineering Note)</a></li>
         <li><a href="/demos/ledgercore-erp-anonymized.html">B2B Order-to-Cash ERP (Anonymized 6-Module UI Mirror)</a></li>
+        <li><a href="/notes/distributed-systems-suite.html">Fail-Closed AI Governance, Audit Ledger &amp; Verification Suite (ActGuard, VeriLedger &amp; Trace CI)</a></li>
         <li><a href="/notes/idempotent-webhooks.html">Idempotent Payment Webhooks &amp; Integer-Cent Ledgers</a></li>
         <li><a href="/notes/python-realtime-streaming.html">Real-Time Python Audio &amp; Screen Streaming Client</a></li>
         <li><a href="/notes/edge-dns-engine.html">Edge DNS &amp; Email Authentication Diagnostics Engine</a></li>
       </ul>
 
-      <h2>Live Distributed Systems Consoles</h2>
+      <h2>Live AI Sandboxes &amp; Verification Consoles</h2>
       <ul class="quick-links">
         <li><a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">ActGuard - AI Action Control Plane Console</a></li>
-        <li><a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">VeriLedger - Cryptographic Merkle Audit Console</a></li>
-        <li><a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">ActGuard Infra &amp; Chaos - W3C Trace Waterfall Console</a></li>
+        <li><a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Multi-Store E-Commerce AI Supervisor Sandbox</a></li>
+        <li><a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Multi-Channel AI Lead-Ops Agent Sandbox</a></li>
+        <li><a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">E-Commerce AI Support &amp; Order Triage Sandbox</a></li>
+        <li><a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">VeriLedger - Tamper-Evident Audit Ledger Console</a></li>
+        <li><a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">ActGuard Verification &amp; Trace Waterfall Console</a></li>
       </ul>
     </main>
 
     <footer>
-      <span>Joshua Pili · Full-Stack, Distributed Systems &amp; Applied AI Engineer</span>
+      <span>Joshua Pili · AI Systems, Solutions &amp; Product Deployment Engineer</span>
       <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
     </footer>
   </div>

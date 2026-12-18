@@ -29,7 +29,7 @@
     "mainEntityOfPage": "https://jpili.github.io/notes/b2b-erp.html",
     "image": "https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261214b",
     "datePublished": "2026-12-09",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-18",
     "inLanguage": "en",
     "author": {
       "@type": "Person",
@@ -116,6 +116,11 @@
       width: auto;
       height: auto;
       overflow: visible;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .skip-link:hover {
+      background: var(--accent-hover);
       color: #ffffff;
       text-decoration: none;
     }
@@ -263,14 +268,14 @@
       font-weight: 600;
     }
 
-    @media (max-width: 47.5em) {
+    @media screen and (max-width: 47.5em) {
       .wrap { padding: 20px 14px 48px; }
       .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
       .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
       footer .foot-links { gap: 4px 16px; }
     }
 
-    @media (pointer: coarse) {
+    @media screen and (pointer: coarse) {
       .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
     }
 
@@ -384,8 +389,7 @@ CREATE TABLE activity_log (
     <footer>
       <div class="foot-links">
         <a href="../">Portfolio</a>
-        <a href="./idempotent-webhooks.html">Prev: Idempotent Webhooks</a>
-        <a href="./python-realtime-streaming.html">Next: Python Real-Time Streaming</a>
+        <a href="./distributed-systems-suite.html">Next: AI Governance &amp; Audit Suite</a>
         <a href="../resume.html">Resume</a>
       </div>
       <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
