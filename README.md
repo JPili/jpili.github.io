@@ -17,11 +17,11 @@ Source repository for **[jpili.github.io][portfolio]**, a zero-build static port
 
 | Document | Focus | Links |
 | :--- | :--- | :--- |
-| **Fail-Closed Distributed Systems Suite** | Cross-repo invariants across `ActGuard` (Go 1.27 / PG16 lease fencing, four-eyes SQL RBAC, MCP guard), `VeriLedger` (static-musl Rust checked `i64` SHA-256 Merkle ledger, Kafka tail-50 re-hydrator), and `ActGuard-Infra-Chaos` (512 MB consolidated image, CI `kind` Helm pod-kill, GCP/AWS OpenTofu) | [Note][note-suite] · [ActGuard][demo-actguard] · [VeriLedger][demo-veriledger] · [Chaos][demo-chaos] |
-| **B2B Order-to-Cash ERP** | 17-module PHP 8.3 / MySQL ERP (Jul 2025 - Nov 2026, 1,350+ commits), row-locked supplier-scoped invoice/receipt serials, order-date 30/60/90-day AR/SOA aging with PDCs, chunked Graph sync, reversible JSON rollbacks, streaming keyset backups | [Note][note-erp] · [UI Mirror][demo-erp] |
-| **Idempotent Payment Webhooks** | Raw-body `HMAC-SHA256`, signed-timestamp replay windows, transactional `UNIQUE(event_id)` dedup, integer-cent checks, timeout recovery | [Note][note-wh] · [Repo][repo-wh] |
-| **Real-Time Python Streaming Client** | Dual-channel 16 kHz PipeWire PCM audio and change-gated screen client on Gemini Live (`Nov 2026 - Present`, `asyncio` queues, RMS hybrid VAD, failover, 13 Pytest modules) | [Note][note-stream] |
-| **Edge DNS & Email Auth Engine** | Wave-batched recursive DoH Cloudflare Worker (`Nov 2026 - Present`, 300s cache) for SPF budgets, MX, DMARC alignment, and MTA-STS across 44 sender platforms with Playwright-gated 3-tier CI (71/71 local + 4/4 live E2E) | [Note][note-dns] |
+| **Fail-Closed Distributed Systems Suite** | `ActGuard` (Go/PG16 lease fencing, four-eyes RBAC, MCP), `VeriLedger` (Rust SHA-256 Merkle ledger, Kafka tail-50), `ActGuard-Infra-Chaos` (512 MB image, `kind` pod-kill, OpenTofu) | [Note][note-suite] · [ActGuard][demo-actguard] · [VeriLedger][demo-veriledger] · [Chaos][demo-chaos] |
+| **B2B Order-to-Cash ERP** | 17-module PHP 8.3 / MySQL ERP (Jul 2025 - Nov 2026, 1,350+ commits): row-locked serials, AR/SOA aging, chunked Graph sync, JSON rollbacks, keyset backups | [Note][note-erp] · [UI Mirror][demo-erp] |
+| **Idempotent Payment Webhooks** | Raw-body `HMAC-SHA256`, replay windows, transactional `UNIQUE(event_id)` dedup, integer-cent checks, timeout recovery | [Note][note-wh] · [Repo][repo-wh] |
+| **Real-Time Python Streaming Client** | Dual-channel 16 kHz PipeWire audio + change-gated screen client on Gemini Live (`Nov 2026 - Present`, `asyncio` queues, RMS VAD, failover, 13 Pytest modules) | [Note][note-stream] |
+| **Edge DNS & Email Auth Engine** | Wave-batched DoH Worker (`Nov 2026 - Present`, 300s cache) for SPF, MX, DMARC, and MTA-STS across 44 platforms (71/71 local + 4/4 live E2E) | [Note][note-dns] |
 
 ## Flagship Public Repositories
 
@@ -30,7 +30,9 @@ Source repository for **[jpili.github.io][portfolio]**, a zero-build static port
 Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers; Kubernetes (`kind` pod-kill), OpenTofu (`tofu test` / `tflint` / `checkov`), and `k6` suites are CI/IaC-verified in GitHub Actions.
 
 - **[JPili/actguard][repo-actguard]** ([Live Console][demo-actguard]) - Go 1.27 / ConnectRPC / PostgreSQL 16 AI action control plane with `ON CONFLICT` idempotency, `SKIP LOCKED` lease fencing, crash quarantine, SQL four-eyes RBAC, TypeScript 5.7 SDK/CLI/GH Action, MCP `tools/call` smuggling guard, raw-body test-mode Stripe `HMAC-SHA256` webhooks (+/-300s replay window), OIDC JWKS, Next.js 15.2 console, Cloudflare Workers / `GlobalGateDO`, pure-HTTP OpenTelemetry, and 50-goroutine PG16 `-race` / Vitest / Playwright tests (5/5 CI).
+
 - **[JPili/veriledger][repo-veriledger]** ([Live Console][demo-veriledger]) - Rust static-musl (non-root distroless) checked `i64` double-entry ledger and SHA-256 Merkle chain (10k-case Proptest) over Axum REST, Tonic 0.14 HTTP/2 gRPC, PostgreSQL 16, and Kafka/Redpanda outbox, plus Peppol BIS 3.0 / EU ViDA / JP-PINT XML validation (Criterion: `27.9 us` append, `7.53 ms` 1k-chain verify; in-memory + mock-Kafka bench: `459.9 req/s`, `12.3 ms` p50, `11.2-20.3 MB` RSS; 3/3 CI).
+
 - **[JPili/actguard-infra-chaos][repo-chaos]** ([Live Console][demo-chaos]) - Python 3.12 FastAPI / Pydantic v2 chaos engine (`Pytest`, pure-HTTP OTLP), multi-target Docker build (3-process `512 MB` Render image and `512 MB` / `0.1` vCPU CI soak), Next.js 15.1.6 W3C Trace Waterfall UI, CI/IaC-verified Helm v3 chart (PDB, HPA, default-deny NetworkPolicy) with 3-node `kind` pod-kill chaos CI, dual-cloud OpenTofu 1.8+ / Terraform (GCP Cloud Run + AWS), and `k6` load scripts (8/8 CI).
 
 ### Edge Sandboxes & Clean-Room Python
