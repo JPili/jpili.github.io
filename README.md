@@ -4,7 +4,7 @@
 
 Source repository for **[jpili.github.io][portfolio]**, a zero-build static portfolio site hosted on GitHub Pages (`.nojekyll` + `index.html`).
 
-**Full-Stack, Distributed Systems & Applied AI Engineer** · Open to **Full-Time Remote, Salaried EOR & B2B** · Manila, Philippines (UTC+8 · EU/EEA & PH citizen).
+**AI Systems, Solutions & Product Deployment Engineer** · Open to **Full-Time Remote, Salaried EOR & B2B** · Manila, Philippines (UTC+8 · EU/EEA & PH citizen).
 
 - **Live Portfolio:** [jpili.github.io][portfolio]
 - **Resume (Web):** [jpili.github.io/resume.html][resume]
@@ -17,7 +17,7 @@ Source repository for **[jpili.github.io][portfolio]**, a zero-build static port
 
 | Document | Focus | Links |
 | :--- | :--- | :--- |
-| **Fail-Closed Distributed Systems Suite** | `ActGuard` (Go/PG16 lease fencing, four-eyes RBAC, MCP), `VeriLedger` (Rust SHA-256 Merkle ledger, Kafka tail-50), `ActGuard-Infra-Chaos` (512 MB image, `kind` pod-kill, OpenTofu) | [Note][note-suite] · [ActGuard][demo-actguard] · [VeriLedger][demo-veriledger] · [Chaos][demo-chaos] |
+| **Fail-Closed AI Governance & Audit Suite** | `ActGuard` (Go/PG16 approvals, lease fencing, four-eyes RBAC, MCP), `VeriLedger` (Rust SHA-256 Merkle ledger, Peppol/ViDA/JP-PINT), `ActGuard-Infra-Chaos` (FastAPI fault harness, W3C Trace Waterfall, CI-verified IaC) | [Note][note-suite] · [ActGuard][demo-actguard] · [VeriLedger][demo-veriledger] · [Chaos][demo-chaos] |
 | **B2B Order-to-Cash ERP** | 17-module PHP 8.3 / MySQL ERP (Jul 2025 - Nov 2026, 1,350+ commits): row-locked serials, AR/SOA aging, chunked Graph sync, JSON rollbacks, keyset backups | [Note][note-erp] · [UI Mirror][demo-erp] |
 | **Idempotent Payment Webhooks** | Raw-body `HMAC-SHA256`, replay windows, transactional `UNIQUE(event_id)` dedup, integer-cent checks, timeout recovery | [Note][note-wh] · [Repo][repo-wh] |
 | **Real-Time Python Streaming Client** | Dual-channel 16 kHz PipeWire audio + change-gated screen client on Gemini Live (`Nov 2026 - Present`, `asyncio` queues, RMS VAD, failover, 13 Pytest modules) | [Note][note-stream] |
@@ -25,7 +25,7 @@ Source repository for **[jpili.github.io][portfolio]**, a zero-build static port
 
 ## Flagship Public Repositories
 
-### Distributed Systems Suite (Live Edge Consoles & CI/IaC)
+### AI Governance, Audit Ledger & Verification Suite (Live Edge Consoles & CI/IaC)
 
 Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers; Kubernetes (`kind` pod-kill), OpenTofu (`tofu test` / `tflint` / `checkov`), and `k6` suites are CI/IaC-verified in GitHub Actions.
 
