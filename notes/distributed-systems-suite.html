@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fail-Closed Distributed Systems Suite (ActGuard, VeriLedger &amp; Chaos IaC) | Engineering Note | Joshua Pili</title>
+  <meta name="description" content="Engineering note on a three-repository fail-closed distributed systems suite in Go 1.27, Rust (musl), TypeScript, and Python 3.12: PostgreSQL 16 lease fencing and four-eyes RBAC (ActGuard), checked i64 SHA-256 Merkle ledger and Kafka outbox (VeriLedger), and 512 MB consolidated topology, Helm v3 kind chaos, and GCP/AWS OpenTofu (ActGuard-Infra-Chaos)." />
+  <link rel="canonical" href="https://jpili.github.io/notes/distributed-systems-suite.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jpili.github.io/notes/distributed-systems-suite.html" />
+  <meta property="og:title" content="Fail-Closed Distributed Systems Suite (ActGuard, VeriLedger &amp; Chaos IaC) | Engineering Note | Joshua Pili" />
+  <meta property="og:description" content="Cross-repo architecture and fail-closed invariants across ActGuard (Go 1.27 / PG16), VeriLedger (static-musl Rust / gRPC / Kafka), and ActGuard-Infra-Chaos (FastAPI / Helm v3 / OpenTofu)." />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-actguard.png?v=20261218" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ActGuard, VeriLedger, and ActGuard-Infra-Chaos distributed systems architecture card showing lease fencing, four-eyes SQL RBAC, and zero-wake edge gate" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fail-Closed Distributed Systems Suite | Engineering Note | Joshua Pili" />
+  <meta name="twitter:description" content="Go 1.27 lease fencing and SQL four-eyes RBAC, Rust checked i64 SHA-256 Merkle ledger (27.9 us Criterion append), and FastAPI/Helm/OpenTofu chaos suite." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-actguard.png?v=20261218" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Fail-Closed Distributed Systems Suite: ActGuard, VeriLedger & Chaos IaC",
+    "description": "Engineering note on a three-repository fail-closed distributed systems suite in Go 1.27, Rust (musl), TypeScript, and Python 3.12 covering PostgreSQL 16 lease fencing, checked i64 Merkle ledgers, Kafka outbox re-hydration, zero-wake Cloudflare Workers edge gates, and CI-verified Helm v3 and OpenTofu.",
+    "url": "https://jpili.github.io/notes/distributed-systems-suite.html",
+    "mainEntityOfPage": "https://jpili.github.io/notes/distributed-systems-suite.html",
+    "image": "https://jpili.github.io/demos/og-actguard.png?v=20261218",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Person",
+      "name": "Joshua Pili",
+      "url": "https://jpili.github.io/"
+    },
+    "keywords": ["Go 1.27", "Rust", "PostgreSQL 16", "ConnectRPC", "Tonic gRPC", "Apache Kafka", "FastAPI", "Helm v3", "OpenTofu", "Cloudflare Workers", "OpenTelemetry", "MCP"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --surface-tint: #f4f2ec;
+      --ink: #131a17;
+      --muted: #4a5550;
+      --border: #dfdcd3;
+      --border-strong: #c4c0b4;
+      --accent: #0f5132;
+      --accent-hover: #0a3b24;
+      --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
+    html {
+      font-size: 16px;
+      scrollbar-color: var(--border-strong) var(--bg);
+      scrollbar-width: thin;
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      caret-color: var(--accent);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:not(.skip-link) {
+      border-radius: 4px;
+    }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      clip-path: none;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    main:focus { outline: none; }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 68px;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .nav-link:hover { color: var(--accent); }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .article-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 38px 40px 42px;
+      box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 8px 24px rgba(19, 26, 23, 0.03);
+    }
+
+    header.note-head {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 3.8vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .note-meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      color: var(--ink);
+      margin: 30px 0 10px;
+      scroll-margin-top: 20px;
+    }
+    h2:first-of-type { margin-top: 0; }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 0.975rem;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    p strong { color: var(--ink); font-weight: 600; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      font-variant-ligatures: none;
+      padding: 0.1em 0.38em;
+      border-radius: 4px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 14px 0 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink);
+      font-variant-ligatures: none;
+    }
+    pre code {
+      padding: 0;
+      border: none;
+      background: transparent;
+      font-size: inherit;
+      overflow-wrap: normal;
+    }
+
+    .table-wrap {
+      margin: 16px 0 20px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table.scope-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      text-align: left;
+    }
+    table.scope-table th,
+    table.scope-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.scope-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.scope-table th {
+      background: var(--surface-tint);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+    table.scope-table td {
+      color: var(--muted);
+    }
+    table.scope-table td strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    pre:focus-visible,
+    .table-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 47.5em) {
+      .wrap { padding: 20px 14px 48px; }
+      .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
+      .note-actions { gap: 0 16px; }
+      .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      footer .foot-links { gap: 4px 16px; }
+    }
+
+    @media (pointer: coarse) {
+      .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+    }
+
+    @media print {
+      @page { margin: 0.45in; }
+      body { background: #ffffff; font-size: 13.5px; line-height: 1.5; }
+      .wrap { max-width: 100%; padding: 0; }
+      .skip-link, .top-nav, footer { display: none !important; }
+      .article-sheet { border: none; box-shadow: none; padding: 0; }
+      header.note-head { padding-bottom: 14px; margin-bottom: 18px; }
+      h1 { font-size: 1.7rem; margin-bottom: 6px; }
+      .note-meta { margin-bottom: 8px; }
+      h2 { font-size: 1.1rem; margin: 18px 0 6px; }
+      p { margin: 0 0 10px; font-size: 0.9rem; max-width: none; }
+      pre { margin: 10px 0 12px; padding: 10px 12px; font-size: 0.78rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .table-wrap { margin: 12px 0 14px; }
+      table.scope-table { font-size: 0.82rem; line-height: 1.4; }
+      table.scope-table th, table.scope-table td { padding: 7px 10px; }
+      h1, h2 { break-after: avoid; page-break-after: avoid; }
+      pre, .table-wrap { break-inside: avoid; }
+      a { color: var(--ink); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="wrap">
+    <nav class="top-nav" aria-label="Note navigation">
+      <a class="nav-link" href="../">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Back to Portfolio</span>
+      </a>
+      <div class="nav-group">
+        <a class="nav-link" href="https://github.com/JPili/actguard" target="_blank" rel="noopener noreferrer">ActGuard Repo</a>
+        <a class="nav-link" href="../resume.html">Resume</a>
+      </div>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article class="article-sheet">
+      <header class="note-head">
+        <h1>Fail-Closed Distributed Systems Suite: ActGuard, VeriLedger &amp; Chaos IaC</h1>
+        <p class="note-meta">
+          Live Edge Consoles &amp; CI/IaC Suite · Go 1.27, Rust (musl), TypeScript 5.7, Python 3.12, PostgreSQL 16, gRPC, Kafka, Helm v3, OpenTofu · 5/5 + 3/3 + 8/8 CI
+        </p>
+        <div class="note-actions">
+          <a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">ActGuard Console</a>
+          <a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">VeriLedger Console</a>
+          <a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Chaos &amp; Trace Console</a>
+          <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">VeriLedger Repo</a>
+          <a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">Chaos IaC Repo</a>
+        </div>
+      </header>
+
+      <h2>Why Three Separate Repositories Share One Failure Boundary</h2>
+      <p>
+        Autonomous tool calls, financial journals, and fault verification fail in different ways, yet they sit on the same request path. Bundling policy enforcement, cryptographic accounting, and chaos testing into one runtime blurs trust boundaries and lets a bug in the evaluator hide a bug in the control plane.
+      </p>
+      <p>
+        This suite splits responsibilities across three public repositories that compose over narrow wire contracts: <strong>ActGuard</strong> (Go 1.27 / ConnectRPC / PostgreSQL 16) gates mutating actions and webhooks; <strong>VeriLedger</strong> (static-musl Rust / Tonic 0.14 HTTP/2 gRPC / Axum / Kafka) records tamper-evident double-entry journals via <code>veriledger.v1</code>; and <strong>ActGuard-Infra-Chaos</strong> (Python 3.12 FastAPI / Helm v3 / OpenTofu) runs exogenous non-LLM chaos presets, consolidates the single-container Render sandbox image, and validates Kubernetes and dual-cloud IaC in CI.
+      </p>
+      <p>
+        Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers, Neon PostgreSQL 16, Render, and Aiven Kafka. Kubernetes 3-node <code>kind</code> pod-kill chaos, dual-cloud OpenTofu modules, and <code>k6</code> load scripts are CI/IaC-verified in GitHub Actions rather than kept idling on paid cloud clusters.
+      </p>
+
+      <h2 id="actguard">ActGuard: Lease Fencing, Four-Eyes SQL RBAC &amp; MCP Smuggling</h2>
+      <p>
+        Blind retry loops corrupt external state whenever a worker crashes after calling a downstream API but before recording completion. In <code>actguard</code>, PostgreSQL 16 owns every state transition so concurrent workers and stale processes fail closed:
+      </p>
+      <pre tabindex="0" role="region" aria-label="ActGuard PostgreSQL four-eyes RBAC constraints and lease-fenced completion query"><code>/* Four-eyes separation enforced in Postgres (migrations/001_init.up.sql) */
+CONSTRAINT chk_four_eyes_rbac
+    CHECK (approver_id IS NULL OR approver_id &lt;&gt; requester_id),
+CONSTRAINT chk_approved_has_approver
+    CHECK (state NOT IN ('APPROVED', 'REJECTED') OR approver_id IS NOT NULL)
+
+/* Optimistic lease fencing on completion (0 rows =&gt; ErrLeaseLost) */
+UPDATE actions
+   SET state = 'COMPLETED', lease_owner = NULL, lease_expires_at = NULL,
+       completed_at = NOW(), updated_at = NOW()
+ WHERE id = $1::uuid
+   AND state = 'IN_FLIGHT'
+   AND lease_owner = $2
+   AND attempt_count = $3;</code></pre>
+      <p>
+        Submissions deduplicate atomically via <code>INSERT ... ON CONFLICT (idempotency_key) DO NOTHING</code>. Workers claim runnable <code>QUEUED</code> or <code>APPROVED</code> rows with <code>SELECT FOR UPDATE SKIP LOCKED</code>, advancing <code>attempt_count</code> and a 30-second lease. Expired <code>IN_FLIGHT</code> leases never auto-retry; a reaper quarantines them into <code>NEEDS_RECONCILIATION</code> until an operator explicitly commits, aborts, or applies the stored <code>rollback_delta</code> JSON.
+      </p>
+      <p>
+        At the ingress boundary, <code>POST /mcp</code> and <code>actguard mcp-proxy</code> normalize tool names, reject zero-width characters, control bytes, combining marks, and path separators with JSON-RPC <code>-32003 POLICY_TOOL_BLOCKED</code>, and pause unapproved write verbs with <code>-32004 APPROVAL_REQUIRED</code>. Webhook ingestion at <code>POST /api/webhooks/stripe</code> verifies raw-body <code>HMAC-SHA256</code> within a +/-300-second window, deduplicates on <code>UNIQUE (provider, event_id)</code> with <code>payload_sha256</code> mismatch detection, and enforces a <code>whsec_test_*</code> startup guard so evaluation builds cannot accept live-mode Stripe secrets. Production auth defaults fail-closed (<code>ACTGUARD_SANDBOX_MODE=false</code>), requiring <code>RS256</code> or <code>ES256</code> OIDC JWKS and constant-time <code>X-Origin-Secret</code> checks across non-<code>/healthz</code> routes. The 5/5 CI pipeline exercises a 50-goroutine PostgreSQL 16 <code>-race</code> concurrency suite, <code>@jpili/actguard</code> SDK/CLI/GitHub Action Vitest tests, Playwright E2E, and Trivy/Gitleaks scans.
+      </p>
+
+      <h2 id="veriledger">VeriLedger: Checked i64 Double-Entry, Merkle Chain &amp; Tail-50 Re-Hydration</h2>
+      <p>
+        Application-only balance checks can be bypassed by direct SQL writes, and naive hash delimiters permit preimage collisions. <code>veriledger</code> enforces conservation at both layers: Rust accumulates per-currency debits and credits strictly via <code>i64::checked_add</code> and <code>checked_sub</code> (zero <code>f64</code> floats), while PostgreSQL <code>DEFERRABLE INITIALLY DEFERRED</code> commit triggers verify <code>line_cnt &gt;= 2</code>, <code>debit_sum = credit_sum</code>, and <code>i64::MAX</code> ceilings alongside <code>BEFORE UPDATE OR DELETE</code> immutability triggers.
+      </p>
+      <pre tabindex="0" role="region" aria-label="VeriLedger length-framed SHA-256 preimage and sequence lock query"><code>// Length-framed injective preimage (src/domain/merkle.rs)
+// prev_hash (64 hex) || be64(seq) || be32(len(json)) || canonical_json
+//                    || be32(len(ts)) || timestamp_utc
+entry_hash = hex_lower(SHA256(framed_bytes))
+
+// Gap-free sequence serialization (src/storage/postgres.rs)
+SELECT head_seq, head_hash FROM ledger_state WHERE id = 1 FOR UPDATE;</code></pre>
+      <p>
+        Every append normalizes nested metadata keys recursively into <code>BTreeMap</code>s before computing <code>canonical_json</code>, writes <code>audit_entries</code>, <code>audit_lines</code>, and <code>veriledger_outbox_events</code> in one ACID transaction, and verifies the chain in <code>O(1)</code> memory using 500-row keyset chunks backed by 10,000-case <code>proptest</code> invariants. A background relay publishes outbox rows to Kafka / Redpanda via pure-Rust <code>rskafka</code> and <code>rustls</code> with 5-byte Karapace framing. Because ephemeral or free-tier Kafka brokers can reset topics to <code>high_watermark == 0</code> while PostgreSQL retains history, a startup and 60-second Tail-50 Re-Hydrator clears stale prior-generation <code>kafka_offset</code> values on older rows and republishes up to the latest 50 committed entries idempotently without touching <code>audit_entries</code> or breaking the Merkle chain.
+      </p>
+      <p>
+        Pure-Rust XML/JSON validators check synthetic Peppol BIS 3.0, EU ViDA, and JP-PINT (zero-decimal <code>JPY</code>, <code>^T[0-9]{13}$</code> issuer ID) invoices before committing balanced journal lines. Measured on the release binary (3/3 CI): Criterion microbenchmarks report <strong>27.9 us</strong> append and <strong>7.53 ms</strong> 1,000-entry chain verification; an 8-worker <code>InMemoryStore</code> + <code>MockKafkaBroker</code> HTTP load run (1,600 requests, 0 failed) measured <strong>459.9 req/s</strong>, <strong>12.3 ms p50</strong>, and <strong>11.2-20.3 MB RSS</strong> inside a static-musl <code>distroless:nonroot</code> image under 25 MB.
+      </p>
+
+      <h2 id="chaos-iac">Zero-Wake Edge Gate, Consolidated 512 MB Image &amp; Exogenous Chaos</h2>
+      <p>
+        Running live evaluation consoles on sleeping origin compute (Render Free) and scale-to-zero PostgreSQL (Neon Free) breaks if passive page views wake compute or duplicate cron triggers drain free-tier budgets. All three edge Workers read Neon directly over HTTPS for <code>GET /api/snapshot</code> with explicit <code>15s</code> fresh TTL / <code>60s</code> stale-while-revalidate caching in <code>caches.default</code> (casting 64-bit SQL IDs and timestamps to <code>::text</code> in <code>actguard</code> and <code>actguard-infra-chaos</code>, and safe-parsing Neon JSON integers in <code>veriledger</code>) and zero origin wakeups. Mutating requests enforce <code>Sec-Fetch-Site</code> / <code>Origin</code>, strict <code>415</code> JSON-only media types, 16 KB body caps, per-IP rate limits (<code>6/60s</code> on <code>actguard</code> and <code>actguard-infra-chaos</code>; <code>30/60s</code> on <code>veriledger</code>), a fail-closed SQLite Durable Object gate (<code>GlobalGateDO</code>: <code>30/60s</code> global cap plus single-flight wake latching on <code>actguard</code> [15s cooldown / 60s active TTL] and <code>actguard-infra-chaos</code>; 500 writes/UTC day quota on <code>veriledger</code>), and a 2,500 ms origin timeout returning <code>202 warming_up</code> while waking Render asynchronously. <code>actguard</code> is the suite's sole owner of the <code>0 */12 * * *</code> Cloudflare Cron for snapshot refresh and Aiven Kafka heartbeat self-heal.
+      </p>
+      <p>
+        To keep the live backend inside one 512 MB container without duplicating services, <code>actguard-infra-chaos</code> ships a multi-target <code>docker/Dockerfile</code>. The default <code>render-consolidated</code> target pulls official GHCR images for <code>/actguard</code> (running as PID 1 with <code>GOMEMLIMIT=140MiB</code> and <code>GOGC=50</code>) and static-musl <code>/veriledger</code> (<code>:50051</code> h2c gRPC / <code>:8081</code> REST), and lazy-spawns a single-worker Python 3.12 FastAPI <code>chaos-engine</code> (pure-HTTP OTLP, zero <code>grpcio</code>, auto-reaped after 5 minutes idle). W3C <code>traceparent</code> headers propagate across all hops into a 5,000-row <code>otel_spans</code> PostgreSQL ring buffer displayed by the static Next.js 15 Trace Waterfall console.
+      </p>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Live runtime versus GitHub Actions CI and IaC verification scope">
+        <table class="scope-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Live Edge / Runtime</th>
+              <th>CI / IaC Verified (GitHub Actions)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ActGuard (5/5 CI)</strong></td>
+              <td>Workers + <code>GlobalGateDO</code>, Neon HTTPS snapshot, Render Go PID 1, test-mode <code>whsec_test_*</code> HMAC</td>
+              <td>50-goroutine PG16 <code>-race</code>, <code>buf</code> lint/breaking, migration up/down/up, Vitest, Playwright E2E, Trivy</td>
+            </tr>
+            <tr>
+              <td><strong>VeriLedger (3/3 CI)</strong></td>
+              <td>Workers edge, static-musl Rust binary (<code>&lt;25 MB</code>), Tonic gRPC + Axum REST, Neon + Aiven Kafka</td>
+              <td>10,000-case Proptest, PG16 trigger &amp; re-hydrator tests, Criterion &amp; in-memory/mock-Kafka bench, cargo-audit</td>
+            </tr>
+            <tr>
+              <td><strong>Chaos &amp; IaC (8/8 CI)</strong></td>
+              <td>Static Next.js W3C Waterfall UI on Workers, lazy FastAPI chaos engine (5 presets, non-LLM oracles)</td>
+              <td><code>--target standalone-ci</code> 512 MB / 0.1 vCPU soak, Helm v3 (PDB/HPA/NetPol) in 3-node <code>kind</code> pod-kill + <code>k6</code>, GCP/AWS OpenTofu (<code>tofu test</code>, <code>tflint</code>, <code>checkov</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Where This Architecture Stops Fitting</h2>
+      <p>
+        Every design choice above trades horizontal write scaling for deterministic single-region correctness and a zero-idle cost floor. Serializing journal sequence numbers on one PostgreSQL <code>ledger_state</code> row and publishing to Kafka partition <code>0</code> prevents sequence gaps and hash forks without consensus protocols, so multi-region active-active writes would require sharded tenant ledgers or distributed consensus.
+      </p>
+      <p>
+        Similarly, sleeping origin compute trades up to 45 seconds of cold-start <code>202 warming_up</code> latency and 15-to-60-second edge snapshot SWR for zero idle spend, while bounded non-blocking OTel span channels (<code>1,024</code> slots in Go, <code>512</code> slots in Rust; dropping new spans on saturation rather than blocking requests), the 5,000-row Postgres ring buffer, and the 50-entry Kafka tail re-hydration cap bound memory and cold-start recovery. Under sustained production traffic, callers would target always-on Go and Rust services directly with OIDC Bearer tokens and <code>X-Origin-Secret</code>, stream telemetry to long-term OTLP storage, and keep dedicated Postgres and multi-partition Kafka clusters warm.
+      </p>
+      </article>
+    </main>
+
+    <footer>
+      <div class="foot-links">
+        <a href="../">Portfolio</a>
+        <a href="./idempotent-webhooks.html">Next: Idempotent Webhooks</a>
+        <a href="../resume.html">Resume</a>
+      </div>
+      <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -11,14 +11,14 @@
   <meta property="og:title" content="Joshua Pili | Full-Stack, Distributed Systems &amp; Applied AI Engineer" />
   <meta property="og:description" content="Go, Rust, TypeScript/Next.js, Python/FastAPI, PostgreSQL 16, gRPC, Kafka, Kubernetes/Helm, OpenTofu, and Cloudflare Workers. Live distributed systems suite, 17-module B2B ERP (1,350+ commits), and merged OSS. APAC, EU CET, UK GMT &amp; US EST overlap." />
   <meta property="og:url" content="https://jpili.github.io/" />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214c" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261218" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Joshua Pili Full-Stack, Distributed Systems, and Applied AI Engineer portfolio and engineering notes" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Joshua Pili | Full-Stack, Distributed Systems &amp; Applied AI Engineer" />
   <meta name="twitter:description" content="Go, Rust, TypeScript, and Python systems engineer: ActGuard AI control plane, VeriLedger Merkle ledger, Helm/OpenTofu chaos suite, 17-module B2B ERP, and merged OSS." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214c" />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261218" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +34,7 @@
       "jobTitle": "Full-Stack, Distributed Systems & Applied AI Engineer",
       "url": "https://jpili.github.io/",
       "email": "mailto:joshua@statutorytelemetry.com",
-      "image": "https://jpili.github.io/demos/og-portfolio.png?v=20261214c",
+      "image": "https://jpili.github.io/demos/og-portfolio.png?v=20261218",
       "sameAs": [
         "https://github.com/JPili",
         "https://www.linkedin.com/in/joshua-pili"
@@ -168,6 +168,7 @@
     code {
       font-family: var(--mono);
       font-size: 0.84em;
+      font-variant-ligatures: none;
       padding: 0.1em 0.38em;
       border-radius: 4px;
       background: var(--surface-tint);
@@ -281,9 +282,17 @@
       margin: 0 0 20px;
       font-size: 0.9375rem;
       color: var(--muted);
-      max-width: 70ch;
+      max-width: 72ch;
       line-height: 1.54;
     }
+    .section-lead a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    .section-lead a:hover { color: var(--accent-hover); }
 
     .grid-two {
       display: grid;
@@ -359,9 +368,23 @@
     .flagship-entry {
       border-color: var(--border-strong);
       background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%);
+      box-shadow: 0 2px 6px rgba(19, 26, 23, 0.05), 0 10px 24px rgba(19, 26, 23, 0.03);
     }
     .flagship-entry:hover {
       border-color: var(--border-control);
+    }
+    .flagship-entry .entry-scope {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--badge-merged-bg);
+      color: var(--badge-merged-ink);
+      border: 1px solid var(--badge-merged-border);
+      white-space: nowrap;
     }
 
     .flagship-metrics {
@@ -408,7 +431,7 @@
 
     .featured-body {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
       gap: 24px;
       align-items: center;
     }
@@ -500,7 +523,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 20px;
+      gap: 6px 16px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
       font-size: 0.875rem;
@@ -583,6 +606,8 @@
     }
 
     @media (max-width: 54em) {
+      .featured-body { grid-template-columns: 1fr; gap: 16px; }
+      .featured-media { order: -1; }
       .oss-item { grid-template-columns: minmax(4.75rem, max-content) minmax(0, 1fr); }
       .oss-detail { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     }
@@ -613,17 +638,25 @@
     }
 
     @media print {
-      @page { margin: 0.5in; }
-      body { background: #ffffff; }
+      @page { margin: 0.45in; }
+      body { background: #ffffff; font-size: 13.5px; line-height: 1.45; }
       .wrap { padding: 0; max-width: 100%; }
-      header { padding-bottom: 16px; margin-bottom: 22px; }
-      section { margin-bottom: 24px; }
-      h1, h2, h3, .section-lead { break-after: avoid; page-break-after: avoid; }
+      header { padding-bottom: 10px; margin-bottom: 14px; }
+      .meta { margin-bottom: 0; }
+      section { margin-bottom: 16px; }
+      .section-lead { margin-bottom: 12px; }
+      h1, h2, h3, .section-lead { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
       .skip-link, .actions { display: none !important; }
-      .entry { padding: 14px 16px; gap: 10px; }
-      .preview-frame { max-height: 165px; }
+      .grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .featured-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+      .featured-media { order: 0; }
+      .stack-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .entry { padding: 11px 13px; gap: 8px; }
+      .entry p { margin-bottom: 8px; font-size: 0.84rem; line-height: 1.44; }
+      .flagship-metrics { margin-bottom: 8px; }
+      .preview-frame { max-height: 145px; margin-bottom: 8px; }
       .preview-frame img { height: 100%; object-fit: contain; background: var(--surface); }
-      .entry, .stack-box, .preview-frame { box-shadow: none; break-inside: avoid; }
+      .entry, .stack-box, .preview-frame, footer { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
       .flagship-entry { background: #ffffff; }
     }
   </style>
@@ -659,28 +692,35 @@
       <section aria-labelledby="sec-public">
         <h2 id="sec-public">Public Code, Live Distributed Systems &amp; OSS</h2>
         <p class="section-lead">
-          Live three-repository distributed systems suite in Go, Rust, TypeScript, and Python running on zero-login edge consoles, plus deployed Cloudflare Workers sandboxes, clean-room Python code, and upstream open-source pull requests.
+          Live three-repository distributed systems suite in Go, Rust, TypeScript, and Python running on zero-login edge consoles (<a href="./notes/distributed-systems-suite.html">read the cross-repo engineering note</a>), plus deployed Cloudflare Workers sandboxes, clean-room Python code, and upstream open-source pull requests.
         </p>
 
         <div class="grid-two">
           <article class="entry full flagship-entry">
-            <div class="entry-body">
-              <div class="entry-head">
-                <h3>ActGuard - AI Action Control Plane</h3>
-                <span class="entry-scope">Live console · 5/5 CI jobs</span>
+            <div class="featured-body">
+              <div class="entry-body">
+                <div class="entry-head">
+                  <h3>ActGuard - AI Action Control Plane</h3>
+                  <span class="entry-scope">Live console · 5/5 CI</span>
+                </div>
+                <p>
+                  Fail-closed Go 1.27 / ConnectRPC / PostgreSQL 16 control plane for agent tool calls and webhooks. Enforces <code>ON CONFLICT</code> idempotency, <code>SKIP LOCKED</code> lease fencing, <code>NEEDS_RECONCILIATION</code> crash quarantine, SQL four-eyes RBAC, MCP smuggling guards, test-mode Stripe HMAC (<code>whsec_test_*</code>, +/-300s), OIDC JWKS, and a zero-wake Workers gate.
+                </p>
+                <ul class="flagship-metrics" aria-label="ActGuard verified proofs">
+                  <li>50-goroutine PG16 -race suite</li>
+                  <li>@jpili/actguard SDK, CLI &amp; GH Action</li>
+                  <li>Next.js 15.2 / React 19 console</li>
+                  <li>Vitest &amp; Playwright E2E</li>
+                </ul>
+                <p class="entry-stack">
+                  <strong>Stack:</strong> Go 1.27.5, ConnectRPC, pgx/v5, PostgreSQL 16 / Neon, TypeScript 5.7, Next.js 15.2, React 19, MCP, OAuth 2.0 / OIDC, Stripe HMAC (test-mode), Kafka, Cloudflare Workers / DO, OpenTelemetry
+                </p>
               </div>
-              <p>
-                Fail-closed Go 1.27 / ConnectRPC / PostgreSQL 16 control plane for autonomous agent tool calls, webhooks, and state-mutating side effects. Enforces <code>ON CONFLICT</code> idempotency, <code>SELECT FOR UPDATE SKIP LOCKED</code> lease fencing, mid-flight crash quarantine (<code>NEEDS_RECONCILIATION</code>), SQL-enforced four-eyes RBAC, MCP <code>tools/call</code> smuggling rejection, raw-body test-mode Stripe <code>HMAC-SHA256</code> verification (+/-300s, <code>whsec_test_*</code> guard), OIDC JWKS, pure-HTTP OpenTelemetry, and a zero-wake Cloudflare Workers + <code>GlobalGateDO</code> edge gate with the suite's sole 12-hour Kafka heartbeat cron.
-              </p>
-              <ul class="flagship-metrics" aria-label="ActGuard verified proofs">
-                <li>50-goroutine PG16 -race suite</li>
-                <li>@jpili/actguard SDK, CLI &amp; GH Action</li>
-                <li>Next.js 15.2 / React 19 console</li>
-                <li>Vitest &amp; Playwright E2E</li>
-              </ul>
-              <p class="entry-stack">
-                <strong>Stack:</strong> Go 1.27.5, ConnectRPC, pgx/v5, PostgreSQL 16 / Neon, TypeScript 5.7, Next.js 15.2, React 19, MCP, OAuth 2.0 / OIDC, Stripe HMAC (test-mode), Kafka, Cloudflare Workers / DO, OpenTelemetry
-              </p>
+              <div class="featured-media">
+                <a class="preview-frame" href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard AI Action Control Plane console">
+                  <img src="./demos/og-actguard.png?v=20261218" alt="ActGuard AI Action Control Plane architecture card showing PostgreSQL 16 lease fencing, four-eyes SQL RBAC, MCP smuggling guard, test-mode Stripe HMAC, and zero-wake Cloudflare Workers edge gate" width="1200" height="630" decoding="async" />
+                </a>
+              </div>
             </div>
             <div class="entry-links">
               <a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
@@ -691,17 +731,24 @@
                 <span>Inspect Source Code</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
+              <a href="./notes/distributed-systems-suite.html">
+                <span>Read Suite Note</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="entry flagship-entry">
             <div class="entry-body">
+              <a class="preview-frame" href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live VeriLedger Cryptographic Merkle Audit Ledger console">
+                <img src="./demos/og-veriledger.png?v=20261218" alt="VeriLedger static-musl Rust cryptographic Merkle audit ledger architecture card showing checked i64 double-entry triggers, length-framed SHA-256 chain, Kafka outbox tail-50 re-hydrator, and measured benchmarks" width="1200" height="630" decoding="async" />
+              </a>
               <div class="entry-head">
                 <h3>VeriLedger - Cryptographic Merkle Audit Ledger</h3>
-                <span class="entry-scope">Live console · 3/3 CI jobs</span>
+                <span class="entry-scope">Live console · 3/3 CI</span>
               </div>
               <p>
-                Static-musl Rust (sub-25 MB distroless) checked <code>i64</code> double-entry ledger and length-framed SHA-256 Merkle chain (10,000-case Proptest invariants) over Axum REST, Tonic 0.14 HTTP/2 gRPC, PostgreSQL 16, and transactional Kafka / Redpanda outbox (<code>rskafka</code>/<code>rustls</code>, Karapace framing, Neon-to-Kafka tail re-hydrator), plus synthetic Peppol BIS 3.0, EU ViDA, and JP-PINT e-invoice validation and pure-HTTP OTLP span capture.
+                Static-musl Rust (sub-25 MB distroless) checked <code>i64</code> double-entry ledger and length-framed SHA-256 Merkle chain (10,000-case Proptest) over Axum REST, Tonic 0.14 HTTP/2 gRPC, PostgreSQL 16, and Kafka / Redpanda outbox (<code>rskafka</code>, Karapace, tail-50 re-hydrator), plus synthetic Peppol BIS 3.0, EU ViDA, and JP-PINT validation.
               </p>
               <ul class="flagship-metrics" aria-label="VeriLedger measured benchmarks">
                 <li>Criterion: 27.9 us append</li>
@@ -715,11 +762,15 @@
             </div>
             <div class="entry-links">
               <a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Live Console</span>
+                <span>Live Console</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Source Code</span>
+                <span>Source Code</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="./notes/distributed-systems-suite.html#veriledger">
+                <span>Suite Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
@@ -727,12 +778,15 @@
 
           <article class="entry flagship-entry">
             <div class="entry-body">
+              <a class="preview-frame" href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard Infra, IaC and Chaos Suite W3C Trace Waterfall console">
+                <img src="./demos/og-actguard-chaos.png?v=20261218" alt="ActGuard Infra, IaC, and Chaos Suite architecture card showing W3C Trace Waterfall spans, consolidated 512 MB Render image, 3-node kind Helm pod-kill CI, and GCP/AWS OpenTofu mock CI" width="1200" height="630" decoding="async" />
+              </a>
               <div class="entry-head">
                 <h3>ActGuard Infra, IaC &amp; Chaos Suite</h3>
-                <span class="entry-scope">Live console · 8/8 CI jobs</span>
+                <span class="entry-scope">Live console · 8/8 CI</span>
               </div>
               <p>
-                Python 3.12 FastAPI / Pydantic v2 exogenous chaos engine (pure-HTTP OTLP, zero <code>grpcio</code>), multi-target Docker build (3-process 512 MB Render image and 512 MB / 0.1 vCPU CI soak), and static Next.js 15.1.6 clickable W3C OpenTelemetry Trace Waterfall console behind Cloudflare Workers + <code>GlobalGateDO</code>. CI/IaC-verified Kubernetes Helm v3 chart (PDB, HPA, default-deny NetworkPolicy) in 3-node <code>kind</code> pod-kill chaos CI, dual-cloud OpenTofu 1.8+ / Terraform modules (zero-idle GCP Cloud Run + AWS via <code>tofu test</code>, <code>tflint</code>, <code>checkov</code>), and <code>k6</code> load scripts.
+                Python 3.12 FastAPI exogenous chaos engine (pure-HTTP OTLP, zero <code>grpcio</code>), 3-process 512 MB Render image, and Next.js W3C Trace Waterfall console on Workers. CI/IaC-verified Helm v3 chart in 3-node <code>kind</code> pod-kill CI, dual-cloud GCP/AWS OpenTofu (<code>tofu test</code>, <code>tflint</code>, <code>checkov</code>), and <code>k6</code> load scripts.
               </p>
               <ul class="flagship-metrics" aria-label="ActGuard Infra and Chaos verified proofs">
                 <li>512 MB / 0.1 vCPU soak</li>
@@ -746,11 +800,15 @@
             </div>
             <div class="entry-links">
               <a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Live Console</span>
+                <span>Live Console</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Source Code</span>
+                <span>Source Code</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="./notes/distributed-systems-suite.html#chaos-iac">
+                <span>Suite Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
@@ -912,7 +970,7 @@
       <section aria-labelledby="sec-production">
         <h2 id="sec-production">Production Systems &amp; Engineering Notes</h2>
         <p class="section-lead">
-          Systems built and maintained in live use. Client repos stay private for confidentiality; the notes below cover the actual bugs and trade-offs.
+          Systems built and maintained in live use. Client repos stay private for confidentiality; alongside the <a href="./notes/distributed-systems-suite.html">Distributed Systems Suite note</a> and <a href="./notes/idempotent-webhooks.html">Idempotent Webhooks note</a> above, these write-ups cover real production bugs and trade-offs.
         </p>
 
         <div class="grid-two">

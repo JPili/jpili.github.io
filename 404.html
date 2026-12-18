@@ -46,13 +46,42 @@
       caret-color: var(--accent);
     }
 
-    a:not(.btn) {
+    a:not(.btn):not(.skip-link) {
       border-radius: 4px;
     }
 
     a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      clip-path: none;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      color: #ffffff;
+      text-decoration: none;
     }
 
     main:focus { outline: none; }
@@ -132,6 +161,10 @@
       border-top: 1px solid var(--border);
     }
 
+    .quick-links + h2 {
+      margin-top: 20px;
+    }
+
     .quick-links {
       list-style: none;
       margin: 0;
@@ -195,6 +228,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="wrap">
     <main id="main-content" class="card" tabindex="-1">
       <h1>404: Page not found</h1>
@@ -209,16 +243,24 @@
 
       <h2>Canonical Engineering Notes &amp; Mirror</h2>
       <ul class="quick-links">
+        <li><a href="/notes/distributed-systems-suite.html">Fail-Closed Distributed Systems Suite (ActGuard, VeriLedger &amp; Chaos IaC)</a></li>
         <li><a href="/notes/b2b-erp.html">B2B Order-to-Cash &amp; Invoicing ERP (Engineering Note)</a></li>
         <li><a href="/demos/ledgercore-erp-anonymized.html">B2B Order-to-Cash ERP (Anonymized 6-Module UI Mirror)</a></li>
         <li><a href="/notes/idempotent-webhooks.html">Idempotent Payment Webhooks &amp; Integer-Cent Ledgers</a></li>
         <li><a href="/notes/python-realtime-streaming.html">Real-Time Python Audio &amp; Screen Streaming Client</a></li>
         <li><a href="/notes/edge-dns-engine.html">Edge DNS &amp; Email Authentication Diagnostics Engine</a></li>
       </ul>
+
+      <h2>Live Distributed Systems Consoles</h2>
+      <ul class="quick-links">
+        <li><a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">ActGuard - AI Action Control Plane Console</a></li>
+        <li><a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">VeriLedger - Cryptographic Merkle Audit Console</a></li>
+        <li><a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">ActGuard Infra &amp; Chaos - W3C Trace Waterfall Console</a></li>
+      </ul>
     </main>
 
     <footer>
-      <span>Joshua Pili · Full-Stack &amp; Systems Engineer</span>
+      <span>Joshua Pili · Full-Stack, Distributed Systems &amp; Applied AI Engineer</span>
       <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
     </footer>
   </div>

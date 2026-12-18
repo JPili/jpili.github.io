@@ -17,6 +17,7 @@ Source repository for **[jpili.github.io][portfolio]**, a zero-build static port
 
 | Document | Focus | Links |
 | :--- | :--- | :--- |
+| **Fail-Closed Distributed Systems Suite** | Cross-repo invariants across `ActGuard` (Go 1.27 / PG16 lease fencing, four-eyes SQL RBAC, MCP guard), `VeriLedger` (static-musl Rust checked `i64` SHA-256 Merkle ledger, Kafka tail-50 re-hydrator), and `ActGuard-Infra-Chaos` (512 MB consolidated image, CI `kind` Helm pod-kill, GCP/AWS OpenTofu) | [Note][note-suite] · [ActGuard][demo-actguard] · [VeriLedger][demo-veriledger] · [Chaos][demo-chaos] |
 | **B2B Order-to-Cash ERP** | 17-module PHP 8.3 / MySQL ERP (Jul 2025 - Nov 2026, 1,350+ commits), row-locked supplier-scoped invoice/receipt serials, order-date 30/60/90-day AR/SOA aging with PDCs, chunked Graph sync, reversible JSON rollbacks, streaming keyset backups | [Note][note-erp] · [UI Mirror][demo-erp] |
 | **Idempotent Payment Webhooks** | Raw-body `HMAC-SHA256`, signed-timestamp replay windows, transactional `UNIQUE(event_id)` dedup, integer-cent checks, timeout recovery | [Note][note-wh] · [Repo][repo-wh] |
 | **Real-Time Python Streaming Client** | Dual-channel 16 kHz PipeWire PCM audio and change-gated screen client on Gemini Live (`Nov 2026 - Present`, `asyncio` queues, RMS hybrid VAD, failover, 13 Pytest modules) | [Note][note-stream] |
@@ -54,7 +55,7 @@ Workers sandboxes run on synthetic fixtures; the Python ledger is clean-room std
 
 - `index.html` - Portfolio landing page served directly by GitHub Pages.
 - `resume.html` and `Joshua_Pili_Resume.pdf` - Web resume and matching ATS-clean 1-page PDF.
-- `notes/` - Four engineering write-ups covering architecture, failure modes, and trade-offs.
+- `notes/` - Five engineering write-ups covering architecture, failure modes, and trade-offs.
 - `demos/` - Anonymized 6-module ERP UI mirror and Open Graph preview assets.
 - `robots.txt`, `sitemap.xml`, and `404.html` - Crawler directives, canonical sitemap, and static 404 recovery page.
 - `.nojekyll` - Disables Jekyll preprocessing so static HTML and assets serve unchanged.
@@ -67,6 +68,7 @@ Workers sandboxes run on synthetic fixtures; the Python ledger is clean-room std
 [profile]: https://github.com/JPili
 [linkedin]: https://www.linkedin.com/in/joshua-pili
 
+[note-suite]: https://jpili.github.io/notes/distributed-systems-suite.html
 [note-erp]: https://jpili.github.io/notes/b2b-erp.html
 [demo-erp]: https://jpili.github.io/demos/ledgercore-erp-anonymized.html
 [note-wh]: https://jpili.github.io/notes/idempotent-webhooks.html
