@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Joshua Pili | Resume | Full-Stack, Distributed Systems &amp; Applied AI Engineer</title>
-  <meta name="description" content="Resume of Joshua Pili, Full-Stack, Distributed Systems, and Applied AI Engineer. Built Go/PostgreSQL AI action control plane (ActGuard), Rust/gRPC/Kafka Merkle audit ledger (VeriLedger), FastAPI/Helm/OpenTofu chaos suite, 17-module B2B ERP (1,350+ commits), and merged OSS." />
+  <meta name="description" content="Resume of Joshua Pili, Full-Stack, Distributed Systems, and Applied AI Engineer. Built Go/PostgreSQL AI action control plane (ActGuard), Rust/gRPC/Kafka Merkle audit ledger (VeriLedger), CI-verified FastAPI/Helm/OpenTofu chaos suite, 17-module B2B ERP (1,350+ commits), and merged OSS." />
   <link rel="canonical" href="https://jpili.github.io/resume.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Joshua Pili | Resume | Full-Stack, Distributed Systems &amp; Applied AI Engineer" />
-  <meta property="og:description" content="Go, Rust, TypeScript/Next.js, Python/FastAPI, PostgreSQL, gRPC, Kafka, Kubernetes/Helm, OpenTofu, and Cloudflare Workers. Live distributed systems suite, 17-module B2B ERP (1,350+ commits), and merged OSS." />
+  <meta property="og:description" content="Go, Rust, TypeScript/Next.js, Python/FastAPI, PostgreSQL, gRPC, Kafka, Kubernetes/Helm (CI), OpenTofu, and Cloudflare Workers. Live edge consoles, CI-verified distributed systems, 17-module B2B ERP (1,350+ commits), and merged OSS." />
   <meta property="og:url" content="https://jpili.github.io/resume.html" />
   <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214c" />
   <meta property="og:image:width" content="1200" />
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Joshua Pili Full-Stack, Distributed Systems, and Applied AI Engineer Resume" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Joshua Pili | Resume | Full-Stack, Distributed Systems &amp; Applied AI Engineer" />
-  <meta name="twitter:description" content="Go, Rust, TypeScript, and Python systems engineer: ActGuard AI control plane, VeriLedger Merkle ledger, Helm/OpenTofu chaos suite, 17-module B2B ERP, and merged OSS." />
+  <meta name="twitter:description" content="Go, Rust, TypeScript, and Python systems engineer: ActGuard AI control plane, VeriLedger Merkle ledger, Helm/OpenTofu chaos suite (CI-verified), 17-module B2B ERP, and merged OSS." />
   <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261214c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -302,13 +302,13 @@
       flex-wrap: nowrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 4px 14px;
+      gap: 4px 10px;
       margin-bottom: 8px;
     }
 
     .role-title {
       font-family: var(--display);
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink);
       margin: 0;
@@ -316,16 +316,21 @@
 
     .role-org {
       font-family: var(--sans);
+      font-size: 0.88rem;
       font-weight: 400;
       color: var(--muted);
     }
 
     .role-dates {
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 500;
       color: var(--muted);
       white-space: nowrap;
+    }
+
+    .role-date-sep {
+      display: none;
     }
 
     ul.bullets {
@@ -454,7 +459,7 @@
     }
 
     @media screen and (pointer: coarse) {
-      .back-link, .nav-actions .btn, footer a { min-height: 44px; display: inline-flex; align-items: center; }
+      .back-link, .nav-actions .btn, .contact-row a, .links-row a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -562,8 +567,13 @@
       .role { margin-bottom: 10.5pt; break-inside: avoid; }
       .role:last-child { margin-bottom: 0; }
       .role-head {
+        justify-content: flex-start;
         margin-bottom: 4.5pt;
-        gap: 4pt 10pt;
+        gap: 4pt 5pt;
+      }
+      .role-date-sep {
+        display: inline;
+        color: var(--border-strong);
       }
       .role-title {
         font-family: var(--display);
@@ -577,11 +587,13 @@
         color: var(--muted);
       }
       .role-dates {
-        font-family: var(--mono);
-        font-size: 8.35pt;
+        font-family: var(--sans);
+        font-variant-numeric: tabular-nums;
+        font-size: 8.6pt;
         font-weight: 400;
         color: var(--muted);
       }
+      .nb { white-space: nowrap; }
       ul.bullets {
         list-style: none;
         padding-left: 9.8pt;
@@ -649,22 +661,20 @@
           <span>Flexible Live Overlap: APAC (UTC+8), EU CET / UK GMT, or US EST Mornings (08:00-12:00)</span>
         </p>
         <p class="links-row sep-list">
-          <a href="https://jpili.github.io/" target="_blank" rel="noopener noreferrer">jpili.github.io</a>
+          <span>Portfolio &amp; Notes: <a href="https://jpili.github.io/" target="_blank" rel="noopener noreferrer">jpili.github.io</a></span>
           <span class="sep" aria-hidden="true">|</span>
           <a href="https://github.com/JPili" target="_blank" rel="me noopener noreferrer">github.com/JPili</a>
           <span class="sep" aria-hidden="true">|</span>
           <a href="https://www.linkedin.com/in/joshua-pili" target="_blank" rel="me noopener noreferrer">linkedin.com/in/joshua-pili</a>
-          <span class="sep" aria-hidden="true">|</span>
-          <a href="https://jpili.github.io/#sec-production" target="_blank" rel="noopener noreferrer">Engineering Notes</a>
         </p>
       </header>
 
       <section aria-labelledby="sec-summary">
         <h2 id="sec-summary">Summary</h2>
         <p class="summary">
-          Full-Stack, Distributed Systems &amp; Applied AI Engineer with sole production ownership of a 17-module B2B ERP
+          Full-Stack, Distributed Systems &amp; Applied AI Engineer with sole production ownership of a 17-module B2B Order-to-Cash ERP
           (1,350+ commits) plus three live, CI-verified distributed systems in Go, Rust, TypeScript, and Python.
-          Ships fail-closed control planes, Merkle ledgers, cloud IaC, and edge consoles; available immediately for remote FT, salaried EOR, or B2B roles.
+          Ships fail-closed control planes, Merkle audit ledgers, cloud IaC, and edge consoles; available immediately for remote FT, salaried EOR, or B2B roles.
         </p>
       </section>
 
@@ -672,16 +682,16 @@
         <h2 id="sec-skills">Technical Skills</h2>
         <div class="skills-grid">
           <div class="skill-row">
-            <strong>Languages &amp; Web:</strong> Go, Rust, TypeScript, Node.js, Next.js, React, Python 3 (FastAPI, Pydantic), PHP 8.3
+            <strong>Languages &amp; Web:</strong> Go 1.27, Rust, TypeScript 5.7, Node.js, Next.js 15, React 19, Python 3.12 (FastAPI, Pydantic v2), PHP 8.3
           </div>
           <div class="skill-row">
             <strong>Data &amp; Protocols:</strong> PostgreSQL 16, MySQL, SQLite, gRPC (Tonic), ConnectRPC, Kafka / Redpanda, MCP, OpenTelemetry
           </div>
           <div class="skill-row">
-            <strong>Cloud &amp; Infra:</strong> Docker, Kubernetes (Helm v3), OpenTofu / Terraform (GCP, AWS IaC), Cloudflare Workers, GitHub Actions
+            <strong>Cloud &amp; Infra:</strong> Docker, Kubernetes (Helm v3, kind CI), OpenTofu / Terraform (GCP, AWS), Cloudflare Workers, GitHub Actions
           </div>
           <div class="skill-row">
-            <strong>Security &amp; QA:</strong> OAuth 2.0 / OIDC, RBAC, Stripe HMAC Webhooks, Playwright, Vitest, Pytest, Proptest, k6, PHPUnit, Jest
+            <strong>Security &amp; QA:</strong> OAuth 2.0 / OIDC JWKS, RBAC, Stripe HMAC Webhooks, Playwright, Vitest, Pytest, Proptest, k6, PHPUnit, Jest
           </div>
         </div>
       </section>
@@ -692,28 +702,29 @@
         <article class="role">
           <div class="role-head">
             <h3 class="role-title">Full-Stack &amp; Distributed Systems Engineer <span class="role-org"><span class="sep" aria-hidden="true">|</span> Independent Engineering &amp; OSS, Remote</span></h3>
+            <span class="role-date-sep" aria-hidden="true">|</span>
             <span class="role-dates">Nov 2026 - Present</span>
           </div>
           <ul class="bullets">
             <li>
               <strong>ActGuard AI Control Plane</strong>
               (<span class="proof-links"><a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Live</a> | <a href="https://github.com/JPili/actguard" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
-              Built Go 1.27 / ConnectRPC / PostgreSQL 16 action firewall with ON CONFLICT idempotency, SKIP LOCKED lease fencing, crash quarantine, SQL four-eyes RBAC, MCP smuggling guard, raw-body test-mode Stripe HMAC-SHA256 webhooks (+/-300s), OIDC JWKS, Next.js console, Cloudflare Workers/DO edge gate, OpenTelemetry, and 50x PG16 -race / Vitest / Playwright tests (5/5 CI).
+              Built fail-closed Go 1.27 / ConnectRPC / PG16 action firewall with ON CONFLICT idempotency, SKIP LOCKED lease fencing, crash quarantine, SQL four-eyes RBAC, MCP guard, and test-mode Stripe <span class="nb">HMAC-SHA256</span> (<span class="nb">+/-300s</span> replay window). Paired Next.js 15 console, Cloudflare Workers / Durable Objects gate, OIDC JWKS, OTel, and <span class="nb">50-goroutine</span> PG16 <span class="nb">-race</span> / Vitest / Playwright tests (5/5 CI).
             </li>
             <li>
               <strong>VeriLedger Cryptographic Ledger</strong>
               (<span class="proof-links"><a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Live</a> | <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
-              Built Rust static-musl (sub-25 MB distroless) checked i64 double-entry ledger and SHA-256 Merkle chain (10k-case Proptest) over Axum REST, Tonic HTTP/2 gRPC, PostgreSQL 16, and Kafka/Redpanda outbox, plus Peppol BIS 3.0 / EU ViDA / JP-PINT XML validation (27.9 us append, 7.53 ms 1k-chain verify, 459.9 req/s, 12.3 ms p50, 11.2-20.3 MB RSS; 3/3 CI).
+              Built static-musl Rust (<span class="nb">non-root</span> distroless) checked i64 double-entry ledger and <span class="nb">SHA-256</span> Merkle chain (10k Proptest) over Axum REST, Tonic HTTP/2 gRPC, PG16, and Kafka/Redpanda outbox with Peppol BIS 3.0 / EU ViDA / JP-PINT validation. Criterion: <span class="nb">27.9 us</span> append, <span class="nb">7.53 ms</span> 1k-chain verify; <span class="nb">in-memory + mock-Kafka</span> bench: <span class="nb">459.9 req/s</span>, <span class="nb">12.3 ms</span> p50, <span class="nb">11.2-20.3 MB</span> RSS (3/3 CI).
             </li>
             <li>
               <strong>ActGuard Infra &amp; Chaos Suite</strong>
               (<span class="proof-links"><a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Live</a> | <a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
-              Shipped Python 3.12 FastAPI / Pydantic v2 chaos engine (Pytest), multi-target Docker build (3-process 512 MB Render image &amp; 512 MB / 0.1 vCPU CI soak), Helm v3 chart (PDB, HPA, default-deny NetworkPolicy) with 3-node kind pod-kill chaos CI, dual-cloud OpenTofu / Terraform IaC (zero-idle GCP Cloud Run + AWS, mock-tested via tofu test, tflint, checkov), k6 load scripts, and Next.js W3C Trace Waterfall UI (8/8 CI).
+              Shipped Python 3.12 FastAPI / Pydantic v2 chaos engine (Pytest), 3-process <span class="nb">512 MB</span> Render image (<span class="nb">512 MB</span> / <span class="nb">0.1 vCPU</span> CI soak), and Next.js W3C Trace Waterfall console on Workers. CI/IaC-verified <span class="nb">Helm v3</span> chart (PDB, HPA, <span class="nb">default-deny</span> NetworkPolicy) in 3-node kind <span class="nb">pod-kill</span> CI with k6, plus <span class="nb">mock-tested</span> GCP + AWS OpenTofu modules (tofu test, tflint, checkov; 8/8 CI).
             </li>
             <li id="edge-qa">
               <strong>Merged Upstream OSS &amp; Edge</strong>
               (<span class="proof-links"><a href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">aiconnect#7</a> | <a href="https://github.com/taskdeskdev/taskdesk/pull/3158" target="_blank" rel="noopener noreferrer">taskdesk#3158</a></span>):
-              Merged PHP 8.3/WP MCP HTML-to-text fix (12 cases + E2E) and co-authored Node.js RFC 2047 Gmail reply parser fix; shipped multi-agent Cloudflare Workers sandboxes and DoH DNS diagnostics (71/71 + 4/4 E2E CI).
+              Merged a PHP 8.3/WordPress MCP HTML-to-text spacing fix (12 PHP unit tests) and co-authored a Node.js RFC 2047 Gmail reply parser fix; shipped 3 AI agent sandboxes on Cloudflare Workers (35/35, 9/9, 11/11 suites) and recursive DoH DNS diagnostics (71/71 + 4/4 E2E CI).
             </li>
           </ul>
         </article>
@@ -721,21 +732,22 @@
         <article class="role">
           <div class="role-head">
             <h3 class="role-title">Lead ERP &amp; Systems Engineer <span class="role-org"><span class="sep" aria-hidden="true">|</span> Confidential B2B Client</span></h3>
+            <span class="role-date-sep" aria-hidden="true">|</span>
             <span class="role-dates">Jul 2025 - Nov 2026</span>
           </div>
           <ul class="bullets">
             <li>
               <strong>Order-to-Cash ERP</strong>
               (<span class="proof-links"><a href="https://jpili.github.io/notes/b2b-erp.html" target="_blank" rel="noopener noreferrer">Note</a> | <a href="https://jpili.github.io/demos/ledgercore-erp-anonymized.html" target="_blank" rel="noopener noreferrer">UI Mirror</a></span>):
-              Owned 17-module PHP 8.3 / JS / MySQL ERP (1,350+ commits) covering multi-entity invoicing, row-locked supplier-scoped serials, AR clearing, and Date Order 30/60/90-day SOA aging with post-dated checks.
+              Owned a 17-module PHP 8.3 / JS / MySQL ERP (1,350+ commits) covering multi-entity invoicing, row-locked supplier-scoped serials, AR clearing, and order-date 30/60/90-day AR/SOA aging with post-dated checks.
             </li>
             <li>
               <strong>OAuth 2.0 Sync &amp; Streaming Backups:</strong>
-              Automated Microsoft Graph SharePoint/OneDrive sync (X.509 OAuth 2.0, 8 MiB chunked retries) and eliminated backup OOM failures via streaming gzipped keyset MySQL dumps.
+              Automated Microsoft Graph SharePoint/OneDrive sync (X.509 OAuth 2.0, <span class="nb">8 MiB</span> resumable chunked retries) and eliminated backup OOM failures via streaming gzipped keyset MySQL dumps.
             </li>
             <li>
               <strong>RBAC, Audit Rollback &amp; CI:</strong>
-              Enforced 4-role RBAC, CSRF-verified reversible JSON rollback snapshots with compensating Graph cleanup, formula-safe CSV/XLSX exports, and PHPUnit / Jest / Playwright CI pipelines.
+              Enforced 4-role RBAC, CSRF-verified reversible JSON before-state rollback snapshots with compensating Graph cleanup, formula-safe CSV/XLSX exports, and PHPUnit / Jest / Playwright CI pipelines.
             </li>
           </ul>
         </article>
