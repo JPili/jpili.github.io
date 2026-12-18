@@ -57,7 +57,7 @@ Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers; Kube
 
 - **Merged:**
   - [tensorpass/aiconnect#7][pr-aiconnect] - PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix (`plain_text()`), verified with 12 PHP unit tests.
-  - [taskdeskdev/taskdesk#3158][pr-taskdesk] (co-authored from [#2530][pr-taskdesk-orig]) - Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (`kit/lib/inboxsync.mjs`).
+  - [dreamshiftdev/dreamshift#3158][pr-dreamshift] (co-authored from [#2530][pr-dreamshift-orig]) - Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (`kit/lib/inboxsync.mjs`).
 - **Open (under review):**
   - [open-finance-ai/financy#55][pr-financy] - Optional `idempotencyKey` support and header validation on local MCP draft tools.
   - [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] - Optional `Idempotency-Key` header support on `POST /tools/batch`.
@@ -104,7 +104,7 @@ Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers; Kube
 [demo-triage]: https://ecom-ai-triage-demo.statutorytelemetry.workers.dev
 
 [pr-aiconnect]: https://github.com/tensorpass/aiconnect/pull/7
-[pr-taskdesk]: https://github.com/taskdeskdev/taskdesk/pull/3158
-[pr-taskdesk-orig]: https://github.com/taskdeskdev/taskdesk/pull/2530
+[pr-dreamshift]: https://github.com/dreamshiftdev/dreamshift/pull/3158
+[pr-dreamshift-orig]: https://github.com/dreamshiftdev/dreamshift/pull/2530
 [pr-financy]: https://github.com/open-finance-ai/financy/pull/55
 [pr-crawl4ai]: https://github.com/crawl4ai-cloud/crawl4ai-sdk/pull/13
