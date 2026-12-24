@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Joshua Pili | AI Systems, Solutions &amp; Product Deployment Engineer</title>
-  <meta name="description" content="AI Systems, Solutions &amp; Product Deployment Engineer available for full-time remote, salaried EOR, and B2B engagements. Turns operational, compliance, and reconciliation rules into fail-closed production systems: 17-module B2B Order-to-Cash ERP (1,350+ commits), ActGuard AI approval gateway, live customer-ops sandboxes, audit ledgers, and merged OSS." />
+  <meta name="description" content="AI Systems, Solutions &amp; Product Deployment Engineer available for full-time remote, salaried EOR, and B2B engagements. Built ActGuard (Go/PG16/WASI/Firecracker), VeriLedger (Rust Merkle/Kani/WASM), ActGuard-Infra-Chaos (chDB/L4 RLVR/IaC), TurnBench RTC (LiveKit/WebRTC/L4 Voice), and a 17-module B2B Order-to-Cash ERP (1,350+ commits) with a live PHP-to-Go strangler router." />
   <link rel="canonical" href="https://jpili.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Joshua Pili | AI Systems, Solutions &amp; Product Deployment Engineer" />
-  <meta property="og:description" content="Turns operational, compliance, and reconciliation rules into fail-closed production systems: 17-module B2B ERP (1,350+ commits), ActGuard AI approvals, live customer-ops sandboxes, tamper-evident audit ledgers, and merged OSS. APAC, EU CET, UK GMT &amp; US EST overlap." />
+  <meta property="og:description" content="Systems-first portfolio featuring 5 live verification consoles (ActGuard, VeriLedger, ActGuard-Infra-Chaos, TurnBench RTC, ERP Strangler), a 17-module B2B ERP (1,350+ commits), formal proofs, signed benchmarks, and merged OSS. APAC, EU CET, UK GMT &amp; US EST overlap." />
   <meta property="og:url" content="https://jpili.github.io/" />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261218b" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261224" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Joshua Pili AI Systems, Solutions, and Product Deployment Engineer portfolio featuring 17-module B2B ERP, ActGuard AI control plane, and live customer-ops sandboxes" />
+  <meta property="og:image:alt" content="Joshua Pili AI Systems, Solutions, and Product Deployment Engineer portfolio featuring ActGuard, VeriLedger, ActGuard-Infra-Chaos, TurnBench RTC, and 17-module B2B ERP with PHP-to-Go Strangler Router" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Joshua Pili | AI Systems, Solutions &amp; Product Deployment Engineer" />
-  <meta name="twitter:description" content="AI Systems, Solutions &amp; Product Deployment Engineer: 17-module B2B ERP (1,350+ commits), ActGuard AI approvals, live customer-ops sandboxes, VeriLedger audit trail, and merged OSS." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261218b" />
+  <meta name="twitter:description" content="ActGuard AI control plane, VeriLedger Rust Merkle audit trail, ActGuard-Infra-Chaos verification suite, TurnBench RTC WebRTC/Voice telemetry, and 17-module B2B ERP + live strangler router." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261224" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,7 +26,7 @@
     "url": "https://jpili.github.io/",
     "name": "Joshua Pili | AI Systems, Solutions & Product Deployment Engineer",
     "description": "AI Systems, Solutions & Product Deployment Engineer available for full-time remote, salaried EOR, and B2B engagements.",
-    "dateModified": "2026-12-19",
+    "dateModified": "2026-12-24",
     "mainEntity": {
       "@type": "Person",
       "name": "Joshua Pili",
@@ -34,7 +34,7 @@
       "jobTitle": "AI Systems, Solutions & Product Deployment Engineer",
       "url": "https://jpili.github.io/",
       "email": "mailto:joshua@statutorytelemetry.com",
-      "image": "https://jpili.github.io/demos/og-portfolio.png?v=20261218b",
+      "image": "https://jpili.github.io/demos/og-portfolio.png?v=20261224",
       "sameAs": [
         "https://github.com/JPili",
         "https://www.linkedin.com/in/joshua-pili"
@@ -49,7 +49,7 @@
         "Solutions & Product Deployment",
         "Fail-Closed Approval Workflows",
         "Model Context Protocol",
-        "Customer-Ops AI Sandboxes",
+        "WebRTC & Real-Time Voice Telemetry",
         "B2B Order-to-Cash ERP",
         "TypeScript",
         "JavaScript",
@@ -61,11 +61,16 @@
         "PHP 8.3",
         "WordPress",
         "Cloudflare Workers",
+        "Google Cloud Run",
         "Microsoft Graph API",
         "PostgreSQL 16",
         "MySQL",
         "SQLite",
+        "chDB",
         "SHA-256 Audit Ledgers",
+        "Kani Formal Verification",
+        "WebAssembly",
+        "LiveKit SFU",
         "Idempotent Payment Webhooks",
         "OAuth 2.0 / OIDC",
         "Playwright E2E Testing",
@@ -299,6 +304,36 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
+    }
+
+    .grid-three {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .entry.compact {
+      padding: 16px 18px;
+      gap: 10px;
+    }
+    .entry.compact .preview-frame {
+      margin-bottom: 10px;
+    }
+    .entry.compact h3 {
+      font-size: 0.98rem;
+    }
+    .entry.compact p {
+      font-size: 0.865rem;
+      margin-bottom: 8px;
+    }
+    .entry.compact .entry-stack {
+      font-size: 0.785rem;
+    }
+    .entry.compact .entry-links {
+      padding-top: 9px;
+      gap: 4px 12px;
+      font-size: 0.825rem;
     }
 
     .entry {
@@ -609,13 +644,14 @@
     @media screen and (max-width: 54em) {
       .featured-body { grid-template-columns: 1fr; gap: 16px; }
       .featured-media { order: -1; }
+      .grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .oss-item { grid-template-columns: minmax(4.75rem, max-content) minmax(0, 1fr); }
       .oss-detail { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     }
 
     @media screen and (max-width: 47.5em) {
       .wrap { padding: 30px 16px 50px; }
-      .grid-two, .stack-list, .featured-body { grid-template-columns: 1fr; }
+      .grid-two, .grid-three, .stack-list, .featured-body { grid-template-columns: 1fr; }
       .featured-body { gap: 16px; }
       .featured-media { order: -1; }
       .entry { padding: 18px 18px; }
@@ -650,6 +686,7 @@
       h1, h2, h3, .section-lead { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
       .skip-link, .actions { display: none !important; }
       .grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
       .featured-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 14px; }
       .featured-media { order: 0; }
       .stack-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -682,10 +719,10 @@
         <span>AI Systems, Solutions &amp; Product Deployment Engineer · Full-Time Remote, Salaried EOR &amp; B2B</span>
       </div>
       <p class="subtitle">
-        Turning complex operational, compliance, and reconciliation rules into fail-closed production systems verified by automated tests, ledger checks, and reversible rollbacks. Sole production owner of a 17-module B2B Order-to-Cash ERP (1,350+ commits), AI approval gateways, live customer-ops sandboxes, and merged open-source PRs.
+        Turning complex operational, compliance, and reconciliation rules into fail-closed production systems verified by formal proofs, signed benchmarks, and reversible rollbacks. Built the ActGuard, VeriLedger, ActGuard-Infra-Chaos, and TurnBench RTC distributed consoles, a 17-module B2B Order-to-Cash ERP (1,350+ commits) with a live PHP-to-Go strangler router, and merged open-source PRs.
       </p>
       <div class="meta">
-        Manila, Philippines (UTC+8) · EU (Spanish) &amp; PH Citizen · Overlap: APAC (UTC+8), EU CET (08:00-17:00), UK GMT (09:00-16:00), US EST (08:00-12:00)
+        Manila, Philippines (UTC+8) · Spanish (EU) &amp; PH Citizen (work-authorized in Switzerland &amp; the EU; no sponsorship) · Overlap: APAC (UTC+8), EU CET (08:00-17:00), UK GMT (09:00-16:00), US EST (08:00-12:00)
       </div>
       <div class="actions">
         <a class="btn primary" href="./resume.html">Resume (Web)</a>
@@ -701,9 +738,9 @@
 
     <main id="main-content" tabindex="-1">
       <section aria-labelledby="sec-flagship">
-        <h2 id="sec-flagship">Production Systems, AI Guardrails &amp; Live Sandboxes</h2>
+        <h2 id="sec-flagship">Systems, Control Planes &amp; Live Verification Consoles</h2>
         <p class="section-lead">
-          End-to-end commercial ERP ownership, a fail-closed AI action control plane, zero-login customer-ops sandboxes running on synthetic fixtures, and merged upstream open-source fixes.
+          Fail-closed execution control planes, cryptographic audit ledgers, GPU/chaos verification, real-time WebRTC voice telemetry, and commercial ERP delivery running on zero-PII fixtures behind Cloudflare Workers (<code>Worker isolate RAM (15s) + GlobalGateDO SQLite</code>), Neon PostgreSQL 16 (<code>0.25 CU</code> fixed), Google Cloud Run, LiveKit Cloud Build Free, and Cloud Run Job <code>NVIDIA L4</code>. Read the <a href="./notes/distributed-systems-suite.html">distributed systems architecture note</a> or launch any live console below.
         </p>
 
         <div class="grid-two">
@@ -711,63 +748,25 @@
             <div class="featured-body">
               <div class="entry-body">
                 <div class="entry-head">
-                  <h3>B2B Order-to-Cash &amp; Invoicing ERP</h3>
-                  <span class="entry-scope">Sole prod owner · Jul 2025 - Nov 2026</span>
-                </div>
-                <p>
-                  Sole commercial owner across requirements, data modeling, and release delivery for a 17-module PHP 8.3 and MySQL ERP (1,350+ commits) serving a confidential B2B client. Governs row-locked supplier-scoped invoice and receipt serials, order-date 30/60/90-day AR/SOA aging with post-dated checks, automated Microsoft Graph SharePoint archiving, flat-memory streaming backups, and reversible JSON audit rollbacks.
-                </p>
-                <ul class="flagship-metrics" aria-label="B2B ERP verified scope and controls">
-                  <li>17 modules · 1,350+ commits</li>
-                  <li>4-role RBAC &amp; JSON undo</li>
-                  <li>M365 Graph 8 MiB sync</li>
-                  <li>PHPUnit, Jest &amp; Playwright</li>
-                </ul>
-                <p class="entry-stack">
-                  <strong>Stack:</strong> PHP 8.3, MySQL, JavaScript, Microsoft Graph API (X.509 OAuth 2.0), PHPUnit, Jest, Playwright
-                </p>
-              </div>
-              <div class="featured-media">
-                <a class="preview-frame" href="./demos/ledgercore-erp-anonymized.html" aria-label="Open anonymized 6-module B2B Order-to-Cash ERP UI mirror">
-                  <img src="./demos/og-ledgercore-erp.png?v=20261214b" alt="Anonymized 6-module UI mirror of the 17-module B2B Order-to-Cash ERP showing 4-role departmental RBAC, booklet serial keys, order-date SOA aging, and reversible JSON undo controls" width="1200" height="630" fetchpriority="high" decoding="async" />
-                </a>
-              </div>
-            </div>
-            <div class="entry-links">
-              <a href="./demos/ledgercore-erp-anonymized.html">
-                <span>Open Anonymized UI Mirror (6 of 17)</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="./notes/b2b-erp.html">
-                <span>Read Engineering Note</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="entry full flagship-entry">
-            <div class="featured-body">
-              <div class="entry-body">
-                <div class="entry-head">
                   <h3>ActGuard - AI Action Control Plane</h3>
-                  <span class="entry-scope">Live console · 5/5 CI</span>
+                  <span class="entry-scope">D1 · Live console · 6-job CI</span>
                 </div>
                 <p>
-                  Fail-closed approval gateway governing AI agent tool calls, MCP requests, and test-mode Stripe webhooks (<code>whsec_test_*</code>, +/-300s) behind a zero-login Next.js 15 console and Cloudflare Workers edge gate. Enforces SQL four-eyes RBAC (<code>approver_id &lt;&gt; requester_id</code>), <code>ON CONFLICT</code> idempotency, <code>SKIP LOCKED</code> lease fencing, and <code>NEEDS_RECONCILIATION</code> crash quarantine so mid-flight failures pause for recovery instead of blind retries, verified across 5/5 CI (PG16 race suite, Vitest, and Playwright E2E).
+                  Fail-closed approval gateway governing AI agent tool calls, MCP requests (<code>-32003</code> smuggling guard), and test-mode Stripe webhooks (<code>whsec_test_*</code>, +/-300s) behind a Next.js 15 console and Cloudflare Workers edge gate. Enforces SQL four-eyes RBAC, <code>ON CONFLICT</code> idempotency, <code>SKIP LOCKED</code> lease fencing, <code>NEEDS_RECONCILIATION</code> crash quarantine, pure-Go <code>wazero</code> WASI sandboxing, and Temporal workflow replay on Google Cloud Run (<code>actguard-suite-core</code> <code>min=1</code> always-warm) + Neon PG16 (<code>0.25 CU</code>).
                 </p>
-                <ul class="flagship-metrics" aria-label="ActGuard verified governance controls">
-                  <li>Four-eyes SQL RBAC</li>
-                  <li>Stop-ship quarantine</li>
-                  <li>MCP &amp; webhook guards</li>
-                  <li>SDK, CLI &amp; GH Action</li>
+                <ul class="flagship-metrics" aria-label="ActGuard signed benchmarks and controls">
+                  <li>MemStore: 29.5 us / 398.1 ns dedup (2.51M ops/s)</li>
+                  <li>WASI: 0.1612 ms p50 vs Firecracker 243.23 ms</li>
+                  <li>Temporal replay: 0.4758 ms p50</li>
+                  <li>k6: 38,094 reqs · 1,900.68 req/s · 3.47 ms p50</li>
                 </ul>
                 <p class="entry-stack">
-                  <strong>Stack:</strong> TypeScript 5.7, Next.js 15.2, React 19, Go 1.27.5, ConnectRPC, PostgreSQL 16 / Neon, MCP, OAuth 2.0 / OIDC, Stripe HMAC (test-mode), Kafka, Cloudflare Workers / DO, OpenTelemetry
+                  <strong>Stack:</strong> Go 1.27, ConnectRPC, PostgreSQL 16 / Neon, TypeScript 5.7, Next.js 15.2, <code>wazero</code> WASI, Firecracker KVM, Temporal, MCP, OIDC JWKS, Stripe HMAC, OpenTelemetry, Cloudflare Workers / DO
                 </p>
               </div>
               <div class="featured-media">
                 <a class="preview-frame" href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard AI Action Control Plane console">
-                  <img src="./demos/og-actguard.png?v=20261218" alt="ActGuard AI Action Control Plane architecture card showing PostgreSQL 16 lease fencing, four-eyes SQL RBAC, MCP smuggling guard, test-mode Stripe HMAC, and zero-wake Cloudflare Workers edge gate" width="1200" height="630" decoding="async" />
+                  <img src="./demos/og-actguard.png?v=20261224" alt="ActGuard AI Action Control Plane card showing lease fencing, four-eyes SQL RBAC, wazero WASI and Firecracker KVM latency, k6 1,900.68 req/s load, and Cloud Run plus Workers edge gate" width="1200" height="630" fetchpriority="high" decoding="async" />
                 </a>
               </div>
             </div>
@@ -787,89 +786,220 @@
             </div>
           </article>
 
-          <article class="entry full">
+          <article class="entry full flagship-entry">
             <div class="featured-body">
               <div class="entry-body">
                 <div class="entry-head">
-                  <h3>Multi-Store E-Commerce AI Supervisor</h3>
-                  <span class="entry-scope">Live sandbox · 35/35 smoke checks</span>
+                  <h3>VeriLedger - Tamper-Evident Audit Ledger</h3>
+                  <span class="entry-scope">D2 · Live console · 5-job CI</span>
                 </div>
                 <p>
-                  Zero-login Cloudflare Workers supervisor on synthetic store fixtures showing fail-closed read/write AI orchestration. Read queries execute directly while state-mutating writes pause for single-use HMAC-SHA256 human approvals, HTTP 429 faults recover with retry backoff, and custom specialist agents remain clamped by server policy.
+                  Append-only double-entry audit journal with length-framed SHA-256 Merkle verification, checked <code>i64</code> math (zero floats), PostgreSQL 16 deferred commit triggers, Kani CBMC formal proofs (+ 3 mutation kills), a <code>&lt; 350 KB</code> gzipped WebAssembly browser verifier, 10k-case Proptest, serverless Kafka outbox tail-50 re-hydrator, Peppol BIS 3.0 / EU ViDA / JP-PINT / ISO 20022 / Swiss QR-bill validation, and a live 15-minute Base-Sepolia USDC Cron (<code>&lt;= 150</code>-block window).
                 </p>
+                <ul class="flagship-metrics" aria-label="VeriLedger signed benchmarks">
+                  <li>Criterion: 5.22 us append · 526.28 us 1k-verify</li>
+                  <li>Musl: 797,873 ops/s append · 1.49M entries/s verify</li>
+                  <li>479,818 QR/s · 85,735 pacs.008/s · 48,397 USDC/s</li>
+                  <li>k6: 12,816 reqs · 637.10 req/s · 9.55 ms p50</li>
+                </ul>
                 <p class="entry-stack">
-                  <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini Flash (failover), HMAC-SHA256
+                  <strong>Stack:</strong> Rust (static musl + WASM), Kani CBMC, PostgreSQL 16 / Neon, Axum REST, Tonic 0.14 gRPC, Apache Kafka, Next.js 15.1.6, Proptest, OpenTelemetry, Cloud Run (<code>min=1</code>), Cloudflare Workers
                 </p>
               </div>
               <div class="featured-media">
-                <a class="preview-frame" href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Store E-Commerce AI Supervisor sandbox">
-                  <img src="./demos/og-ecom-orchestrator.png?v=20261214c" alt="Multi-Store E-Commerce AI Supervisor sandbox showing post-LLM tool allowlists, single-use HMAC-SHA256 human write approvals, 403 tamper and 409 replay blocks, and HTTP 429 retry recovery" width="1200" height="630" loading="lazy" decoding="async" />
+                <a class="preview-frame" href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live VeriLedger Tamper-Evident Audit Ledger console">
+                  <img src="./demos/og-veriledger.png?v=20261224" alt="VeriLedger static-musl Rust cryptographic Merkle audit ledger card showing Criterion 5.22 us append, 797,873 ops/s musl throughput, Kani CBMC proofs, WASM verifier, and Base-Sepolia USDC Cron" width="1200" height="630" loading="lazy" decoding="async" />
                 </a>
               </div>
             </div>
             <div class="entry-links">
-              <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Live Sandbox</span>
+              <a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Launch Live Console</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
-              <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">
+                <span>Inspect Source Code</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="./notes/distributed-systems-suite.html#veriledger">
+                <span>Read Architecture Note</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="entry full flagship-entry">
+            <div class="featured-body">
+              <div class="entry-body">
+                <div class="entry-head">
+                  <h3>ActGuard-Infra-Chaos - Verification, OTel &amp; Cloud CI Suite</h3>
+                  <span class="entry-scope">D3 · Live console · 8-job CI</span>
+                </div>
+                <p>
+                  Pre-release fault verification engine, embedded <code>chDB</code> <code>Q1..Q4</code> analytics lab, Hypothesis RLVR binary grader, and live Next.js 15 W3C Trace Waterfall console on Google Cloud Run (<code>actguard-chaos-eval</code> <code>min=0</code>) and Cloudflare Workers. Pairs pure-HTTP OTLP span capture (zero <code>grpcio</code>) and signed <code>NVIDIA L4</code> open-weight RLVR inference with CI/IaC-verified 3-node <code>kind</code> Helm v3 pod-kill checks, dual-cloud GCP/AWS + <code>U4</code> 3-node OpenTofu validation, and <code>k6</code> load scripts.
+                </p>
+                <ul class="flagship-metrics" aria-label="ActGuard-Infra-Chaos signed benchmarks">
+                  <li>chDB: 69,917 spans (1.96 MiB Parquet) in 27.9 ms</li>
+                  <li>CRJ NVIDIA L4 (Qwen2.5-1.5B): 31.57 ms p50 TTFT</li>
+                  <li>L4 decode: 33.67 tok/s p50 (bfloat16)</li>
+                  <li>3-node kind Helm v3 pod-kill + GCP/AWS OpenTofu</li>
+                </ul>
+                <p class="entry-stack">
+                  <strong>Stack:</strong> Python 3.12, FastAPI, Pydantic v2, chDB, Hypothesis RLVR, Cloud Run (<code>min=0</code>) &amp; CRJ NVIDIA L4, Next.js 15.1.6, OpenTelemetry, Helm v3, kind, OpenTofu 1.8+, k6, Cloudflare Workers
+                </p>
+              </div>
+              <div class="featured-media">
+                <a class="preview-frame" href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard-Infra-Chaos Verification and Trace Waterfall console">
+                  <img src="./demos/og-actguard-chaos.png?v=20261224" alt="ActGuard-Infra-Chaos verification suite card showing W3C Trace Waterfall, chDB 69,917 OTel spans in 27.9 ms, NVIDIA L4 31.57 ms TTFT, and kind Helm v3 plus OpenTofu CI" width="1200" height="630" loading="lazy" decoding="async" />
+                </a>
+              </div>
+            </div>
+            <div class="entry-links">
+              <a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Launch Live Console</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">
+                <span>Inspect Source Code</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="./notes/distributed-systems-suite.html#chaos-iac">
+                <span>Read Architecture Note</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="entry full flagship-entry">
+            <div class="featured-body">
+              <div class="entry-body">
+                <div class="entry-head">
+                  <h3>TurnBench RTC - Real-Time WebRTC &amp; Voice-AI Telemetry</h3>
+                  <span class="entry-scope">D4 · Live console · 3-job CI</span>
+                </div>
+                <p>
+                  Real-time voice transport and WebRTC telemetry workbench pairing LiveKit Cloud Build Free SFU tokens (<code>45s</code> TTL, <code>3/hr/IP</code>, <code>25/day</code> in <code>GlobalGateDO</code> SQLite) with browser <code>pc1 &lt;-&gt; pc2</code> ICE loopback, an <code>AudioWorklet</code> barge-in interrupt probe, a <code>Bounded maxsize=80 Drop-Oldest</code> queue collapse lab, and LiveKit <code>go_away</code> room-rotation simulation under strict <code>worker-src 'self' blob:</code> CSP.
+                </p>
+                <ul class="flagship-metrics" aria-label="TurnBench RTC signed NVIDIA L4 voice benchmarks">
+                  <li>Kokoro-82M TTS (L4): 91.47 ms p50</li>
+                  <li>faster-whisper/small.en (L4): 114.75 ms p50</li>
+                  <li>Combined E2E TTS + STT: 206.38 ms p50</li>
+                  <li>Peak VRAM: 697.1 MiB · 45s TTL SFU gate</li>
+                </ul>
+                <p class="entry-stack">
+                  <strong>Stack:</strong> Next.js 15, TypeScript 5.7, WebRTC (<code>RTCPeerConnection</code>), <code>AudioWorklet</code>, LiveKit Cloud Build Free, Cloud Run Job NVIDIA L4 (<code>Kokoro-82M</code> + <code>faster-whisper</code>), Cloudflare Workers / DO, Vitest, Playwright
+                </p>
+              </div>
+              <div class="featured-media">
+                <a class="preview-frame" href="https://turnbench-rtc.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live TurnBench RTC WebRTC and Voice-AI Telemetry console">
+                  <img src="./demos/og-turnbench-rtc.png?v=20261224" alt="TurnBench RTC architecture card showing browser pc1-to-pc2 WebRTC loopback, AudioWorklet barge-in probe, Bounded maxsize=80 Drop-Oldest queue, and NVIDIA L4 206.38 ms E2E TTS plus STT latency" width="1200" height="630" loading="lazy" decoding="async" />
+                </a>
+              </div>
+            </div>
+            <div class="entry-links">
+              <a href="https://turnbench-rtc.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Launch Live Console</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://github.com/JPili/turnbench-rtc" target="_blank" rel="noopener noreferrer">
                 <span>Inspect Source Code</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
           </article>
 
-          <article class="entry">
+          <article class="entry flagship-entry">
             <div class="entry-body">
-              <a class="preview-frame" href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Channel AI Lead-Ops Agent sandbox">
-                <img src="./demos/og-meridian-ops.png" alt="Meridian multi-channel AI lead dispatch console with pre-LLM TCPA opt-out and prompt-injection gates, verified facts, and calendar hold reconciliation" width="1200" height="630" loading="lazy" decoding="async" />
+              <a class="preview-frame" href="./demos/ledgercore-erp-anonymized.html" aria-label="Open anonymized 6-module B2B Order-to-Cash ERP UI mirror">
+                <img src="./demos/og-ledgercore-erp.png?v=20261214b" alt="Anonymized 6-module UI mirror of the 17-module B2B Order-to-Cash ERP showing 4-role departmental RBAC, booklet serial keys, order-date SOA aging, and reversible JSON undo controls" width="1200" height="630" loading="lazy" decoding="async" />
               </a>
               <div class="entry-head">
-                <h3>Multi-Channel AI Lead-Ops Agent</h3>
-                <span class="entry-scope">Live sandbox · 9/9 test suites</span>
+                <h3>17-Module B2B Order-to-Cash ERP</h3>
+                <span class="entry-scope">Sole prod owner · Jul 2025 - Nov 2026</span>
               </div>
               <p>
-                Zero-login Cloudflare Workers lead qualification agent on synthetic fixtures enforcing deterministic pre-LLM TCPA opt-out and prompt-injection gates, automatic Gemini 3.6 Flash to 3.5 Flash Lite failover, and verified-vs-inferred fact separation across 9/9 offline verification suites.
+                Sole commercial owner across requirements, data modeling, and release delivery for a 17-module PHP 8.3 and MySQL ERP (1,350+ commits) serving a confidential B2B client. Governs row-locked supplier-scoped invoice and receipt serials, order-date 30/60/90-day AR/SOA aging with post-dated checks, automated Microsoft Graph SharePoint archiving (8 MiB chunks), streaming keyset backups, 4-role RBAC, and reversible JSON audit rollbacks.
               </p>
               <p class="entry-stack">
-                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini Flash (failover), Structured JSON
+                <strong>Stack:</strong> PHP 8.3, MySQL, JavaScript, Microsoft Graph API (X.509 OAuth 2.0), PHPUnit, Jest, Playwright
               </p>
             </div>
             <div class="entry-links">
-              <a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Lead-Ops Sandbox</span>
+              <a href="./demos/ledgercore-erp-anonymized.html">
+                <span>Open UI Mirror (6 of 17)</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
-              <a href="https://github.com/JPili/ai-lead-ops-agent" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Repo</span>
+              <a href="./notes/b2b-erp.html">
+                <span>Engineering Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
           </article>
 
-          <article class="entry">
+          <article class="entry flagship-entry">
             <div class="entry-body">
-              <a class="preview-frame" href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live E-Commerce AI Support and Order Triage sandbox">
-                <img src="./demos/og-ai-triage.png" alt="Northwind Roasters AI support and order triage desk showing anti-leakage order lookup, zero-token prompt-injection refusal, and structured webhook JSON output" width="1200" height="630" loading="lazy" decoding="async" />
+              <a class="preview-frame" href="https://erp-strangler-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ERP Strangler-Fig Canary Router console">
+                <img src="./demos/og-erp-strangler.png?v=20261224" alt="ERP Strangler-Fig Canary Router architecture card showing 0% to 100% PHP 8.3 to Go 1.27 traffic split, $0.01 float-drift and serial-race auto-halt, and 1-click rollback" width="1200" height="630" loading="lazy" decoding="async" />
               </a>
               <div class="entry-head">
-                <h3>E-Commerce AI Support &amp; Order Triage</h3>
-                <span class="entry-scope">Live sandbox · 11/11 test groups</span>
+                <h3>ERP Strangler-Fig Canary Router</h3>
+                <span class="entry-scope">D5 · Live sandbox · PHP 8.3 -&gt; Go 1.27</span>
               </div>
               <p>
-                Zero-login Cloudflare Workers support desk on synthetic order fixtures pairing deterministic pre-LLM prompt-injection refusals, anti-leakage order retrieval, post-LLM policy enforcement, and structured webhook JSON output across 11/11 verification groups.
+                Live <code>0%-&gt;100%</code> PHP 8.3 to Go 1.27 strangler-fig canary router paired with the 17-module ERP. Executes shadow-parity comparisons on tax arithmetic and booklet serial allocation, automatically halting canary traffic on <code>$0.01</code> IEEE-754 float drift or concurrent serial races with instant 1-click rollback behind Cloud Run (<code>erp-strangler-origin</code> <code>min=0</code>) and Cloudflare Workers V8 fallback.
               </p>
               <p class="entry-stack">
-                <strong>Stack:</strong> Cloudflare Workers, JavaScript, Gemini Flash (failover), Webhook JSON
+                <strong>Stack:</strong> Go 1.27, PHP 8.3, Next.js 15, TypeScript, Cloud Run (<code>min=0</code>), Cloudflare Workers / DO, Vitest, Playwright
               </p>
             </div>
             <div class="entry-links">
-              <a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Launch Triage Sandbox</span>
+              <a href="https://erp-strangler-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                <span>Launch Live Strangler Router</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
-              <a href="https://github.com/JPili/ecom-ai-triage-agent" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Repo</span>
+              <a href="./demos/ledgercore-erp-anonymized.html">
+                <span>Paired 6-Mod UI Mirror</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-secondary">
+        <h2 id="sec-secondary">Secondary Engineering, OSS &amp; Customer-Ops Sandboxes</h2>
+        <p class="section-lead">
+          Clean-room payment webhook idempotency, merged upstream open-source fixes, real-time Python audio/screen streaming, edge DNS diagnostics, and compact Cloudflare Workers customer-ops sandboxes.
+        </p>
+
+        <div class="grid-two">
+          <article class="entry full">
+            <div class="featured-body">
+              <div class="entry-body">
+                <div class="entry-head">
+                  <h3>Idempotent Payment Webhook &amp; Integer-Cent Ledger</h3>
+                  <span class="entry-scope">Clean-room Python · 24/24 CI tests</span>
+                </div>
+                <p>
+                  Dependency-free Python 3 reference preventing duplicate charges and float drift in billing pipelines. Enforces raw-body <code>HMAC-SHA256</code> with optional timestamp replay windows, strict UTF-8/JSON/<code>bool</code>-as-<code>int</code> validation, transactional <code>UNIQUE(event_id)</code> deduplication, settled/staged/dead-letter routing, outbound timeout reconciliation, and context-manager cleanup across Python 3.10-3.13 CI.
+                </p>
+                <p class="entry-stack">
+                  <strong>Stack:</strong> Python 3, SQLite, HMAC-SHA256, unittest, GitHub Actions
+                </p>
+              </div>
+              <div class="featured-media">
+                <a class="preview-frame" href="./notes/idempotent-webhooks.html" aria-label="Read Idempotent Payment Webhook and Integer-Cent Ledger engineering note">
+                  <img src="./demos/og-webhook-ledger.png?v=20261214c" alt="Idempotent Payment Webhook and Integer-Cent Ledger architecture showing raw-body HMAC-SHA256 verification, SQLite UNIQUE event deduplication, integer-cent parity checks, and outbound timeout reconciliation" width="1200" height="630" loading="lazy" decoding="async" />
+                </a>
+              </div>
+            </div>
+            <div class="entry-links">
+              <a href="./notes/idempotent-webhooks.html">
+                <span>Read Engineering Note</span>
+                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">
+                <span>Inspect Python Repo</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
@@ -911,111 +1041,6 @@
                   </div>
                 </li>
               </ul>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="sec-verifiable">
-        <h2 id="sec-verifiable">Verifiable Systems, Audit Controls &amp; Engineering Notes</h2>
-        <p class="section-lead">
-          Tamper-evident ledgers, pre-release fault verification, payment idempotency, real-time streaming, and edge diagnostics built to back operational deployments with automated proof. Read the <a href="./notes/distributed-systems-suite.html">AI governance, audit ledger, and verification architecture note</a> or explore individual write-ups below.
-        </p>
-
-        <div class="grid-two">
-          <article class="entry">
-            <div class="entry-body">
-              <a class="preview-frame" href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live VeriLedger Tamper-Evident Audit Ledger console">
-                <img src="./demos/og-veriledger.png?v=20261218" alt="VeriLedger static-musl Rust cryptographic Merkle audit ledger architecture card showing checked i64 double-entry triggers, length-framed SHA-256 chain, Kafka outbox tail-50 re-hydrator, and measured benchmarks" width="1200" height="630" loading="lazy" decoding="async" />
-              </a>
-              <div class="entry-head">
-                <h3>VeriLedger - Tamper-Evident Audit Ledger</h3>
-                <span class="entry-scope">Live console · 3/3 CI</span>
-              </div>
-              <p>
-                Append-only double-entry audit journal with tamper-evident SHA-256 Merkle verification and synthetic Peppol BIS 3.0, EU ViDA, and JP-PINT invoice checks. Pairs checked integer-cent accounting (zero floats) and PostgreSQL deferred balance triggers with a static-musl Rust REST/gRPC service and Kafka outbox tail re-hydrator (10k-case Proptest; Criterion: 27.9 us append, 7.53 ms 1k-chain verify; in-memory/mock-Kafka: 459.9 req/s, 12.3 ms p50, 11.2-20.3 MB RSS).
-              </p>
-              <p class="entry-stack">
-                <strong>Stack:</strong> Rust (static musl), PostgreSQL 16, Axum REST, Tonic 0.14 gRPC, Apache Kafka / Redpanda, Next.js 15.1.6, Proptest, OpenTelemetry, Cloudflare Workers
-              </p>
-            </div>
-            <div class="entry-links">
-              <a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Live Console</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">
-                <span>Source Code</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="./notes/distributed-systems-suite.html#veriledger">
-                <span>Architecture Note</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="entry">
-            <div class="entry-body">
-              <a class="preview-frame" href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard Verification and Trace Waterfall console">
-                <img src="./demos/og-actguard-chaos.png?v=20261218" alt="ActGuard Verification, Trace, and Cloud CI Suite architecture card showing W3C Trace Waterfall spans, consolidated 512 MB Render image, 3-node kind Helm pod-kill CI, and GCP/AWS OpenTofu mock CI" width="1200" height="630" loading="lazy" decoding="async" />
-              </a>
-              <div class="entry-head">
-                <h3>ActGuard Verification, Trace &amp; Cloud CI Suite</h3>
-                <span class="entry-scope">Live console · 8/8 CI</span>
-              </div>
-              <p>
-                Pre-release fault verification engine and live Next.js W3C Trace Waterfall console on Cloudflare Workers that prove approval and ledger invariants under injected failures using deterministic non-LLM checks. Ships a Python 3.12 FastAPI harness (pure-HTTP OTLP) and 512 MB Render container alongside CI/IaC-verified 3-node <code>kind</code> Helm v3 pod-kill checks, dual-cloud GCP/AWS OpenTofu validation, and <code>k6</code> load scripts.
-              </p>
-              <p class="entry-stack">
-                <strong>Stack:</strong> Python 3.12, FastAPI, Pydantic v2, Next.js 15.1.6, TypeScript 5.7, OpenTelemetry, Docker, CI/IaC (Helm v3, kind, OpenTofu 1.8+, k6), Cloudflare Workers, Pytest, Vitest, Playwright
-              </p>
-            </div>
-            <div class="entry-links">
-              <a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
-                <span>Live Console</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">
-                <span>Source Code</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="./notes/distributed-systems-suite.html#chaos-iac">
-                <span>Architecture Note</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="entry full">
-            <div class="featured-body">
-              <div class="entry-body">
-                <div class="entry-head">
-                  <h3>Idempotent Payment Webhook &amp; Integer-Cent Ledger</h3>
-                  <span class="entry-scope">Clean-room Python · 24/24 CI tests</span>
-                </div>
-                <p>
-                  Dependency-free Python 3 reference preventing duplicate charges and float drift in billing pipelines. Enforces raw-body <code>HMAC-SHA256</code> with optional timestamp replay windows, strict UTF-8/JSON/<code>bool</code>-as-<code>int</code> validation, transactional <code>UNIQUE(event_id)</code> deduplication, settled/staged/dead-letter routing, outbound timeout reconciliation, and context-manager cleanup across Python 3.10-3.13 CI.
-                </p>
-                <p class="entry-stack">
-                  <strong>Stack:</strong> Python 3, SQLite, HMAC-SHA256, unittest, GitHub Actions
-                </p>
-              </div>
-              <div class="featured-media">
-                <a class="preview-frame" href="./notes/idempotent-webhooks.html" aria-label="Read Idempotent Payment Webhook and Integer-Cent Ledger engineering note">
-                  <img src="./demos/og-webhook-ledger.png?v=20261214c" alt="Idempotent Payment Webhook and Integer-Cent Ledger architecture showing raw-body HMAC-SHA256 verification, SQLite UNIQUE event deduplication, integer-cent parity checks, and outbound timeout reconciliation" width="1200" height="630" loading="lazy" decoding="async" />
-                </a>
-              </div>
-            </div>
-            <div class="entry-links">
-              <a href="./notes/idempotent-webhooks.html">
-                <span>Read Engineering Note</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
-              <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Python Repo</span>
-                <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
             </div>
           </article>
 
@@ -1060,6 +1085,92 @@
               </a>
             </div>
           </article>
+
+          <div class="grid-three" aria-label="Customer-ops Gemini Workers sandboxes">
+            <article class="entry compact">
+              <div class="entry-body">
+                <a class="preview-frame" href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Store E-Commerce AI Supervisor sandbox">
+                  <img src="./demos/og-ecom-orchestrator.png?v=20261214c" alt="Multi-Store E-Commerce AI Supervisor sandbox showing single-use HMAC-SHA256 write approvals and HTTP 429 retry recovery" width="1200" height="630" loading="lazy" decoding="async" />
+                </a>
+                <div class="entry-head">
+                  <h3>E-Com AI Supervisor</h3>
+                  <span class="entry-scope">35/35 smoke</span>
+                </div>
+                <p>
+                  Workers read/write orchestrator gating store mutations behind single-use HMAC-SHA256 approvals and HTTP 429 backoff.
+                </p>
+                <p class="entry-stack">
+                  <strong>Stack:</strong> Workers, JS, Gemini Flash, HMAC
+                </p>
+              </div>
+              <div class="entry-links">
+                <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                  <span>Sandbox</span>
+                  <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="https://github.com/JPili/ecom-agent-orchestrator" target="_blank" rel="noopener noreferrer">
+                  <span>Repo</span>
+                  <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="entry compact">
+              <div class="entry-body">
+                <a class="preview-frame" href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Channel AI Lead-Ops Agent sandbox">
+                  <img src="./demos/og-meridian-ops.png" alt="Meridian multi-channel AI lead dispatch console with pre-LLM TCPA opt-out and prompt-injection gates" width="1200" height="630" loading="lazy" decoding="async" />
+                </a>
+                <div class="entry-head">
+                  <h3>AI Lead-Ops Agent</h3>
+                  <span class="entry-scope">9/9 suites</span>
+                </div>
+                <p>
+                  Workers lead qualification agent with deterministic pre-LLM TCPA opt-out, injection gates, and Flash failover.
+                </p>
+                <p class="entry-stack">
+                  <strong>Stack:</strong> Workers, JS, Gemini Flash, JSON
+                </p>
+              </div>
+              <div class="entry-links">
+                <a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                  <span>Sandbox</span>
+                  <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="https://github.com/JPili/ai-lead-ops-agent" target="_blank" rel="noopener noreferrer">
+                  <span>Repo</span>
+                  <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="entry compact">
+              <div class="entry-body">
+                <a class="preview-frame" href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live E-Commerce AI Support and Order Triage sandbox">
+                  <img src="./demos/og-ai-triage.png" alt="Northwind Roasters AI support and order triage desk showing anti-leakage order lookup and structured webhook JSON output" width="1200" height="630" loading="lazy" decoding="async" />
+                </a>
+                <div class="entry-head">
+                  <h3>E-Com Order Triage</h3>
+                  <span class="entry-scope">11/11 groups</span>
+                </div>
+                <p>
+                  Workers order support desk pairing pre-LLM injection refusals, anti-leakage lookup, and webhook JSON output.
+                </p>
+                <p class="entry-stack">
+                  <strong>Stack:</strong> Workers, JS, Gemini Flash, JSON
+                </p>
+              </div>
+              <div class="entry-links">
+                <a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
+                  <span>Sandbox</span>
+                  <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="https://github.com/JPili/ecom-ai-triage-agent" target="_blank" rel="noopener noreferrer">
+                  <span>Repo</span>
+                  <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -1067,16 +1178,16 @@
         <h2 id="sec-stack">Core Capabilities &amp; Technical Stack</h2>
         <div class="stack-list">
           <div class="stack-box">
-            <h3>AI Governance, Guardrails &amp; Live Sandboxes</h3>
-            <p>Fail-closed approval gateways, SQL four-eyes RBAC, stop-ship crash quarantine, Model Context Protocol (MCP) tool and smuggling guards, deterministic pre-LLM TCPA and prompt-injection gates, Gemini API (Live and Flash failover), single-use HMAC-SHA256 write approvals, and live synthetic customer-ops sandboxes</p>
+            <h3>Control Planes, Guardrails &amp; Real-Time Voice</h3>
+            <p>Fail-closed approval gateways, SQL four-eyes RBAC, stop-ship crash quarantine, Model Context Protocol (MCP) guards, <code>wazero</code> WASI &amp; Firecracker KVM sandboxing, Temporal workflow replay, WebRTC (<code>pc1 &lt;-&gt; pc2</code>), <code>AudioWorklet</code>, LiveKit SFU, NVIDIA L4 GPU inference (<code>Kokoro-82M</code>, <code>faster-whisper</code>, <code>Qwen2.5</code>), and Gemini API (Live and Flash failover)</p>
           </div>
           <div class="stack-box">
-            <h3>Full-Stack Delivery, B2B ERP &amp; Operational APIs</h3>
-            <p>TypeScript 5.7 / JavaScript (Next.js 15, React 19, Node.js), Python 3.12 (FastAPI, Pydantic v2, asyncio, httpx), PHP 8.3 and WordPress, Cloudflare Workers and Durable Objects, B2B Order-to-Cash ERP (booklet serials, AR/SOA aging, reversible rollbacks), Microsoft Graph API (X.509 OAuth 2.0), OAuth 2.0 / OIDC, and DNS-over-HTTPS</p>
+            <h3>Systems Languages, B2B ERP &amp; Edge APIs</h3>
+            <p>Go 1.27 (ConnectRPC, pgx/v5), Rust (static musl, Axum, Tonic gRPC, <code>wasm-bindgen</code>), TypeScript 5.7 / Next.js 15 / React 19, Python 3.12 (FastAPI, Pydantic v2, asyncio, httpx), PHP 8.3 &amp; MySQL (17-module Order-to-Cash ERP + PHP-to-Go strangler routing), Cloudflare Workers &amp; Durable Objects, Google Cloud Run, Microsoft Graph API (X.509 OAuth 2.0), OIDC, and DNS-over-HTTPS</p>
           </div>
           <div class="stack-box">
-            <h3>Ledgers, Verification Controls &amp; Cloud/CI Depth</h3>
-            <p>PostgreSQL 16 / Neon, MySQL, SQLite, Go 1.27 (ConnectRPC, pgx/v5), Rust (Axum, Tonic gRPC), SHA-256 Merkle ledgers, Peppol / EU ViDA / JP-PINT checks, Apache Kafka / Redpanda, test-mode Stripe HMAC, OpenTelemetry, Docker, CI/IaC-verified Helm v3 / kind / OpenTofu / k6, Playwright, Vitest, Pytest, Proptest, PHPUnit, Jest</p>
+            <h3>Ledgers, Formal Verification &amp; Cloud/CI</h3>
+            <p>PostgreSQL 16 / Neon, SQLite, <code>chDB</code> / ClickHouse Parquet analytics, SHA-256 Merkle ledgers, Kani CBMC formal proofs, TLA+ &amp; Proptest, Peppol / EU ViDA / JP-PINT / ISO 20022 / Swiss QR-bill / Base-Sepolia USDC checks, Apache Kafka, OpenTelemetry, CI/IaC-verified Helm v3 / <code>kind</code> / OpenTofu / <code>k6</code>, Playwright, Vitest, Pytest, PHPUnit, Jest</p>
           </div>
         </div>
       </section>

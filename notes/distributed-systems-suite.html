@@ -10,33 +10,33 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jpili.github.io/notes/distributed-systems-suite.html" />
   <meta property="og:title" content="Fail-Closed AI Governance, Audit Ledger &amp; Verification Suite | Engineering Note | Joshua Pili" />
-  <meta property="og:description" content="Cross-repo fail-closed controls across ActGuard (AI action approvals, four-eyes RBAC, MCP guards), VeriLedger (SHA-256 Merkle audit trail, Peppol/ViDA/JP-PINT), and ActGuard-Infra-Chaos (non-LLM fault verification, W3C Trace Waterfall, CI-verified IaC)." />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-actguard.png?v=20261218" />
+  <meta property="og:description" content="Cross-repo fail-closed controls across ActGuard (AI action approvals, four-eyes RBAC, MCP, WASI/Firecracker/Temporal), VeriLedger (SHA-256 Merkle ledger, Kani/WASM, Peppol/ISO 20022/QR/USDC), and ActGuard-Infra-Chaos (chDB Q1..Q4, L4 RLVR, W3C Trace Waterfall, CI-verified IaC)." />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-actguard.png?v=20261224" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="ActGuard, VeriLedger, and ActGuard-Infra-Chaos architecture card showing lease fencing, four-eyes SQL RBAC, MCP smuggling guard, and zero-wake edge gate" />
+  <meta property="og:image:alt" content="ActGuard, VeriLedger, and ActGuard-Infra-Chaos architecture card showing lease fencing, four-eyes SQL RBAC, MCP smuggling guard, WASI/Firecracker latency, and zero-wake edge gate" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Fail-Closed AI Governance, Audit Ledger &amp; Verification Suite | Engineering Note | Joshua Pili" />
-  <meta name="twitter:description" content="Four-eyes AI approval gateway, tamper-evident SHA-256 double-entry audit ledger, and non-LLM fault verification with live W3C trace consoles and CI-verified IaC." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-actguard.png?v=20261218" />
+  <meta name="twitter:description" content="Four-eyes AI approval gateway, tamper-evident SHA-256 double-entry audit ledger, and chDB/RLVR fault verification with live W3C trace consoles and Cloud Run / Workers edge gates." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-actguard.png?v=20261224" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Fail-Closed AI Governance, Audit Ledger & Verification Suite",
-    "description": "Engineering note on a three-repository fail-closed AI governance, audit ledger, and verification suite across TypeScript, Python 3.12, Go 1.27, Rust, and PostgreSQL 16 covering four-eyes approvals, lease fencing, checked i64 Merkle ledgers, Kafka outbox re-hydration, zero-wake Cloudflare Workers edge gates, and CI-verified Helm v3 and OpenTofu.",
+    "description": "Engineering note on a three-repository fail-closed AI governance, audit ledger, and verification suite across TypeScript, Python 3.12, Go 1.27, Rust, and PostgreSQL 16 covering four-eyes approvals, lease fencing, wazero WASI and Firecracker KVM sandboxing, Kani CBMC Merkle ledgers, chDB Q1..Q4 analytics, Cloud Run, Cloudflare Workers L1/L2 edge gates, and CI-verified Helm v3 and OpenTofu.",
     "url": "https://jpili.github.io/notes/distributed-systems-suite.html",
     "mainEntityOfPage": "https://jpili.github.io/notes/distributed-systems-suite.html",
-    "image": "https://jpili.github.io/demos/og-actguard.png?v=20261218",
+    "image": "https://jpili.github.io/demos/og-actguard.png?v=20261224",
     "datePublished": "2026-12-18",
-    "dateModified": "2026-12-18",
+    "dateModified": "2026-12-24",
     "inLanguage": "en",
     "author": {
       "@type": "Person",
       "name": "Joshua Pili",
       "url": "https://jpili.github.io/"
     },
-    "keywords": ["AI Governance", "Fail-Closed Approvals", "MCP", "PostgreSQL 16", "TypeScript", "Python 3.12", "FastAPI", "Go 1.27", "Rust", "ConnectRPC", "Tonic gRPC", "Apache Kafka", "Cloudflare Workers", "OpenTelemetry", "Helm v3", "OpenTofu"]
+    "keywords": ["AI Governance", "Fail-Closed Approvals", "MCP", "PostgreSQL 16", "TypeScript", "Python 3.12", "FastAPI", "Go 1.27", "Rust", "ConnectRPC", "Tonic gRPC", "Apache Kafka", "Cloudflare Workers", "Cloud Run", "chDB", "Kani", "WebAssembly", "OpenTelemetry", "Helm v3", "OpenTofu"]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -374,12 +374,13 @@
       <header class="note-head">
         <h1>Fail-Closed AI Governance, Audit Ledger &amp; Verification Suite</h1>
         <p class="note-meta">
-          ActGuard, VeriLedger &amp; ActGuard-Infra-Chaos · Live Edge Consoles &amp; CI/IaC Suite · TypeScript 5.7, Python 3.12, Go 1.27, Rust (musl), PostgreSQL 16, Kafka, OpenTelemetry · 5/5 + 3/3 + 8/8 CI
+          ActGuard, VeriLedger &amp; ActGuard-Infra-Chaos · Live Edge Consoles &amp; CI/IaC Suite · TypeScript 5.7, Python 3.12, Go 1.27, Rust (musl + WASM), PostgreSQL 16, Kafka, OpenTelemetry · 6-job + 5-job + 8-job CI
         </p>
         <div class="note-actions">
           <a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">ActGuard Console</a>
           <a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">VeriLedger Console</a>
           <a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Trace &amp; Verification Console</a>
+          <a href="https://turnbench-rtc.basespan.workers.dev" target="_blank" rel="noopener noreferrer">TurnBench RTC Console</a>
           <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">VeriLedger Repo</a>
           <a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">Verification &amp; IaC Repo</a>
         </div>
@@ -390,10 +391,10 @@
         Autonomous tool calls, financial journals, and pre-release verification fail in different ways, yet they sit on the same operational path. Bundling policy enforcement, tamper-evident accounting, and fault testing into one runtime blurs trust boundaries and lets a bug in the evaluator hide a failure in the control plane.
       </p>
       <p>
-        This suite splits responsibilities across three public repositories connected by narrow wire contracts: <strong>ActGuard</strong> (TypeScript 5.7 / Next.js 15 / Go 1.27 / PostgreSQL 16) enforces fail-closed human approvals, four-eyes RBAC, and MCP/webhook guards; <strong>VeriLedger</strong> (static-musl Rust / Axum / Tonic 0.14 gRPC / Kafka) records tamper-evident double-entry journals and Peppol/ViDA/JP-PINT checks via <code>veriledger.v1</code>; and <strong>ActGuard-Infra-Chaos</strong> (Python 3.12 FastAPI / OpenTelemetry / CI-verified Helm v3 and OpenTofu) proves those controls under injected faults with deterministic non-LLM checks and a live W3C Trace Waterfall console.
+        This suite splits responsibilities across three public repositories connected by narrow wire contracts: <strong>ActGuard</strong> (TypeScript 5.7 / Next.js 15 / Go 1.27 / PostgreSQL 16) enforces fail-closed human approvals, four-eyes RBAC, MCP/webhook guards, pure-Go <code>wazero</code> WASI sandboxing, and Temporal workflow replay; <strong>VeriLedger</strong> (static-musl Rust / Axum / Tonic 0.14 gRPC / WASM / Kafka) records Kani-verified tamper-evident double-entry journals and Peppol/ViDA/JP-PINT/ISO 20022/USDC checks via <code>veriledger.v1</code>; and <strong>ActGuard-Infra-Chaos</strong> (Python 3.12 FastAPI / embedded <code>chDB</code> / Hypothesis RLVR / OpenTelemetry / CI-verified Helm v3 and OpenTofu) proves those controls under injected faults with deterministic non-LLM checks and a live W3C Trace Waterfall console.
       </p>
       <p>
-        Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers, Neon PostgreSQL 16, Render, and Aiven Kafka. Kubernetes 3-node <code>kind</code> pod-kill chaos, dual-cloud OpenTofu modules, and <code>k6</code> load scripts are CI/IaC-verified in GitHub Actions rather than kept idling on paid cloud clusters.
+        Live consoles run on synthetic zero-PII fixtures behind Cloudflare Workers (<code>Worker isolate RAM (15s) + GlobalGateDO SQLite</code>), Neon PostgreSQL 16 (<code>0.25 CU</code> fixed), Google Cloud Run (<code>actguard-suite-core</code> <code>min=1</code> always-warm; <code>actguard-chaos-eval</code> <code>min=0</code>), managed serverless Kafka, and Cloud Run Job <code>NVIDIA L4</code>. Kubernetes 3-node <code>kind</code> pod-kill chaos, dual-cloud GCP/AWS + <code>U4</code> 3-node multi-silicon OpenTofu modules, and <code>k6</code> load scripts are CI/IaC-verified in GitHub Actions rather than kept idling on paid cloud clusters.
       </p>
 
       <h2 id="actguard">ActGuard: Lease Fencing, Four-Eyes SQL RBAC &amp; MCP Smuggling</h2>
@@ -421,7 +422,7 @@ UPDATE actions
         At the ingress boundary, <code>POST /mcp</code> and <code>actguard mcp-proxy</code> normalize tool names, reject zero-width characters, control bytes, combining marks, and path separators with JSON-RPC <code>-32003 POLICY_TOOL_BLOCKED</code>, and pause unapproved write verbs with <code>-32004 APPROVAL_REQUIRED</code>. Webhook ingestion at <code>POST /api/webhooks/stripe</code> verifies raw-body <code>HMAC-SHA256</code> within a +/-300-second window, deduplicates on <code>UNIQUE (provider, event_id)</code> with <code>payload_sha256</code> mismatch detection, and enforces a <code>whsec_test_*</code> startup guard so evaluation builds cannot accept live-mode Stripe secrets.
       </p>
       <p>
-        Production auth defaults fail-closed (<code>ACTGUARD_SANDBOX_MODE=false</code>), requiring <code>RS256</code> or <code>ES256</code> OIDC JWKS and constant-time <code>X-Origin-Secret</code> checks across non-<code>/healthz</code> routes. The 5/5 CI pipeline exercises a 50-goroutine PostgreSQL 16 <code>-race</code> concurrency suite, <code>@jpili/actguard</code> SDK/CLI/GitHub Action Vitest tests, Playwright E2E, and Trivy/Gitleaks scans.
+        Production auth defaults fail-closed (<code>ACTGUARD_SANDBOX_MODE=false</code>), requiring <code>RS256</code> or <code>ES256</code> OIDC JWKS and constant-time <code>X-Origin-Secret</code> checks across non-<code>/healthz</code> routes. Signed ephemeral GCP benchmarks (<code>c3-standard-4</code>, <code>n2-standard-4</code> <code>/dev/kvm</code>, and <code>e2-standard-4</code> <code>k6</code>) record Go <code>MemStore</code> <strong>29.5 us</strong> submit / <strong>398.1 ns</strong> parallel dedup (<strong>33.9k</strong> / <strong>2.51M ops/s</strong>), Firecracker v1.10.1 <strong>243.23 ms</strong> p50 cold boot (<strong>14.78 ms</strong> <code>instance_start_api</code>) vs pure-Go <code>wazero</code> WASI <strong>0.1612 ms</strong> p50 (<strong>4,820 ops/s</strong>) and Temporal deterministic replay <strong>0.4758 ms</strong> p50, and <code>k6</code> HTTP load of <strong>38,094 reqs</strong> at <strong>1,900.68 req/s</strong>, <strong>3.47 ms</strong> p50 / <strong>20.96 ms</strong> p95 (0 errors). The 6-job CI pipeline exercises a 50-goroutine PostgreSQL 16 <code>-race</code> concurrency suite, TLA+ formal invariants and Go fuzz targets, <code>@jpili/actguard</code> SDK/CLI/GitHub Action Vitest tests, Playwright E2E, and Trivy/Gitleaks scans.
       </p>
 
       <h2 id="veriledger">VeriLedger: Checked i64 Double-Entry, Merkle Chain &amp; Tail-50 Re-Hydration</h2>
@@ -442,18 +443,18 @@ SELECT head_seq, head_hash FROM ledger_state WHERE id = 1 FOR UPDATE;</code></pr
         A background relay publishes outbox rows to Kafka / Redpanda via pure-Rust <code>rskafka</code> and <code>rustls</code> with 5-byte Karapace framing. Because ephemeral or free-tier Kafka brokers can reset topics to <code>high_watermark == 0</code> while PostgreSQL retains history, a startup and 60-second Tail-50 Re-Hydrator clears stale prior-generation <code>kafka_offset</code> values on older rows and republishes up to the latest 50 committed entries idempotently without touching <code>audit_entries</code> or breaking the Merkle chain.
       </p>
       <p>
-        Pure-Rust XML/JSON validators check synthetic Peppol BIS 3.0, EU ViDA, and JP-PINT (zero-decimal <code>JPY</code>, <code>^T[0-9]{13}$</code> issuer ID) invoices before committing balanced journal lines. Measured on the release binary (3/3 CI): Criterion microbenchmarks report <strong>27.9 us</strong> append and <strong>7.53 ms</strong> 1,000-entry chain verification; an 8-worker <code>InMemoryStore</code> + <code>MockKafkaBroker</code> HTTP load run (1,600 requests, 0 failed) measured <strong>459.9 req/s</strong>, <strong>12.3 ms p50</strong>, and <strong>11.2-20.3 MB RSS</strong> inside a static-musl <code>distroless:nonroot</code> image under 25 MB.
+        Pure-Rust XML/JSON and ABI validators check synthetic Peppol BIS 3.0, EU ViDA, JP-PINT (zero-decimal <code>JPY</code>, <code>^T[0-9]{13}$</code> issuer ID), ISO 20022 <code>pacs.008</code>, Swiss QR-bill, and Base-Sepolia USDC 3-way tie-out entries before committing balanced journal lines, backed by 4 Kani CBMC formal harnesses (with 3 CI mutation kills) and a <code>&lt; 350 KB</code> gzipped WebAssembly browser verifier. Signed <code>c3-standard-4</code> benchmarks (5-job CI) record Criterion <strong>5.22 us</strong> <code>append_entry</code>, <strong>526.28 us</strong> 1,000-entry verify, <strong>19.25 us</strong> Peppol XML, and <strong>21.32 us</strong> JP-PINT XML; static-musl throughput of <strong>797,873 ops/s</strong> (<strong>1.25 us/op</strong>) Merkle append, <strong>669.1 us</strong> per 1,000-entry verify (<strong>1.49M entries/s</strong>), <strong>85,735 ops/s</strong> ISO 20022 <code>pacs.008</code>, <strong>479,818 ops/s</strong> Swiss QR-bill, and <strong>48,397 ops/s</strong> USDC 3-way tie-out; and <code>k6</code> HTTP load of <strong>12,816 reqs</strong> at <strong>637.10 req/s</strong>, <strong>9.55 ms</strong> p50 / <strong>73.76 ms</strong> p95 (0 errors) alongside a live 15-minute Base-Sepolia USDC Cron (<code>&lt;= 150</code>-block window) inside a static-musl <code>distroless:nonroot</code> image under 25 MB.
       </p>
 
-      <h2 id="chaos-iac">Zero-Wake Edge Gate, Consolidated 512 MB Image &amp; Exogenous Chaos</h2>
+      <h2 id="chaos-iac">Zero-Wake Edge Gate, chDB Analytics, NVIDIA L4 RLVR &amp; Exogenous Chaos</h2>
       <p>
-        Running live evaluation consoles on sleeping origin compute (Render Free) and scale-to-zero PostgreSQL (Neon Free) breaks if passive page views wake compute or duplicate cron triggers drain free-tier budgets. All three edge Workers read Neon directly over HTTPS for <code>GET /api/snapshot</code> with explicit <code>15s</code> fresh TTL / <code>60s</code> stale-while-revalidate caching in <code>caches.default</code> (casting 64-bit SQL IDs and timestamps to <code>::text</code> in <code>actguard</code> and <code>actguard-infra-chaos</code>, and safe-parsing Neon JSON integers in <code>veriledger</code>) and zero origin wakeups.
+        Running live evaluation consoles on scale-to-zero Neon PostgreSQL 16 (<code>0.25 CU</code> fixed) and Cloud Run compute breaks if passive page views wake databases or duplicate cron triggers exhaust free-tier budgets. All suite edge Workers read Neon directly over HTTPS for <code>GET /api/snapshot</code> using a two-tier <strong>Worker isolate RAM (15s fresh / 60s stale-while-revalidate) + <code>GlobalGateDO</code> SQLite <code>snapshot_cache</code></strong> (replacing <code>*.workers.dev</code>-volatile edge cache APIs, casting 64-bit SQL IDs and timestamps to <code>::text</code> in <code>actguard</code> and <code>actguard-infra-chaos</code>, and safe-parsing Neon JSON integers in <code>veriledger</code>) with zero origin wakeups.
       </p>
       <p>
-        Mutating requests enforce <code>Sec-Fetch-Site</code> / <code>Origin</code>, strict <code>415</code> JSON-only media types, 16 KB body caps, per-IP rate limits (<code>6/60s</code> on <code>actguard</code> and <code>actguard-infra-chaos</code>; <code>30/60s</code> on <code>veriledger</code>), a fail-closed SQLite Durable Object gate (<code>GlobalGateDO</code>: <code>30/60s</code> global cap plus single-flight wake latching on <code>actguard</code> [15s cooldown / 60s active TTL] and <code>actguard-infra-chaos</code>; 500 writes/UTC day quota on <code>veriledger</code>), and a 2,500 ms origin timeout returning <code>202 warming_up</code> while waking Render asynchronously. <code>actguard</code> is the suite's sole owner of the <code>0 */12 * * *</code> Cloudflare Cron for snapshot refresh and Aiven Kafka heartbeat self-heal.
+        Mutating requests enforce <code>Sec-Fetch-Site</code> / <code>Origin</code>, strict <code>415</code> JSON-only media types, 16 KB body caps, partitioned per-IP rate limits (<code>6/60s</code> mutations vs <code>60/60s</code> <code>RL_READ_IP</code> reads), a fail-closed SQLite Durable Object gate (<code>GlobalGateDO</code>: <code>300</code> writes/UTC-day and <code>11.5h/UTC-day</code> Neon awake-time budget, plus explicit <code>(method, pathname)</code> allowlists preventing unmounted <code>404</code> floods from poisoning <code>billing_state</code>), and a 2,500 ms origin timeout returning <code>202 warming_up</code> while waking Cloud Run asynchronously. <code>actguard</code> owns the <code>0 */12 * * *</code> Cloudflare Cron for snapshot refresh and Kafka heartbeat self-heal, while <code>veriledger</code> runs the <code>*/15 * * * *</code> Base-Sepolia USDC Cron.
       </p>
       <p>
-        To keep the live backend inside one 512 MB container without duplicating services, <code>actguard-infra-chaos</code> ships a multi-target <code>docker/Dockerfile</code>. The default <code>render-consolidated</code> target pulls official GHCR images for <code>/actguard</code> (running as PID 1 with <code>GOMEMLIMIT=140MiB</code> and <code>GOGC=50</code>) and static-musl <code>/veriledger</code> (<code>:50051</code> h2c gRPC / <code>:8081</code> REST), and lazy-spawns a single-worker Python 3.12 FastAPI <code>chaos-engine</code> (pure-HTTP OTLP, zero <code>grpcio</code>, auto-reaped after 5 minutes idle). W3C <code>traceparent</code> headers propagate across all hops into a 5,000-row <code>otel_spans</code> PostgreSQL ring buffer displayed by the static Next.js 15 Trace Waterfall console.
+        In Google Cloud Run, <code>actguard-suite-core</code> (<code>min=1</code> always-warm, <code>gcr.io/distroless/static-debian12:nonroot</code>) runs Go PID 1 <code>/actguard</code> (<code>GOMEMLIMIT=140MiB</code>, <code>GOGC=50</code>) supervising static-musl <code>/veriledger</code> (<code>:50051</code> h2c gRPC / <code>:8081</code> REST), while <code>actguard-chaos-eval</code> (<code>min=0</code>) hosts the Python 3.12 FastAPI <code>chaos-engine</code> (pure-HTTP OTLP, zero <code>grpcio</code>), embedded <code>chDB</code> <code>Q1..Q4</code> analytics (querying <strong>69,917</strong> OTel spans in a <strong>1.96 MiB</strong> / <strong>2,058,160 B</strong> Parquet file in <strong>27.9 ms</strong>), and Hypothesis RLVR grading. A companion Cloud Run Job on <code>NVIDIA L4</code> (<code>U2a-CRJ</code>, <code>Qwen2.5-1.5B-Instruct</code>, <code>bfloat16</code>) measures <strong>31.57 ms</strong> p50 TTFT and <strong>33.67 tok/s</strong> p50 decode. W3C <code>traceparent</code> headers propagate into a 5,000-row <code>otel_spans</code> PostgreSQL ring buffer displayed by the static Next.js 15 Trace Waterfall console.
       </p>
 
       <div class="table-wrap" tabindex="0" role="region" aria-label="Live runtime versus GitHub Actions CI and IaC verification scope">
@@ -467,19 +468,19 @@ SELECT head_seq, head_hash FROM ledger_state WHERE id = 1 FOR UPDATE;</code></pr
           </thead>
           <tbody>
             <tr>
-              <td><strong>ActGuard (5/5 CI)</strong></td>
-              <td>Workers + <code>GlobalGateDO</code>, Neon HTTPS snapshot, Render Go PID 1, test-mode <code>whsec_test_*</code> HMAC</td>
-              <td>50-goroutine PG16 <code>-race</code>, <code>buf</code> lint/breaking, migration up/down/up, Vitest, Playwright E2E, Trivy</td>
+              <td><strong>ActGuard (6-job CI)</strong></td>
+              <td>Workers + <code>GlobalGateDO</code> SQLite, Worker isolate RAM (15s), Neon PG16 (<code>0.25 CU</code>), Cloud Run <code>actguard-suite-core</code> (<code>min=1</code>), test-mode <code>whsec_test_*</code> HMAC</td>
+              <td>50-goroutine PG16 <code>-race</code>, <code>buf</code> lint/breaking, migration up/down/up, TLA+ &amp; fuzz, <code>wazero</code>/Firecracker/Temporal/<code>k6</code> bench, Vitest, Playwright E2E, Trivy</td>
             </tr>
             <tr>
-              <td><strong>VeriLedger (3/3 CI)</strong></td>
-              <td>Workers edge, static-musl Rust binary (<code>&lt;25 MB</code>), Tonic gRPC + Axum REST, Neon + Aiven Kafka</td>
-              <td>10,000-case Proptest, PG16 trigger &amp; re-hydrator tests, Criterion &amp; in-memory/mock-Kafka bench, cargo-audit</td>
+              <td><strong>VeriLedger (5-job CI)</strong></td>
+              <td>Workers edge + <code>GlobalGateDO</code>, static-musl Rust binary (<code>&lt;25 MB</code>), Tonic gRPC + Axum REST, shared <code>actguard-suite-core</code> (<code>min=1</code>), Neon PG16 + serverless Kafka + <code>*/15</code> Base-Sepolia Cron</td>
+              <td>Kani CBMC 4 proofs + 3 mutation kills, <code>&lt;350 KB</code> WASM gate, 10k-case Proptest, PG16 trigger &amp; re-hydrator tests, Criterion/musl/<code>k6</code> bench, ClickHouse parity, cargo-audit</td>
             </tr>
             <tr>
-              <td><strong>Chaos &amp; IaC (8/8 CI)</strong></td>
-              <td>Static Next.js W3C Waterfall UI on Workers, lazy FastAPI chaos engine (5 presets, non-LLM oracles)</td>
-              <td><code>--target standalone-ci</code> 512 MB / 0.1 vCPU soak, Helm v3 (PDB/HPA/NetPol) in 3-node <code>kind</code> pod-kill + <code>k6</code>, GCP/AWS OpenTofu (<code>tofu test</code>, <code>tflint</code>, <code>checkov</code>)</td>
+              <td><strong>Chaos &amp; IaC (8-job CI)</strong></td>
+              <td>Static Next.js W3C Waterfall + <code>chDB</code>/RLVR UI on Workers, Cloud Run <code>actguard-chaos-eval</code> (<code>min=0</code>), Neon PG16 (<code>0.25 CU</code>), Cloud Run Job <code>NVIDIA L4</code></td>
+              <td>512 MB / 0.1 vCPU container soak, Helm v3 (PDB/HPA/NetPol) in 3-node <code>kind</code> pod-kill + <code>k6</code>, GCP/AWS + <code>U4</code> OpenTofu (<code>tofu test</code>, <code>tflint</code>, <code>checkov</code>), Trivy &amp; Gitleaks</td>
             </tr>
           </tbody>
         </table>
@@ -487,10 +488,10 @@ SELECT head_seq, head_hash FROM ledger_state WHERE id = 1 FOR UPDATE;</code></pr
 
       <h2>Where This Architecture Stops Fitting</h2>
       <p>
-        Every design choice above trades horizontal write scaling for deterministic single-region correctness and a zero-idle cost floor. Serializing journal sequence numbers on one PostgreSQL <code>ledger_state</code> row and publishing to Kafka partition <code>0</code> prevents sequence gaps and hash forks without consensus protocols, so multi-region active-active writes would require sharded tenant ledgers or distributed consensus.
+        Every design choice above trades horizontal write scaling for deterministic single-region correctness and a tight bounded-spend floor. Serializing journal sequence numbers on one PostgreSQL <code>ledger_state</code> row and publishing to Kafka partition <code>0</code> prevents sequence gaps and hash forks without consensus protocols, so multi-region active-active writes would require sharded tenant ledgers or distributed consensus.
       </p>
       <p>
-        Similarly, sleeping origin compute trades up to 45 seconds of cold-start <code>202 warming_up</code> latency and 15-to-60-second edge snapshot SWR for zero idle spend, while bounded non-blocking OTel span channels (<code>1,024</code> slots in Go, <code>512</code> slots in Rust; dropping new spans on saturation rather than blocking requests), the 5,000-row Postgres ring buffer, and the 50-entry Kafka tail re-hydration cap bound memory and cold-start recovery. Under sustained production traffic, callers would target always-on Go and Rust services directly with OIDC Bearer tokens and <code>X-Origin-Secret</code>, stream telemetry to long-term OTLP storage, and keep dedicated Postgres and multi-partition Kafka clusters warm.
+        Similarly, scale-to-zero Cloud Run (<code>actguard-chaos-eval</code> <code>min=0</code>), Neon auto-suspend (<code>0.25 CU</code> fixed with <code>ACTGUARD_IDLE_REAPER=false</code> and <code>VERILEDGER_IDLE_POLLING=false</code>), and 15-to-60-second L1/L2 edge snapshot caching trade cold-start <code>202 warming_up</code> latency for near-zero idle DB wakes, while bounded non-blocking OTel span channels (<code>1,024</code> slots in Go, <code>512</code> slots in Rust), the 5,000-row Postgres ring buffer, and the 50-entry Kafka tail re-hydration cap bound memory and recovery. Under sustained production traffic, callers would target always-on Go and Rust services directly with OIDC Bearer tokens and <code>X-Origin-Secret</code>, stream telemetry to long-term OTLP/ClickHouse storage, and keep dedicated Postgres and multi-partition Kafka clusters warm.
       </p>
       </article>
     </main>
