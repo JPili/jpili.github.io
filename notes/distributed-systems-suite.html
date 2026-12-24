@@ -374,7 +374,7 @@
       <header class="note-head">
         <h1>Fail-Closed AI Governance, Audit Ledger &amp; Verification Suite</h1>
         <p class="note-meta">
-          ActGuard, VeriLedger &amp; ActGuard-Infra-Chaos · Live Edge Consoles &amp; CI/IaC Suite · TypeScript 5.7, Python 3.12, Go 1.27, Rust (musl + WASM), PostgreSQL 16, Kafka, OpenTelemetry · 6-job + 5-job + 8-job CI
+          ActGuard, VeriLedger &amp; ActGuard-Infra-Chaos · Live Edge Consoles &amp; CI/IaC Suite · TypeScript 5.7, Python 3.12, Go 1.27, Rust (musl + WASM), PostgreSQL 16, Kafka, OpenTelemetry · 6-job + 6-job + 8-job CI
         </p>
         <div class="note-actions">
           <a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">ActGuard Console</a>
@@ -443,7 +443,7 @@ SELECT head_seq, head_hash FROM ledger_state WHERE id = 1 FOR UPDATE;</code></pr
         A background relay publishes outbox rows to Kafka / Redpanda via pure-Rust <code>rskafka</code> and <code>rustls</code> with 5-byte Karapace framing. Because ephemeral or free-tier Kafka brokers can reset topics to <code>high_watermark == 0</code> while PostgreSQL retains history, a startup and 60-second Tail-50 Re-Hydrator clears stale prior-generation <code>kafka_offset</code> values on older rows and republishes up to the latest 50 committed entries idempotently without touching <code>audit_entries</code> or breaking the Merkle chain.
       </p>
       <p>
-        Pure-Rust XML/JSON and ABI validators check synthetic Peppol BIS 3.0, EU ViDA, JP-PINT (zero-decimal <code>JPY</code>, <code>^T[0-9]{13}$</code> issuer ID), ISO 20022 <code>pacs.008</code>, Swiss QR-bill, and Base-Sepolia USDC 3-way tie-out entries before committing balanced journal lines, backed by 4 Kani CBMC formal harnesses (with 3 CI mutation kills) and a <code>&lt; 350 KB</code> gzipped WebAssembly browser verifier. Signed <code>c3-standard-4</code> benchmarks (5-job CI) record Criterion <strong>5.22 us</strong> <code>append_entry</code>, <strong>526.28 us</strong> 1,000-entry verify, <strong>19.25 us</strong> Peppol XML, and <strong>21.32 us</strong> JP-PINT XML; static-musl throughput of <strong>797,873 ops/s</strong> (<strong>1.25 us/op</strong>) Merkle append, <strong>669.1 us</strong> per 1,000-entry verify (<strong>1.49M entries/s</strong>), <strong>85,735 ops/s</strong> ISO 20022 <code>pacs.008</code>, <strong>479,818 ops/s</strong> Swiss QR-bill, and <strong>48,397 ops/s</strong> USDC 3-way tie-out; and <code>k6</code> HTTP load of <strong>12,816 reqs</strong> at <strong>637.10 req/s</strong>, <strong>9.55 ms</strong> p50 / <strong>73.76 ms</strong> p95 (0 errors) alongside a live 15-minute Base-Sepolia USDC Cron (<code>&lt;= 150</code>-block window) inside a static-musl <code>distroless:nonroot</code> image under 25 MB.
+        Pure-Rust XML/JSON and ABI validators check synthetic Peppol BIS 3.0, EU ViDA, JP-PINT (zero-decimal <code>JPY</code>, <code>^T[0-9]{13}$</code> issuer ID), ISO 20022 <code>pacs.008</code>, Swiss QR-bill, and Base-Sepolia USDC 3-way tie-out entries before committing balanced journal lines, backed by 4 Kani CBMC formal harnesses (with 3 CI mutation kills) and a <code>&lt; 350 KB</code> gzipped WebAssembly browser verifier. Signed <code>c3-standard-4</code> benchmarks (6-job CI) record Criterion <strong>5.22 us</strong> <code>append_entry</code>, <strong>526.28 us</strong> 1,000-entry verify, <strong>19.25 us</strong> Peppol XML, and <strong>21.32 us</strong> JP-PINT XML; static-musl throughput of <strong>797,873 ops/s</strong> (<strong>1.25 us/op</strong>) Merkle append, <strong>669.1 us</strong> per 1,000-entry verify (<strong>1.49M entries/s</strong>), <strong>85,735 ops/s</strong> ISO 20022 <code>pacs.008</code>, <strong>479,818 ops/s</strong> Swiss QR-bill, and <strong>48,397 ops/s</strong> USDC 3-way tie-out; and <code>k6</code> HTTP load of <strong>12,816 reqs</strong> at <strong>637.10 req/s</strong>, <strong>9.55 ms</strong> p50 / <strong>73.76 ms</strong> p95 (0 errors) alongside a live 15-minute Base-Sepolia USDC Cron (<code>&lt;= 150</code>-block window) inside a static-musl <code>distroless:nonroot</code> image under 25 MB.
       </p>
 
       <h2 id="chaos-iac">Zero-Wake Edge Gate, chDB Analytics, NVIDIA L4 RLVR &amp; Exogenous Chaos</h2>
@@ -473,7 +473,7 @@ SELECT head_seq, head_hash FROM ledger_state WHERE id = 1 FOR UPDATE;</code></pr
               <td>50-goroutine PG16 <code>-race</code>, <code>buf</code> lint/breaking, migration up/down/up, TLA+ &amp; fuzz, <code>wazero</code>/Firecracker/Temporal/<code>k6</code> bench, Vitest, Playwright E2E, Trivy</td>
             </tr>
             <tr>
-              <td><strong>VeriLedger (5-job CI)</strong></td>
+              <td><strong>VeriLedger (6-job CI)</strong></td>
               <td>Workers edge + <code>GlobalGateDO</code>, static-musl Rust binary (<code>&lt;25 MB</code>), Tonic gRPC + Axum REST, shared <code>actguard-suite-core</code> (<code>min=1</code>), Neon PG16 + serverless Kafka + <code>*/15</code> Base-Sepolia Cron</td>
               <td>Kani CBMC 4 proofs + 3 mutation kills, <code>&lt;350 KB</code> WASM gate, 10k-case Proptest, PG16 trigger &amp; re-hydrator tests, Criterion/musl/<code>k6</code> bench, ClickHouse parity, cargo-audit</td>
             </tr>

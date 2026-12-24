@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Joshua Pili | Resume | AI Systems, Solutions &amp; Product Deployment Engineer</title>
-  <meta name="description" content="Resume of Joshua Pili, AI Systems, Solutions, and Product Deployment Engineer. End-to-end ownership of a 17-module B2B Order-to-Cash ERP (1,350+ commits), fail-closed AI action guardrails (ActGuard), tamper-evident audit ledgers (VeriLedger), live customer-ops sandboxes, and merged OSS." />
+  <title>Joshua Pili | Resume | AI Systems, Distributed Backend &amp; Product Deployment Engineer</title>
+  <meta name="description" content="Resume of Joshua Pili, AI Systems, Distributed Backend, and Product Deployment Engineer. Built ActGuard (Go/PG16/WASI/Firecracker, 1,900.68 RPS), VeriLedger (Rust Merkle/Kani/WASM, 797k ops/s), Chaos/RLVR (chDB/L4), TurnBench-RTC (LiveKit/L4 Voice), ERP Strangler (PHP->Go), and a 17-module B2B ERP (1,356 commits)." />
   <link rel="canonical" href="https://jpili.github.io/resume.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Joshua Pili | Resume | AI Systems, Solutions &amp; Product Deployment Engineer" />
-  <meta property="og:description" content="AI Systems, Solutions, and Product Deployment Engineer shipping fail-closed AI guardrails, live customer-ops sandboxes, tamper-evident audit ledgers, a 17-module B2B ERP (1,350+ commits), and merged OSS across TypeScript, Python, Go, Rust, PostgreSQL, and Cloudflare Workers." />
+  <meta property="og:title" content="Joshua Pili | Resume | AI Systems, Distributed Backend &amp; Product Deployment Engineer" />
+  <meta property="og:description" content="Systems-first engineer shipping ActGuard (1,900.68 RPS), VeriLedger (797k ops/s Merkle/Kani/WASM), Chaos/RLVR (chDB/L4), TurnBench-RTC (206 ms L4 voice), PHP-to-Go ERP Strangler, a 17-module B2B ERP (1,356 commits), and merged OSS." />
   <meta property="og:url" content="https://jpili.github.io/resume.html" />
-  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261218b" />
+  <meta property="og:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261224" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Joshua Pili AI Systems, Solutions, and Product Deployment Engineer Resume" />
+  <meta property="og:image:alt" content="Joshua Pili AI Systems, Distributed Backend, and Product Deployment Engineer Resume" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Joshua Pili | Resume | AI Systems, Solutions &amp; Product Deployment Engineer" />
-  <meta name="twitter:description" content="AI Systems, Solutions, and Product Deployment Engineer: ActGuard approval gateway, live customer-ops sandboxes, VeriLedger audit trail, 17-module B2B ERP, and merged OSS." />
-  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261218b" />
+  <meta name="twitter:title" content="Joshua Pili | Resume | AI Systems, Distributed Backend &amp; Product Deployment Engineer" />
+  <meta name="twitter:description" content="ActGuard AI control plane, VeriLedger Rust Merkle/Kani ledger, Chaos/RLVR, TurnBench-RTC voice lab, PHP-to-Go ERP Strangler, and 17-module B2B ERP (1,356 commits)." />
+  <meta name="twitter:image" content="https://jpili.github.io/demos/og-portfolio.png?v=20261224" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -104,7 +104,7 @@
     main:focus { outline: none; }
 
     .wrap {
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 36px 20px 64px;
     }
@@ -181,7 +181,7 @@
     }
 
     header.resume-head {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--accent);
       padding-bottom: 20px;
       margin-bottom: 24px;
     }
@@ -198,11 +198,12 @@
     }
 
     .headline {
-      font-size: 1.0625rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--accent);
       margin: 0 0 10px;
       line-height: 1.38;
+      text-wrap: balance;
     }
 
     .contact-row {
@@ -210,7 +211,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 4px 10px;
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       color: var(--muted);
       margin: 0 0 5px;
     }
@@ -356,6 +357,8 @@
       color: var(--accent);
     }
 
+    .nb { white-space: nowrap; }
+
     .proof-links {
       font-weight: 600;
     }
@@ -497,7 +500,7 @@
         border-radius: 0;
       }
       header.resume-head {
-        border-bottom: 1pt solid var(--border-strong);
+        border-bottom: 1.2pt solid var(--accent);
         padding-bottom: 6.5pt;
         margin-bottom: 10pt;
       }
@@ -532,7 +535,7 @@
         margin: 2.2pt 0 0;
       }
       .links-row a { font-weight: 400; }
-      section { margin-top: 11pt; }
+      section { margin-top: 11.4pt; }
       section:first-of-type { margin-top: 0; }
       h2 {
         font-family: var(--display);
@@ -541,8 +544,8 @@
         letter-spacing: 0.035em;
         text-transform: uppercase;
         color: var(--accent);
-        border-bottom: 0.75pt solid var(--border-strong);
-        padding-bottom: 2.3pt;
+        border-bottom: 0.65pt solid var(--border-strong);
+        padding-bottom: 2.4pt;
         margin: 0 0 5.8pt;
       }
       .summary {
@@ -551,11 +554,11 @@
         max-width: none;
         color: var(--ink);
       }
-      .skills-grid { gap: 4pt; }
+      .skills-grid { gap: 4.2pt; }
       .notes-grid { gap: 4.4pt; }
       .skill-row,
       .note-row {
-        font-size: 8.95pt;
+        font-size: 8.9pt;
         line-height: 1.36;
         color: var(--muted);
       }
@@ -564,11 +567,11 @@
         color: var(--ink);
         font-weight: 700;
       }
-      .role { margin-bottom: 10.5pt; break-inside: avoid; }
+      .role { margin-bottom: 11.0pt; break-inside: avoid; }
       .role:last-child { margin-bottom: 0; }
       .role-head {
         justify-content: flex-start;
-        margin-bottom: 4.5pt;
+        margin-bottom: 4.8pt;
         gap: 4pt 5pt;
       }
       .role-date-sep {
@@ -577,7 +580,7 @@
       }
       .role-title {
         font-family: var(--display);
-        font-size: 9.65pt;
+        font-size: 9.6pt;
         font-weight: 700;
         line-height: 1.22;
       }
@@ -589,7 +592,7 @@
       .role-dates {
         font-family: var(--sans);
         font-variant-numeric: tabular-nums;
-        font-size: 8.6pt;
+        font-size: 8.55pt;
         font-weight: 400;
         color: var(--muted);
       }
@@ -597,10 +600,10 @@
       ul.bullets {
         list-style: none;
         padding-left: 9.8pt;
-        gap: 5pt;
+        gap: 5.5pt;
       }
       ul.bullets li {
-        font-size: 9.05pt;
+        font-size: 9.0pt;
         line-height: 1.37;
         color: var(--muted);
         text-indent: -9.8pt;
@@ -649,16 +652,16 @@
     <main id="main-content" class="sheet" tabindex="-1">
       <header class="resume-head">
         <h1>Joshua Pili</h1>
-        <p class="headline">AI Systems, Solutions &amp; Product Deployment Engineer <span class="sep" aria-hidden="true">·</span> <span class="headline-stack">Guardrails, Full-Stack APIs &amp; B2B ERP</span></p>
+        <p class="headline">AI Systems, Distributed Backend &amp; Product Deployment Engineer <span class="sep" aria-hidden="true">·</span> <span class="headline-stack">Go, Rust, Python, TS &amp; ERP</span></p>
         <p class="contact-row sep-list">
           <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
           <span class="sep" aria-hidden="true">|</span>
           <span>+63 995 399 3482</span>
           <span class="sep" aria-hidden="true">|</span>
-          <span>Manila, PH (UTC+8) · EU &amp; PH Citizen (CH FMPA &amp; EU, No Sponsorship)</span>
+          <span>Manila, PH (UTC+8) · Spanish (EU) &amp; PH Citizen</span>
         </p>
         <p class="contact-row">
-          <span>Flexible Live Overlap: APAC (UTC+8), EU CET / UK GMT, or US EST Mornings (08:00-12:00)</span>
+          <span>Work Auth &amp; Overlap: CH FMPA &amp; EU (No Sponsorship) · APAC (UTC+8), EU CET / UK GMT &amp; US EST <span class="nb">(08:00-12:00)</span></span>
         </p>
         <p class="links-row sep-list">
           <span>Portfolio &amp; Notes: <a href="https://jpili.github.io/" target="_blank" rel="noopener noreferrer">jpili.github.io</a></span>
@@ -672,9 +675,7 @@
       <section aria-labelledby="sec-summary">
         <h2 id="sec-summary">Summary</h2>
         <p class="summary">
-          AI Systems, Solutions &amp; Product Deployment Engineer with sole ownership of a 17-module B2B ERP <span class="nb">(1,350+ commits)</span>,
-          fail-closed AI approval gateways, audit ledgers, and live customer-ops sandboxes.
-          Turns business rules into production systems verified by automated tests, ledger tie-outs, and reversible rollbacks for remote FT, salaried EOR, or B2B teams.
+          AI Systems, Distributed Backend, and Product Deployment Engineer who owned a 17-module B2B ERP <span class="nb">(1,356 commits)</span> and ships fail-closed AI control planes, Kani-verified Rust ledgers, WebRTC voice telemetry, and PHP-to-Go strangler migrations with signed GCP benchmarks. Remote FT, EOR, or B2B.
         </p>
       </section>
 
@@ -682,16 +683,16 @@
         <h2 id="sec-skills">Core Capabilities &amp; Technical Stack</h2>
         <div class="skills-grid">
           <div class="skill-row">
-            <strong>AI Guardrails &amp; Sandboxes:</strong> Fail-closed approvals, MCP tool guards, prompt-injection &amp; policy gates, model failover
+            <strong>Systems &amp; APIs:</strong> Go 1.27 (ConnectRPC, pgx/v5, wazero), Rust (musl, Axum, Tonic, WASM), Python 3.12, TS 5.7, Next.js 15, PHP 8.3
           </div>
           <div class="skill-row">
-            <strong>Full-Stack &amp; APIs:</strong> TypeScript, Next.js, React, Python 3 (FastAPI), Go, Rust, Node.js, PHP 8.3, REST / gRPC, Cloudflare Workers
+            <strong>Control Planes &amp; Voice:</strong> Four-eyes SQL RBAC, MCP guards, Firecracker KVM, Temporal, LiveKit SFU, WebRTC, AudioWorklet, L4 GPU
           </div>
           <div class="skill-row">
-            <strong>Data, Ledgers &amp; Sync:</strong> PostgreSQL 16, MySQL, SQLite, <span class="nb">SHA-256</span> ledgers, test-mode Stripe HMAC, M365 Graph, Peppol
+            <strong>Data &amp; Verification:</strong> PostgreSQL 16, MySQL, Kafka, chDB / ClickHouse, SHA-256 Merkle, TLA+, AWS Kani, Proptest, RLVR, fuzz CI
           </div>
           <div class="skill-row">
-            <strong>Controls &amp; Verification:</strong> OAuth 2.0 / OIDC, 4-role RBAC, reversible rollbacks, OpenTelemetry, Playwright, Vitest, Pytest, PHPUnit, CI
+            <strong>Cloud, Auth &amp; CI/CD:</strong> Cloud Run, Cloudflare Workers / DO, Helm v3, OpenTofu, OIDC JWKS, X.509 OAuth 2.0, OTel, Trivy
           </div>
         </div>
       </section>
@@ -701,30 +702,30 @@
 
         <article class="role">
           <div class="role-head">
-            <h3 class="role-title">AI Systems &amp; Solutions Engineer <span class="role-org"><span class="sep" aria-hidden="true">|</span> Independent Engineering &amp; OSS, Remote</span></h3>
+            <h3 class="role-title">AI Systems &amp; Distributed Backend Engineer <span class="role-org"><span class="sep" aria-hidden="true">|</span> Independent Engineering &amp; OSS, Remote</span></h3>
             <span class="role-date-sep" aria-hidden="true">|</span>
             <span class="role-dates">Nov 2026 - Present</span>
           </div>
           <ul class="bullets">
             <li>
-              <strong>ActGuard AI Action Control Plane</strong>
+              <strong>ActGuard AI Control Plane</strong>
               (<span class="proof-links"><a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Live</a> | <a href="https://github.com/JPili/actguard" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
-              Built a fail-closed Go, PostgreSQL 16, and Next.js approval gateway governing AI tool calls, MCP requests, and test-mode Stripe webhooks (<span class="nb">+/-300s</span>) via idempotency keys, lease locks, four-eyes SQL RBAC, and crash quarantine, with a Workers gate, OIDC auth, and race/Playwright CI (5/5).
+              Go 1.27 / PG16 gateway enforcing four-eyes RBAC, MCP guards, lease fencing, and test-mode Stripe HMAC; signed GCP: <span class="nb">1,900.68 RPS</span> k6 (<span class="nb">3.47 ms</span> p50, 0% errors), wazero <span class="nb">0.16 ms</span> &amp; Temporal <span class="nb">0.48 ms</span> vs Firecracker <span class="nb">240.84 ms</span>; TLA+, Go fuzzing, Trivy, 6/6 CI.
             </li>
             <li>
-              <strong>Live Customer-Ops AI Sandboxes</strong>
-              (<span class="proof-links"><a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Orchestrator</a> | <a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Lead-Ops</a> | <a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Triage</a></span>):
-              Deployed three zero-login Cloudflare Workers sandboxes on synthetic fixtures: multi-store supervisor enforcing single-use HMAC write approvals (<span class="nb">35/35 checks</span>), TCPA &amp; prompt-injection gated lead ops (<span class="nb">9/9 suites</span>), and anti-leakage order triage (<span class="nb">11/11 groups</span>) with automatic model failover.
+              <strong>VeriLedger Cryptographic Ledger</strong>
+              (<span class="proof-links"><a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Live</a> | <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">GitHub</a></span>):
+              Static-musl Rust (Axum/Tonic, PG16, Kafka) checked i64 ledger with AWS Kani (<span class="nb">3 mutation kills</span>), <span class="nb">127 KB</span> gzip WASM, Base-Sepolia USDC cron, and ISO 20022 / Swiss QR-bill / Peppol checks; GCP c3: <span class="nb">797,873 ops/s</span> append, <span class="nb">1.49M entries/s</span> verify, <span class="nb">637.1 RPS</span> k6, 6/6 CI.
             </li>
             <li>
-              <strong>VeriLedger Audit Trail &amp; Trace Suite</strong>
-              (<span class="proof-links"><a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">VeriLedger</a> | <a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">Trace Console</a></span>):
-              Shipped a Rust REST/gRPC and PostgreSQL 16 double-entry ledger with <span class="nb">SHA-256</span> Merkle verification and synthetic Peppol BIS 3.0, EU ViDA, and JP-PINT checks (3/3 CI), plus a FastAPI fault harness and Next.js W3C OpenTelemetry trace waterfall console on Workers (8/8 CI).
+              <strong>Chaos/RLVR &amp; TurnBench-RTC</strong>
+              (<span class="proof-links"><a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">Chaos Repo</a> | <a href="https://github.com/JPili/turnbench-rtc" target="_blank" rel="noopener noreferrer">RTC Repo</a></span>):
+              FastAPI + chDB / ClickHouse (<span class="nb">69,917</span> OTel spans, <span class="nb">27.9 ms</span>), RLVR, kind Helm v3 / U4 OpenTofu (8/8 CI), and LiveKit/WebRTC AudioWorklet barge-in (3/3 CI); NVIDIA L4: Qwen2.5-1.5B <span class="nb">31.57 ms</span> TTFT (<span class="nb">33.67 tok/s</span>), Kokoro + faster-whisper <span class="nb">206.38 ms</span> E2E.
             </li>
             <li id="edge-qa">
-              <strong>Merged Upstream OSS &amp; Edge Verification</strong>
-              (<span class="proof-links"><a href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">aiconnect#7</a> | <a href="https://github.com/dreamshiftdev/dreamshift/pull/3158" target="_blank" rel="noopener noreferrer">dreamshift#3158</a> | <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">Webhook Repo</a></span>):
-              Merged a PHP 8.3 / WordPress MCP HTML-to-text spacing fix (12 unit tests) and co-authored a Node.js RFC 2047 Gmail reply parser fix; built a recursive DoH email-auth diagnostic across 44 sender platforms (71/71 + 4/4 E2E CI) and a Python webhook ledger (24/24 CI).
+              <strong>ERP Strangler, OSS &amp; Edge Tools</strong>
+              (<span class="proof-links"><a href="https://erp-strangler-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">Strangler Live</a> | <a href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">aiconnect#7</a> | <a href="https://github.com/dreamshiftdev/dreamshift/pull/3158" target="_blank" rel="noopener noreferrer">dreamshift#3158</a></span>):
+              PHP 8.3 to Go 1.27 strangler canary halting on $0.01 float drift or serial races; merged PHP 8.3 MCP (12 tests) &amp; Node.js RFC 2047 fixes; Python HMAC ledger (24/24 CI) &amp; DoH/MTA-STS worker across 44 platforms (71/71 + 4/4 E2E CI).
             </li>
           </ul>
         </article>
@@ -737,17 +738,17 @@
           </div>
           <ul class="bullets">
             <li>
-              <strong>End-to-End Order-to-Cash ERP</strong>
+              <strong>Order-to-Cash B2B ERP</strong>
               (<span class="proof-links"><a href="https://jpili.github.io/notes/b2b-erp.html" target="_blank" rel="noopener noreferrer">Note</a> | <a href="https://jpili.github.io/demos/ledgercore-erp-anonymized.html" target="_blank" rel="noopener noreferrer">UI Mirror</a></span>):
-              Owned requirements, architecture, and delivery for a <span class="nb">17-module</span> PHP 8.3, MySQL, and JavaScript ERP (1,350+ commits) governing multi-entity invoicing, supplier-isolated booklet serials, AR clearing, and order-date 30/60/90-day AR/SOA aging with post-dated checks.
+              Owned <span class="nb">17-module</span> PHP 8.3 / MySQL / JS ERP <span class="nb">(1,356 commits)</span>: multi-entity invoicing, composite supplier-booklet-serial row locking, and 30/60/90-day AR/SOA aging with PDCs.
             </li>
             <li>
-              <strong>Automated M365 Graph Sync &amp; Reliable Backups:</strong>
-              Eliminated manual SharePoint filing via an automated Microsoft Graph <span class="nb">X.509</span> OAuth 2.0 uploader (<span class="nb">8 MiB</span> resumable chunks) and fixed backup OOM crashes with streaming gzipped MySQL dumps.
+              <strong>M365 Graph Sync &amp; Streaming Backups:</strong>
+              Replaced manual SharePoint filing via <span class="nb">X.509</span> OAuth 2.0 Graph uploader <span class="nb">(8 MiB chunks)</span> and ended OOM crashes with constant-memory streaming gzipped MySQL dumps.
             </li>
             <li>
-              <strong>RBAC Controls, Reversible Rollbacks &amp; Release CI:</strong>
-              Enforced 4-role RBAC, CSRF-verified reversible JSON rollback snapshots with compensating Graph cleanup, formula-safe CSV/XLSX exports, and PHPUnit, Jest, and Playwright CI gates.
+              <strong>RBAC, Reversible Rollbacks &amp; CI:</strong>
+              Enforced 4-role RBAC, single-use CSRF-verified JSON rollback snapshots with Graph cleanup, formula-safe CSV/XLSX exports, and PHPUnit / Jest / Playwright CI.
             </li>
           </ul>
         </article>
@@ -758,16 +759,14 @@
         <div class="notes-grid">
           <div class="note-row">
             <strong>Personal Tooling (2021 - 2026):</strong>
-            Python 3 automation, REST API scripts, Monte Carlo test suites, and Linux utilities.
+            Python 3 REST automation, Monte Carlo simulation test suites, and Linux utilities.
           </div>
           <div class="note-row note-sep-row sep-dots">
             <strong>Work Auth &amp; Languages:</strong>
             <span class="meta-items">
-              <span>EU/EFTA (No Sponsorship)</span>
+              <span>Spanish (EU) Citizen (CH FMPA &amp; EU, No Sponsorship)</span>
               <span class="sep" aria-hidden="true">·</span>
               <span>Remote FT / EOR / B2B</span>
-              <span class="sep" aria-hidden="true">·</span>
-              <span>CH/EU/APAC Relocation</span>
               <span class="sep" aria-hidden="true">·</span>
               <span>English (Native-Fluent)</span>
             </span>
@@ -777,7 +776,7 @@
     </main>
 
     <footer>
-      <span>AI Systems, Solutions &amp; Product Deployment Engineering · Full-time remote, salaried EOR, and B2B engagements.</span>
+      <span>AI Systems, Distributed Backend &amp; Product Deployment Engineering · Full-time remote, salaried EOR, and B2B engagements.</span>
       <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
     </footer>
   </div>
