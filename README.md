@@ -36,7 +36,7 @@ Live evaluation consoles run on synthetic zero-PII fixtures behind Cloudflare Wo
 - **Edge DNS & Email Auth Diagnostics** ([Engineering Note][note-dns]) - Wave-batched recursive DoH Worker (`Nov 2026 - Present`, 300s edge cache) auditing SPF, MX, DMARC, and MTA-STS across 44 sender platforms (`71/71` local + `4/4` live E2E).
 - **Open-Source Contributions:**
   - **Merged:** [tensorpass/aiconnect#7][pr-aiconnect] (PHP 8.3 / WordPress MCP HTML-to-text spacing fix, 12 PHP unit tests) · [dreamshiftdev/dreamshift#3158][pr-dreamshift] (co-authored from [#2530][pr-dreamshift-orig], Node.js RFC 2047 Gmail reply parser fix).
-  - **Open (under review):** [open-finance-ai/financy#55][pr-financy] (`idempotencyKey` support on local MCP draft tools) · [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] (`Idempotency-Key` on `POST /tools/batch`).
+  - **Open (under review):** [elevenlabs/packages#1316][pr-elevenlabs] (TypeScript / Preact fix guarding blocked `localStorage` in `@elevenlabs/convai-widget-core`, 5 Playwright tests) · [open-finance-ai/financy#55][pr-financy] (`idempotencyKey` support on local MCP draft tools) · [crawl4ai-cloud/crawl4ai-sdk#13][pr-crawl4ai] (`Idempotency-Key` on `POST /tools/batch`).
 - **Compact Customer-Ops JS Gemini Workers (Secondary Sandboxes):**
   - **[JPili/ecom-agent-orchestrator][repo-orch]** ([Live Sandbox][demo-orch]) - Multi-store supervisor with single-use `HMAC-SHA256` human write approvals and HTTP 429 retry recovery (`35/35` smoke checks).
   - **[JPili/ai-lead-ops-agent][repo-lead]** ([Live Sandbox][demo-lead]) - Lead qualification agent with pre-LLM TCPA opt-out/prompt-injection gates and Flash failover (`9/9` test suites).
@@ -100,5 +100,6 @@ Live evaluation consoles run on synthetic zero-PII fixtures behind Cloudflare Wo
 [pr-aiconnect]: https://github.com/tensorpass/aiconnect/pull/7
 [pr-dreamshift]: https://github.com/dreamshiftdev/dreamshift/pull/3158
 [pr-dreamshift-orig]: https://github.com/dreamshiftdev/dreamshift/pull/2530
+[pr-elevenlabs]: https://github.com/elevenlabs/packages/pull/1316
 [pr-financy]: https://github.com/open-finance-ai/financy/pull/55
 [pr-crawl4ai]: https://github.com/crawl4ai-cloud/crawl4ai-sdk/pull/13
