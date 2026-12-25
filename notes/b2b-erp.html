@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>B2B Order-to-Cash ERP | Engineering Note | Joshua Pili</title>
-  <meta name="description" content="Engineering note on a 17-module PHP/MySQL B2B order-to-cash ERP built and maintained Jul 2025 - Nov 2026 (1,350+ commits): supplier-scoped document serials, Date Order SOA aging with PDCs, chunked Microsoft Graph uploads, and streaming keyset backups." />
+  <meta name="description" content="Engineering note on a 17-module PHP/MySQL B2B order-to-cash ERP built and maintained Jul 2025 - Nov 2026 (1,356 commits): supplier-scoped document serials, Date Order SOA aging with PDCs, chunked Microsoft Graph uploads, and streaming keyset backups." />
   <link rel="canonical" href="https://jpili.github.io/notes/b2b-erp.html" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231B1D1F'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%23B83808'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='sans-serif' font-size='13.5' font-weight='700' fill='%23F3F2EE'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jpili.github.io/notes/b2b-erp.html" />
   <meta property="og:title" content="B2B Order-to-Cash ERP | Engineering Note | Joshua Pili" />
-  <meta property="og:description" content="Engineering note on a 17-module PHP/MySQL B2B order-to-cash ERP built and maintained Jul 2025 - Nov 2026 (1,350+ commits): supplier-scoped document serials, Date Order SOA aging with PDCs, and chunked Microsoft Graph sync." />
+  <meta property="og:description" content="Engineering note on a 17-module PHP/MySQL B2B order-to-cash ERP built and maintained Jul 2025 - Nov 2026 (1,356 commits): supplier-scoped document serials, Date Order SOA aging with PDCs, and chunked Microsoft Graph sync." />
   <meta property="og:image" content="https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261214b" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,12 +24,12 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "B2B Order-to-Cash & Invoicing ERP",
-    "description": "Engineering note on a 17-module PHP/MySQL B2B order-to-cash ERP built and maintained Jul 2025 - Nov 2026 (1,350+ commits): supplier-scoped document serials, Date Order SOA aging with PDCs, chunked Microsoft Graph uploads, and streaming keyset backups.",
+    "description": "Engineering note on a 17-module PHP/MySQL B2B order-to-cash ERP built and maintained Jul 2025 - Nov 2026 (1,356 commits): supplier-scoped document serials, Date Order SOA aging with PDCs, chunked Microsoft Graph uploads, and streaming keyset backups.",
     "url": "https://jpili.github.io/notes/b2b-erp.html",
     "mainEntityOfPage": "https://jpili.github.io/notes/b2b-erp.html",
     "image": "https://jpili.github.io/demos/og-ledgercore-erp.png?v=20261214b",
     "datePublished": "2026-12-09",
-    "dateModified": "2026-12-18",
+    "dateModified": "2026-12-25",
     "inLanguage": "en",
     "author": {
       "@type": "Person",
@@ -39,261 +39,28 @@
     "keywords": ["PHP 8.3", "MySQL", "JavaScript", "Microsoft Graph API", "PHPUnit", "Jest", "Playwright", "B2B ERP", "Order-to-Cash"]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #faf9f5;
-      --surface: #ffffff;
-      --surface-tint: #f4f2ec;
-      --ink: #131a17;
-      --muted: #4a5550;
-      --border: #dfdcd3;
-      --border-strong: #c4c0b4;
-      --accent: #0f5132;
-      --accent-hover: #0a3b24;
-      --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
-    html {
-      font-size: 16px;
-      scrollbar-color: var(--border-strong) var(--bg);
-      scrollbar-width: thin;
-    }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.62;
-      font-variant-numeric: tabular-nums;
-      -webkit-font-smoothing: antialiased;
-      caret-color: var(--accent);
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1.5px;
-    }
-    a:hover { color: var(--accent-hover); text-decoration: underline; }
-    a:not(.skip-link) {
-      border-radius: 4px;
-    }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 12px;
-      left: 16px;
-      z-index: 100;
-      padding: 10px 16px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
-      clip-path: inset(50%);
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .skip-link:focus,
-    .skip-link:focus-visible {
-      clip-path: none;
-      width: auto;
-      height: auto;
-      overflow: visible;
-      color: #ffffff;
-      text-decoration: none;
-    }
-    .skip-link:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
-      text-decoration: none;
-    }
-    main:focus { outline: none; }
-
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 36px 20px 68px;
-    }
-
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 36px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .nav-link:hover { color: var(--accent); }
-
-    .nav-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .article-sheet {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 38px 40px 42px;
-      box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 8px 24px rgba(19, 26, 23, 0.03);
-    }
-
-    header.note-head {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 22px;
-      margin-bottom: 26px;
-    }
-
-    h1 {
-      font-family: var(--display);
-      font-size: clamp(1.75rem, 3.8vw, 2.2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-      margin: 0 0 10px;
-      color: var(--ink);
-    }
-
-    .note-meta {
-      font-size: 0.875rem;
-      color: var(--muted);
-      margin: 0 0 14px;
-      line-height: 1.5;
-    }
-
-    .note-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    h2 {
-      font-family: var(--display);
-      font-size: 1.18rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      text-wrap: balance;
-      color: var(--ink);
-      margin: 30px 0 10px;
-    }
-    h2:first-of-type { margin-top: 0; }
-
-    p {
-      margin: 0 0 14px;
-      font-size: 0.975rem;
-      color: var(--muted);
-      max-width: 66ch;
-    }
-
-    p strong { color: var(--ink); font-weight: 600; }
-
-    code {
-      font-family: var(--mono);
-      font-size: 0.84em;
-      padding: 0.1em 0.38em;
-      border-radius: 4px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      overflow-wrap: anywhere;
-    }
-
-    pre {
-      margin: 14px 0 18px;
-      padding: 14px 16px;
-      border-radius: 8px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      line-height: 1.55;
-      color: var(--ink);
-    }
-    pre code {
-      padding: 0;
-      border: none;
-      background: transparent;
-      font-size: inherit;
-      overflow-wrap: normal;
-    }
-
-    footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-    footer .foot-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-weight: 600;
-    }
-
-    @media screen and (max-width: 47.5em) {
-      .wrap { padding: 20px 14px 48px; }
-      .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
-      .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
-      footer .foot-links { gap: 4px 16px; }
-    }
-
-    @media screen and (pointer: coarse) {
-      .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
-    }
-
-    @media print {
-      @page { margin: 0.55in; }
-      body { background: #ffffff; }
-      .wrap { max-width: 100%; padding: 0; }
-      .skip-link, .top-nav, footer { display: none !important; }
-      .article-sheet { border: none; box-shadow: none; padding: 0; }
-      h1, h2 { break-after: avoid; page-break-after: avoid; }
-      pre { break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
-      a { color: var(--ink); }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/plate.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="wrap">
+
+  <nav class="sys-bar" aria-label="Engineering note index">
+    <div class="sys-bar-inner">
+      <div class="sys-rail">
+        <a class="sys-brand" href="../">JPILI // NOTE N1</a>
+        <a class="sys-rail-link" href="../">PORTFOLIO</a>
+        <a class="sys-rail-link" href="../demos/ledgercore-erp-anonymized.html">UI MIRROR</a>
+        <a class="sys-rail-link" href="./distributed-systems-suite.html">NEXT: SUITE</a>
+        <a class="sys-rail-link" href="../resume.html">R1 RESUME</a>
+      </div>
+      <div class="sys-status">
+        <span class="sys-dot" aria-hidden="true"></span>
+        <span>17 MODULES · 1,356 COMMITS</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="plate-narrow">
     <nav class="top-nav" aria-label="Note navigation">
       <a class="nav-link" href="../">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -306,30 +73,30 @@
     </nav>
 
     <main id="main-content" tabindex="-1">
-      <article class="article-sheet">
-      <header class="note-head">
-        <h1>B2B Order-to-Cash &amp; Invoicing ERP</h1>
-        <p class="note-meta">
-          Private Production · Jul 2025 - Nov 2026 · 17 modules, 1,350+ commits · PHP 8.3, MySQL, JavaScript, Microsoft Graph API
+      <article class="sheet article-sheet">
+        <header class="note-head">
+          <h1>B2B Order-to-Cash &amp; Invoicing ERP</h1>
+          <p class="note-meta">
+            Private Production · Confidential B2B Client · Jul 2025 - Nov 2026 · 17 modules, 1,356 commits · PHP 8.3, MySQL, JavaScript, Microsoft Graph API
+          </p>
+          <div class="note-actions">
+            <a href="../demos/ledgercore-erp-anonymized.html">Open anonymized 6-module UI mirror</a>
+          </div>
+        </header>
+
+        <h2>Built for Paper Tax Booklets and Post-Dated Checks</h2>
+        <p>
+          This internal ERP ran order-to-cash, invoicing, and reconciliation workflows for a confidential B2B client across 17 custom modules and 1,356 commits. Client identifiers stay private for confidentiality; the linked UI mirror reproduces 6 of the 17 modules using synthetic sample data.
         </p>
-        <div class="note-actions">
-          <a href="../demos/ledgercore-erp-anonymized.html">Open anonymized 6-module UI mirror</a>
-        </div>
-      </header>
+        <p>
+          Off-the-shelf order trackers assume one invoice auto-increments globally and settles in a single card capture. Multi-entity paper-booklet billing breaks both assumptions: each supplier entity carries its own pre-numbered paper booklets (Sales Invoices, Collection Receipts, Delivery Receipts), clients settle with post-dated checks (PDCs) and partial remittances split across main agents and sub-agents, and accounting needs signed copies archived into SharePoint automatically.
+        </p>
 
-      <h2>Built for Paper Tax Booklets and Post-Dated Checks</h2>
-      <p>
-        This internal ERP ran order-to-cash, invoicing, and reconciliation workflows for a private B2B client across 17 custom modules and 1,350+ commits. Client identifiers stay private for confidentiality; the linked UI mirror reproduces 6 of the 17 modules using synthetic sample data.
-      </p>
-      <p>
-        Off-the-shelf order trackers assume one invoice auto-increments globally and settles in a single card capture. Multi-entity paper-booklet billing breaks both assumptions: each supplier entity carries its own pre-numbered paper booklets (Sales Invoices, Collection Receipts, Delivery Receipts), clients settle with post-dated checks (PDCs) and partial remittances split across main agents and sub-agents, and accounting needs signed copies archived into SharePoint automatically.
-      </p>
-
-      <h2>Supplier-Scoped Serials</h2>
-      <p>
-        Tax compliance requires strict sequential serial assignment with live duplicate and availability checks. Early in production, voided serial checks were not isolated tightly enough by supplier. Because separate suppliers hold independent paper booklets with overlapping number ranges, cancelling a serial for Supplier A could collide with an active or voided leaf belonging to Supplier B.
-      </p>
-      <pre><code>-- Composite key isolates booklet serials per supplier
+        <h2>Supplier-Scoped Serials</h2>
+        <p>
+          Tax compliance requires strict sequential serial assignment with live duplicate and availability checks. Early in production, voided serial checks were not isolated tightly enough by supplier. Because separate suppliers hold independent paper booklets with overlapping number ranges, cancelling a serial for Supplier A could collide with an active or voided leaf belonging to Supplier B.
+        </p>
+        <pre tabindex="0" role="region" aria-label="Supplier-scoped booklet serial composite key and unbuffered backup cursor"><code>-- Composite key isolates booklet serials per supplier
 UNIQUE KEY uq_supplier_booklet_serial (
   supplier_id, booklet_type, serial_no
 );
@@ -340,31 +107,31 @@ SELECT id, order_date, supplier_id, serial_no, net_amount
  WHERE id &gt; :last_id
  ORDER BY id ASC
  LIMIT 1000;</code></pre>
-      <p>
-        Scoping cancellation and availability checks by <code>(supplier_id, booklet_type, serial_no)</code> and running an idempotent database repair pass auto-healed the cross-supplier cancelled serial collisions without erasing audit rows.
-      </p>
+        <p>
+          Scoping cancellation and availability checks by <code>(supplier_id, booklet_type, serial_no)</code> and running an idempotent database repair pass auto-healed the cross-supplier cancelled serial collisions without erasing audit rows.
+        </p>
 
-      <h2>SOA vs. Aging Parity</h2>
-      <p>
-        Accounting reconciles 30/60/90-day Statements of Account (SOA) against Aging Reports alongside a gross, net, and partial payment ledger tracking main agents and sub-agents. When covered-period filters leaned on payment entry dates rather than the order date, cross-month overpayments and check clearances caused SOA balances to diverge from Aging buckets.
-      </p>
-      <p>
-        Pinning covered-period calculations to <code>Date Order</code>, preserving post-dated check metadata separately from cleared cash totals, and executing an idempotent backfill repair pass brought both reports into exact agreement.
-      </p>
+        <h2>SOA vs. Aging Parity</h2>
+        <p>
+          Accounting reconciles 30/60/90-day Statements of Account (SOA) against Aging Reports alongside a gross, net, and partial payment ledger tracking main agents and sub-agents. When covered-period filters leaned on payment entry dates rather than the order date, cross-month overpayments and check clearances caused SOA balances to diverge from Aging buckets.
+        </p>
+        <p>
+          Pinning covered-period calculations to <code>Date Order</code>, preserving post-dated check metadata separately from cleared cash totals, and executing an idempotent backfill repair pass brought both reports into exact agreement.
+        </p>
 
-      <h2>Microsoft Graph Sync and Streaming Backups</h2>
-      <p>
-        To eliminate manual SharePoint filing, I built a sync worker authenticating against Microsoft Graph API with X.509 certificate OAuth 2.0, uploading documents in 8 MiB resumable chunks with jittered exponential backoff on HTTP 429 and 5xx responses. Separately, offset-based table dumps hit PHP memory ceilings as order and audit tables grew; replacing them with streaming gzipped keyset-paginated backups and cached runtime schema checks kept backup memory flat.
-      </p>
-      <p>
-        Around those workflows, the system enforced 4-role departmental RBAC, reversible JSON before-state audit snapshots, formula-safe CSV/XLSX exports (escaping leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> cells), and automated PHPUnit, Jest, and Playwright E2E CI checks.
-      </p>
+        <h2>Microsoft Graph Sync and Streaming Backups</h2>
+        <p>
+          To eliminate manual SharePoint filing, I built a sync worker authenticating against Microsoft Graph API with X.509 certificate OAuth 2.0, uploading documents in 8 MiB resumable chunks with jittered exponential backoff on HTTP 429 and 5xx responses. Separately, offset-based table dumps hit PHP memory ceilings as order and audit tables grew; replacing them with streaming gzipped keyset-paginated backups and cached runtime schema checks kept backup memory flat.
+        </p>
+        <p>
+          Around those workflows, the system enforced 4-role departmental RBAC, reversible JSON before-state audit snapshots, formula-safe CSV/XLSX exports (escaping leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> cells), and automated PHPUnit, Jest, and Playwright E2E CI checks.
+        </p>
 
-      <h2>Reversible Audit Snapshots &amp; Replay-Safe Undo</h2>
-      <p>
-        High-risk billing edits, serial assignments, and SharePoint uploads were logged to an <code>activity_log</code> table storing a serialized JSON before-state snapshot (<code>undo_data LONGTEXT</code>) alongside an explicit single-use <code>status</code> column (<code>active</code> -&gt; <code>undone</code>). Admin recovery required administrator-role RBAC plus a verified CSRF nonce and rejected already-undone entries to block replay:
-      </p>
-      <pre><code>-- Simplified anonymized schema &amp; before-state undo payload
+        <h2>Reversible Audit Snapshots &amp; Replay-Safe Undo</h2>
+        <p>
+          High-risk billing edits, serial assignments, and SharePoint uploads were logged to an <code>activity_log</code> table storing a serialized JSON before-state snapshot (<code>undo_data LONGTEXT</code>) alongside an explicit single-use <code>status</code> column (<code>active</code> -&gt; <code>undone</code>). Admin recovery required administrator-role RBAC plus a verified CSRF nonce and rejected already-undone entries to block replay:
+        </p>
+        <pre tabindex="0" role="region" aria-label="Anonymized activity_log undo snapshot schema"><code>-- Simplified anonymized schema &amp; before-state undo payload
 CREATE TABLE activity_log (
   id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   user_id BIGINT UNSIGNED NOT NULL,
@@ -375,18 +142,18 @@ CREATE TABLE activity_log (
   status ENUM('active','undone') NOT NULL DEFAULT 'active',
   action_timestamp DATETIME NOT NULL
 );</code></pre>
-      <p>
-        When an admin triggered undo on an edited order, the handler restored the order record, cleared newly attached invoice references, restored the prior invoice rows from <code>undo_data</code>, and marked the audit entry <code>undone</code>. For uploaded supplier documents, undo called Microsoft Graph to delete the saved <code>graph_id</code> as a compensating cleanup step (rather than pretending two-phase commit existed across MySQL and external HTTP), keeping accounting state recoverable without erasing the audit trail.
-      </p>
+        <p>
+          When an admin triggered undo on an edited order, the handler restored the order record, cleared newly attached invoice references, restored the prior invoice rows from <code>undo_data</code>, and marked the audit entry <code>undone</code>. For uploaded supplier documents, undo called Microsoft Graph to delete the saved <code>graph_id</code> as a compensating cleanup step (rather than pretending two-phase commit existed across MySQL and external HTTP), keeping accounting state recoverable without erasing the audit trail.
+        </p>
 
-      <h2>Why I Kept It a Monolith</h2>
-      <p>
-        Keeping the ERP as a single PHP 8.3 and MySQL codebase was deliberate. One engineer could trace a ledger discrepancy from browser form to SQL query in minutes and kept ongoing maintenance lightweight without running message brokers or container clusters. At 10x order volume or multi-entity, multi-currency scale, I would move Graph uploads and report exports onto a persistent job queue, move invoice-row <code>SELECT ... FOR UPDATE</code> locking onto a dedicated sequence table, and migrate analytical reporting to partitioned PostgreSQL views.
-      </p>
+        <h2>Why I Kept It a Monolith</h2>
+        <p>
+          Keeping the ERP as a single PHP 8.3 and MySQL codebase was deliberate. One engineer could trace a ledger discrepancy from browser form to SQL query in minutes and kept ongoing maintenance lightweight without running message brokers or container clusters. At 10x order volume or multi-entity, multi-currency scale, I would move Graph uploads and report exports onto a persistent job queue, move invoice-row <code>SELECT ... FOR UPDATE</code> locking onto a dedicated sequence table, and migrate analytical reporting to partitioned PostgreSQL views.
+        </p>
       </article>
     </main>
 
-    <footer>
+    <footer class="plate-foot">
       <div class="foot-links">
         <a href="../">Portfolio</a>
         <a href="./distributed-systems-suite.html">Next: AI Governance &amp; Audit Suite</a>

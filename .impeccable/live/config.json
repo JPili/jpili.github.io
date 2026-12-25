@@ -1,0 +1,15 @@
+{
+  "files": [
+    "index.html",
+    "resume.html",
+    "404.html",
+    "notes/*.html"
+  ],
+  "exclude": [
+    "notes/wholesale-erp.html",
+    "demos/**"
+  ],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

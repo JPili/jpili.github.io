@@ -6,7 +6,7 @@
   <title>Joshua Pili | AI Systems, Solutions &amp; Product Deployment Engineer</title>
   <meta name="description" content="AI Systems, Solutions &amp; Product Deployment Engineer available for full-time remote, salaried EOR, and B2B engagements. Built ActGuard (Go/PG16/WASI/Firecracker), VeriLedger (Rust Merkle/Kani/WASM), ActGuard-Infra-Chaos (chDB/L4 RLVR/IaC), TurnBench RTC (LiveKit/WebRTC/L4 Voice), and a 17-module B2B Order-to-Cash ERP (1,356 commits) with a live PHP-to-Go strangler router." />
   <link rel="canonical" href="https://jpili.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231B1D1F'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%23B83808'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='sans-serif' font-size='13.5' font-weight='700' fill='%23F3F2EE'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Joshua Pili | AI Systems, Solutions &amp; Product Deployment Engineer" />
   <meta property="og:description" content="Systems-first portfolio featuring 5 live verification consoles (ActGuard, VeriLedger, ActGuard-Infra-Chaos, TurnBench RTC, ERP Strangler), a 17-module B2B ERP (1,356 commits), formal proofs, signed benchmarks, and merged OSS. APAC, EU CET, UK GMT &amp; US EST overlap." />
@@ -26,7 +26,7 @@
     "url": "https://jpili.github.io/",
     "name": "Joshua Pili | AI Systems, Solutions & Product Deployment Engineer",
     "description": "AI Systems, Solutions & Product Deployment Engineer available for full-time remote, salaried EOR, and B2B engagements.",
-    "dateModified": "2026-12-24",
+    "dateModified": "2026-12-25",
     "mainEntity": {
       "@type": "Person",
       "name": "Joshua Pili",
@@ -86,845 +86,312 @@
     }
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #faf9f5;
-      --surface: #ffffff;
-      --surface-tint: #f4f2ec;
-      --ink: #131a17;
-      --muted: #4a5550;
-      --border: #dfdcd3;
-      --border-strong: #c4c0b4;
-      --border-control: #878378;
-      --accent: #0f5132;
-      --accent-hover: #0a3b24;
-      --badge-merged-bg: #e8f3ed;
-      --badge-merged-ink: #0c4429;
-      --badge-merged-border: #bddac8;
-      --badge-open-bg: #fbf4e2;
-      --badge-open-ink: #5c4308;
-      --badge-open-border: #e4d4a7;
-      --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    * { box-sizing: border-box; }
-    ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
-    html {
-      font-size: 16px;
-      scrollbar-color: var(--border-strong) var(--bg);
-      scrollbar-width: thin;
-    }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.58;
-      font-variant-numeric: tabular-nums;
-      -webkit-font-smoothing: antialiased;
-      caret-color: var(--accent);
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 12px;
-      left: 16px;
-      z-index: 100;
-      padding: 10px 16px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
-      clip-path: inset(50%);
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .skip-link:focus,
-    .skip-link:focus-visible {
-      clip-path: none;
-      width: auto;
-      height: auto;
-      overflow: visible;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    main:focus { outline: none; }
-
-    a:not(.btn):not(.preview-frame):not(.skip-link) {
-      border-radius: 4px;
-    }
-
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    code {
-      font-family: var(--mono);
-      font-size: 0.84em;
-      font-variant-ligatures: none;
-      padding: 0.1em 0.38em;
-      border-radius: 4px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      overflow-wrap: anywhere;
-    }
-
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 20px 68px;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 32px;
-      margin-bottom: 44px;
-    }
-
-    h1 {
-      font-family: var(--display);
-      font-size: clamp(2rem, 4.2vw, 2.6rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-      margin: 0 0 10px;
-      color: var(--ink);
-    }
-
-    .status-line {
-      display: inline-flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      margin-top: 0.45em;
-      border-radius: 50%;
-      background: #15803d;
-      flex-shrink: 0;
-    }
-
-    .subtitle {
-      font-size: 1.0625rem;
-      color: var(--ink);
-      max-width: 68ch;
-      margin: 0 0 12px;
-      line-height: 1.56;
-    }
-
-    .meta {
-      font-size: 0.875rem;
-      color: var(--muted);
-      margin-bottom: 24px;
-      max-width: 78ch;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 9px 15px;
-      min-height: 40px;
-      border-radius: 8px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border-control);
-      background: var(--surface);
-      color: var(--ink);
-      transition: border-color 150ms var(--ease), background 150ms var(--ease), transform 120ms var(--ease);
-    }
-    .btn:hover { border-color: var(--ink); background: var(--surface-tint); transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
-    section { margin-bottom: 48px; }
-    section:last-of-type { margin-bottom: 40px; }
-
-    h2 {
-      font-family: var(--display);
-      font-size: 1.375rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-      color: var(--ink);
-      margin: 0 0 8px;
-    }
-
-    .section-lead {
-      margin: 0 0 20px;
-      font-size: 0.9375rem;
-      color: var(--muted);
-      max-width: 72ch;
-      line-height: 1.54;
-    }
-    .section-lead a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1.5px;
-    }
-    .section-lead a:hover { color: var(--accent-hover); }
-
-    .grid-two {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .grid-three {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .entry.compact {
-      padding: 16px 18px;
-      gap: 10px;
-    }
-    .entry.compact .preview-frame {
-      margin-bottom: 10px;
-    }
-    .entry.compact h3 {
-      font-size: 0.98rem;
-    }
-    .entry.compact p {
-      font-size: 0.865rem;
-      margin-bottom: 8px;
-    }
-    .entry.compact .entry-stack {
-      font-size: 0.785rem;
-    }
-    .entry.compact .entry-links {
-      padding-top: 9px;
-      gap: 4px 12px;
-      font-size: 0.825rem;
-    }
-
-    .entry {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 4px 12px rgba(19, 26, 23, 0.02);
-      transition: border-color 150ms var(--ease);
-    }
-    .entry:hover { border-color: var(--border-strong); }
-    .entry.full { grid-column: 1 / -1; }
-
-    .entry-body {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .entry-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4px 16px;
-      margin-bottom: 10px;
-    }
-
-    .entry h3 {
-      font-family: var(--display);
-      margin: 0;
-      font-size: 1.075rem;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-      text-wrap: balance;
-      color: var(--ink);
-    }
-
-    .entry-scope {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .entry p {
-      margin: 0 0 12px;
-      font-size: 0.925rem;
-      color: var(--muted);
-      line-height: 1.58;
-      max-width: 72ch;
-    }
-
-    .entry-stack {
-      margin: 0;
-      font-size: 0.825rem;
-      color: var(--muted);
-      line-height: 1.48;
-    }
-    .entry-stack strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .flagship-entry {
-      border-color: var(--border-strong);
-      background: linear-gradient(180deg, #ffffff 0%, #fcfbf8 100%);
-      box-shadow: 0 2px 6px rgba(19, 26, 23, 0.05), 0 10px 24px rgba(19, 26, 23, 0.03);
-    }
-    .flagship-entry:hover {
-      border-color: var(--border-control);
-    }
-    .flagship-entry .entry-scope {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: var(--badge-merged-bg);
-      color: var(--badge-merged-ink);
-      border: 1px solid var(--badge-merged-border);
-      white-space: nowrap;
-    }
-
-    .flagship-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0 0 12px;
-      padding: 0;
-      list-style: none;
-    }
-    .flagship-metrics li {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--ink);
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-      line-height: 1.35;
-    }
-
-    .preview-frame {
-      display: block;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface-tint);
-      aspect-ratio: 1200 / 630;
-      margin-bottom: 14px;
-      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
-    }
-    .preview-frame:hover {
-      border-color: var(--border-control);
-      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.08);
-    }
-    .preview-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1200 / 630;
-      object-fit: cover;
-    }
-
-    .featured-body {
-      display: grid;
-      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-      gap: 24px;
-      align-items: center;
-    }
-    .featured-media .preview-frame {
-      margin-bottom: 0;
-    }
-
-    .oss-list {
-      list-style: none;
-      margin: 4px 0 0;
-      padding: 0;
-      container-type: inline-size;
-    }
-    .oss-item {
-      display: grid;
-      grid-template-columns: minmax(4.75rem, max-content) minmax(16.5rem, max-content) minmax(0, 1fr);
-      gap: 6px 16px;
-      align-items: baseline;
-      padding: 11px 0;
-      border-top: 1px solid var(--border);
-      font-size: 0.9125rem;
-      color: var(--muted);
-      line-height: 1.52;
-    }
-    .oss-item:last-child {
-      padding-bottom: 2px;
-    }
-
-    .pr-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      width: fit-content;
-    }
-    .pr-badge.merged {
-      background: var(--badge-merged-bg);
-      color: var(--badge-merged-ink);
-      border: 1px solid var(--badge-merged-border);
-    }
-    .pr-badge.open {
-      background: var(--badge-open-bg);
-      color: var(--badge-open-ink);
-      border: 1px solid var(--badge-open-border);
-    }
-
-    .oss-detail {
-      display: contents;
-    }
-    .pr-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--mono);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1.5px;
-      overflow-wrap: anywhere;
-      width: fit-content;
-      max-width: 100%;
-    }
-    .pr-link:hover {
-      color: var(--accent-hover);
-      text-decoration: underline;
-    }
-    .oss-summary {
-      min-width: 0;
-    }
-    .oss-summary a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      font-weight: 600;
-    }
-    .oss-summary a:hover {
-      color: var(--accent-hover);
-    }
-
-    .entry-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    .entry-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 36px;
-      padding: 4px 2px;
-      color: var(--accent);
-      text-decoration: none;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1.5px;
-    }
-    .entry-links a:hover { text-decoration: underline; color: var(--accent-hover); }
-
-    .link-arrow {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      transition: transform 150ms var(--ease);
-    }
-    .entry-links a:hover .link-arrow { transform: translateX(2px); }
-
-    .stack-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .stack-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-    .stack-box h3 {
-      font-family: var(--display);
-      margin: 0 0 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .stack-box p {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--muted);
-      line-height: 1.56;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
-      font-size: 0.875rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    footer a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 36px;
-      padding: 4px 2px;
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-      text-underline-offset: 3px;
-    }
-    footer a:hover { text-decoration: underline; color: var(--accent); }
-
-    @container (max-width: 48rem) {
-      .oss-item { grid-template-columns: minmax(4.75rem, max-content) minmax(0, 1fr); }
-      .oss-detail { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    }
-
-    @media screen and (max-width: 54em) {
-      .featured-body { grid-template-columns: 1fr; gap: 16px; }
-      .featured-media { order: -1; }
-      .grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .oss-item { grid-template-columns: minmax(4.75rem, max-content) minmax(0, 1fr); }
-      .oss-detail { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    }
-
-    @media screen and (max-width: 47.5em) {
-      .wrap { padding: 30px 16px 50px; }
-      .grid-two, .grid-three, .stack-list, .featured-body { grid-template-columns: 1fr; }
-      .featured-body { gap: 16px; }
-      .featured-media { order: -1; }
-      .entry { padding: 18px 18px; }
-      .actions .btn { flex: 1 1 auto; min-height: 44px; }
-      .entry-links a, footer a { min-height: 44px; padding: 6px 2px; }
-      .oss-item { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
-      .pr-link { min-height: 44px; }
-    }
-
-    @media screen and (pointer: coarse) {
-      .actions .btn, .entry-links a, .pr-link, footer a { min-height: 44px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn, .entry, .preview-frame, .link-arrow {
-        transition: none;
-      }
-      .btn:hover, .btn:active, .entry-links a:hover .link-arrow {
-        transform: none;
-      }
-    }
-
-    @media print {
-      @page { margin: 0.45in; }
-      body { background: #ffffff; font-size: 13px; line-height: 1.42; }
-      .wrap { padding: 0; max-width: 100%; }
-      header { padding-bottom: 10px; margin-bottom: 14px; }
-      .subtitle { font-size: 0.96rem; max-width: none; margin-bottom: 8px; }
-      .meta { margin-bottom: 0; font-size: 0.82rem; }
-      section { margin-bottom: 14px; }
-      .section-lead { margin-bottom: 10px; font-size: 0.86rem; max-width: none; }
-      h1, h2, h3, .section-lead { break-after: avoid; page-break-after: avoid; break-inside: avoid; }
-      .skip-link, .actions { display: none !important; }
-      .grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-      .featured-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 14px; }
-      .featured-media { order: 0; }
-      .stack-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-      .entry { padding: 10px 12px; gap: 8px; }
-      .entry-head { margin-bottom: 6px; }
-      .entry p { margin-bottom: 6px; font-size: 0.82rem; line-height: 1.42; max-width: none; }
-      .entry-stack { font-size: 0.78rem; }
-      .flagship-metrics { gap: 4px; margin-bottom: 6px; }
-      .flagship-metrics li { padding: 2px 6px; font-size: 0.75rem; }
-      .entry-links { padding-top: 7px; gap: 4px 14px; font-size: 0.8rem; }
-      .entry-links a, footer a, .pr-link { min-height: auto; padding: 2px 0; }
-      .oss-list { container-type: normal; }
-      .oss-item { grid-template-columns: minmax(4.5rem, max-content) minmax(13.5rem, max-content) minmax(0, 1fr); gap: 4px 12px; padding: 6px 0; font-size: 0.82rem; }
-      .oss-detail { display: contents; }
-      .preview-frame { max-height: 140px; margin-bottom: 8px; }
-      .preview-frame img { height: 100%; object-fit: contain; background: var(--surface); }
-      .entry, .stack-box, .preview-frame, footer { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
-      .flagship-entry { background: #ffffff; }
-      footer { padding-top: 12px; font-size: 0.8rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/plate.css" />
+  <script defer src="./assets/plate.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="wrap">
-    <header>
-      <h1>Joshua Pili</h1>
-      <div class="status-line">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>AI Systems, Solutions &amp; Product Deployment Engineer · Full-Time Remote, Salaried EOR &amp; B2B</span>
+
+  <nav class="sys-bar" aria-label="System bay index">
+    <div class="sys-bar-inner">
+      <div class="sys-rail">
+        <a class="sys-brand" href="./">JPILI // SYS-INDEX</a>
+        <a class="sys-rail-link" href="#bay-d1">D1</a>
+        <a class="sys-rail-link" href="#bay-d2">D2</a>
+        <a class="sys-rail-link" href="#bay-d3">D3</a>
+        <a class="sys-rail-link" href="#bay-d4">D4</a>
+        <a class="sys-rail-link" href="#bay-d5">D5</a>
+        <a class="sys-rail-link" href="#sec-secondary-section">OSS + NOTES</a>
+        <a class="sys-rail-link" href="#sec-stack-section">STACK</a>
+        <a class="sys-rail-link" href="./resume.html">R1 RESUME</a>
       </div>
-      <p class="subtitle">
-        Turning complex operational, compliance, and reconciliation rules into fail-closed production systems verified by formal proofs, signed benchmarks, and reversible rollbacks. Built the ActGuard, VeriLedger, ActGuard-Infra-Chaos, and TurnBench RTC distributed consoles, a 17-module B2B Order-to-Cash ERP (1,356 commits) with a live PHP-to-Go strangler router, and merged open-source PRs.
-      </p>
-      <div class="meta">
-        Manila, Philippines (UTC+8) · Spanish (EU) &amp; PH Citizen (work-authorized in Switzerland &amp; the EU; no sponsorship) · Overlap: APAC (UTC+8), EU CET (08:00-17:00), UK GMT (09:00-16:00), US EST (08:00-12:00)
+      <div class="sys-status">
+        <span class="sys-dot" aria-hidden="true"></span>
+        <span>5 CONSOLES LIVE · ZERO-PII</span>
       </div>
-      <div class="actions">
-        <a class="btn primary" href="./resume.html">Resume (Web)</a>
-        <a class="btn" href="./Joshua_Pili_Resume.pdf" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Download 1-Page PDF</span>
-        </a>
-        <a class="btn" href="https://github.com/JPili" target="_blank" rel="me noopener noreferrer">GitHub (JPili)</a>
-        <a class="btn" href="https://www.linkedin.com/in/joshua-pili" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+    </div>
+  </nav>
+
+  <div class="plate">
+    <header class="spec-hero" id="first-viewport-thesis">
+      <div class="spec-hero-main">
+        <div>
+          <h1>Joshua Pili</h1>
+          <p class="hero-role">AI Systems, Solutions &amp; Product Deployment Engineer</p>
+          <p class="hero-thesis">
+            Turning complex operational, compliance, and reconciliation rules into fail-closed production systems verified by formal proofs, signed benchmarks, and reversible rollbacks. Built the ActGuard, VeriLedger, ActGuard-Infra-Chaos, and TurnBench RTC consoles, a 17-module B2B Order-to-Cash ERP (1,356 commits) with a live PHP-to-Go strangler router, and merged open-source PRs.
+          </p>
+        </div>
+        <div class="hero-strip">
+          <span><strong>ROLE FIT:</strong> Full-Time Remote, Salaried EOR &amp; B2B</span>
+          <span><strong>ORIGIN:</strong> Manila, PH (UTC+8)</span>
+          <span><strong>ARTIFACTS:</strong> 5 Live Consoles · 6 Notes · 2 Merged PRs</span>
+        </div>
+      </div>
+
+      <div class="spec-hero-ledger">
+        <div class="ledger-rows">
+          <div class="ledger-row">
+            <span class="ledger-key">Work Auth</span>
+            <span class="ledger-val">Spanish (EU) &amp; PH Citizen (Switzerland &amp; EU authorized; no sponsorship)</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">Overlap</span>
+            <span class="ledger-val">APAC (UTC+8), EU CET (08:00-17:00), UK GMT (09:00-16:00), US EST (08:00-12:00)</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">Code &amp; Bio</span>
+            <span class="ledger-val"><a href="https://github.com/JPili" target="_blank" rel="me noopener noreferrer">github.com/JPili</a> · <a href="https://www.linkedin.com/in/joshua-pili" target="_blank" rel="me noopener noreferrer">linkedin.com/in/joshua-pili</a></span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-key">Direct</span>
+            <span class="ledger-val"><a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a></span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" id="primary-action" href="./resume.html">Resume (Web)</a>
+          <a class="btn" href="./Joshua_Pili_Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download 1-Page PDF</span>
+          </a>
+          <a class="btn" href="mailto:joshua@statutorytelemetry.com">Email</a>
+        </div>
       </div>
     </header>
 
     <main id="main-content" tabindex="-1">
-      <section aria-labelledby="sec-flagship">
-        <h2 id="sec-flagship">Systems, Control Planes &amp; Live Verification Consoles</h2>
+      <section class="sec-block" aria-labelledby="sec-flagship">
+        <div class="sec-head">
+          <h2 id="sec-flagship">Systems, Control Planes &amp; Live Verification Consoles</h2>
+          <div class="filter-bar" role="group" aria-label="Filter verification bays by runtime scope">
+            <button type="button" class="filter-btn" data-bay-filter="all" aria-pressed="true">All Bays (6)</button>
+            <button type="button" class="filter-btn" data-bay-filter="live" aria-pressed="false">Live Consoles (5)</button>
+            <button type="button" class="filter-btn" data-bay-filter="erp" aria-pressed="false">Commercial ERP &amp; Canary (2)</button>
+            <span class="filter-status" id="bay-filter-status" aria-live="polite">Showing 6 of 6 bays</span>
+          </div>
+        </div>
         <p class="section-lead">
-          Fail-closed execution control planes, cryptographic audit ledgers, GPU/chaos verification, real-time WebRTC voice telemetry, and commercial ERP delivery running on zero-PII fixtures behind Cloudflare Workers (<code>Worker isolate RAM (15s) + GlobalGateDO SQLite</code>), Neon PostgreSQL 16 (<code>0.25 CU</code> fixed), Google Cloud Run, LiveKit Cloud Build Free, and Cloud Run Job <code>NVIDIA L4</code>. Read the <a href="./notes/distributed-systems-suite.html">distributed systems architecture note</a> or launch any live console below.
+          Fail-closed execution control planes, cryptographic audit ledgers, GPU/chaos verification, real-time WebRTC voice telemetry, and commercial ERP delivery running on synthetic zero-PII fixtures behind Cloudflare Workers (<code>Worker isolate RAM (15s) + GlobalGateDO SQLite</code>), Neon PostgreSQL 16 (<code>0.25 CU</code> fixed), Google Cloud Run, LiveKit Cloud Build Free, and Cloud Run Job <code>NVIDIA L4</code>. Read the <a href="./notes/distributed-systems-suite.html">distributed systems architecture note</a> or launch any live console below.
         </p>
 
-        <div class="grid-two">
-          <article class="entry full flagship-entry">
-            <div class="featured-body">
-              <div class="entry-body">
-                <div class="entry-head">
-                  <h3>ActGuard - AI Action Control Plane</h3>
-                  <span class="entry-scope">D1 · Live console · 6-job CI</span>
-                </div>
-                <p>
-                  Fail-closed approval gateway governing AI agent tool calls, MCP requests (<code>-32003</code> smuggling guard), and test-mode Stripe webhooks (<code>whsec_test_*</code>, +/-300s) behind a Next.js 15 console and Cloudflare Workers edge gate. Enforces SQL four-eyes RBAC, <code>ON CONFLICT</code> idempotency, <code>SKIP LOCKED</code> lease fencing, <code>NEEDS_RECONCILIATION</code> crash quarantine, pure-Go <code>wazero</code> WASI sandboxing, and Temporal workflow replay on Google Cloud Run (<code>actguard-suite-core</code> <code>min=1</code> always-warm) + Neon PG16 (<code>0.25 CU</code>).
-                </p>
-                <ul class="flagship-metrics" aria-label="ActGuard signed benchmarks and controls">
-                  <li>MemStore: 29.5 us / 398.1 ns dedup (2.51M ops/s)</li>
-                  <li>WASI: 0.1612 ms p50 vs Firecracker 243.23 ms</li>
-                  <li>Temporal replay: 0.4758 ms p50</li>
-                  <li>k6: 38,094 reqs · 1,900.68 req/s · 3.47 ms p50</li>
-                </ul>
-                <p class="entry-stack">
-                  <strong>Stack:</strong> Go 1.27, ConnectRPC, PostgreSQL 16 / Neon, TypeScript 5.7, Next.js 15.2, <code>wazero</code> WASI, Firecracker KVM, Temporal, MCP, OIDC JWKS, Stripe HMAC, OpenTelemetry, Cloudflare Workers / DO
-                </p>
+        <div class="bay-grid">
+          <article class="bay" id="bay-d1" data-bay-group="live">
+            <div class="bay-body">
+              <h3>ActGuard: AI Action Control Plane</h3>
+              <div class="bay-spec-row">
+                <span class="bay-code">BAY D1 · 6-JOB CI</span>
+                <span class="provenance-tag live">LIVE CONSOLE · CLOUD RUN + WORKERS</span>
               </div>
-              <div class="featured-media">
-                <a class="preview-frame" href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard AI Action Control Plane console">
-                  <img src="./demos/og-actguard.png?v=20261224" alt="ActGuard AI Action Control Plane card showing lease fencing, four-eyes SQL RBAC, wazero WASI and Firecracker KVM latency, k6 1,900.68 req/s load, and Cloud Run plus Workers edge gate" width="1200" height="630" fetchpriority="high" decoding="async" />
-                </a>
-              </div>
+              <p>
+                Fail-closed approval gateway governing AI agent tool calls, MCP requests (<code>-32003</code> smuggling guard), and test-mode Stripe webhooks (<code>whsec_test_*</code>, +/-300s). Enforces SQL four-eyes RBAC, <code>ON CONFLICT</code> idempotency, <code>SKIP LOCKED</code> lease fencing, <code>NEEDS_RECONCILIATION</code> crash quarantine, pure-Go <code>wazero</code> WASI sandboxing, and Temporal replay on <code>actguard-suite-core</code> (<code>min=1</code>) + Neon PG16 (<code>0.25 CU</code>).
+              </p>
+              <ul class="metric-strip" aria-label="ActGuard signed benchmarks">
+                <li>
+                  <span class="metric-val">1,900.68 req/s</span>
+                  <span class="metric-lbl">k6 Load (3.47 ms p50)</span>
+                </li>
+                <li>
+                  <span class="metric-val">0.1612 ms</span>
+                  <span class="metric-lbl">wazero vs 243.23 ms KVM</span>
+                </li>
+                <li>
+                  <span class="metric-val">2.51M ops/s</span>
+                  <span class="metric-lbl">MemStore 398 ns dedup</span>
+                </li>
+              </ul>
+              <a class="preview-frame" href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard AI Action Control Plane console">
+                <img src="./demos/og-actguard.png?v=20261224" alt="ActGuard AI Action Control Plane card showing lease fencing, four-eyes SQL RBAC, wazero WASI and Firecracker KVM latency, k6 1,900.68 req/s load, and Cloud Run plus Workers edge gate" width="1200" height="630" fetchpriority="high" decoding="sync" />
+              </a>
+              <p class="bay-stack">
+                <strong>Stack:</strong> Go 1.27, ConnectRPC, PostgreSQL 16 / Neon, TypeScript 5.7, Next.js 15.2, <code>wazero</code> WASI, Firecracker KVM, Temporal, MCP, OIDC JWKS, Stripe HMAC, OpenTelemetry, Cloudflare Workers / DO
+              </p>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="https://actguard-console.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
                 <span>Launch Live Console</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="https://github.com/JPili/actguard" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Source Code</span>
+                <span>Inspect Source</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="./notes/distributed-systems-suite.html">
-                <span>Read Architecture Note</span>
+                <span>Architecture Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
           </article>
 
-          <article class="entry full flagship-entry">
-            <div class="featured-body">
-              <div class="entry-body">
-                <div class="entry-head">
-                  <h3>VeriLedger - Tamper-Evident Audit Ledger</h3>
-                  <span class="entry-scope">D2 · Live console · 6-job CI</span>
-                </div>
-                <p>
-                  Append-only double-entry audit journal with length-framed SHA-256 Merkle verification, checked <code>i64</code> math (zero floats), PostgreSQL 16 deferred commit triggers, Kani CBMC formal proofs (+ 3 mutation kills), a <code>&lt; 350 KB</code> gzipped WebAssembly browser verifier, 10k-case Proptest, serverless Kafka outbox tail-50 re-hydrator, Peppol BIS 3.0 / EU ViDA / JP-PINT / ISO 20022 / Swiss QR-bill validation, and a live 15-minute Base-Sepolia USDC Cron (<code>&lt;= 150</code>-block window).
-                </p>
-                <ul class="flagship-metrics" aria-label="VeriLedger signed benchmarks">
-                  <li>Criterion: 5.22 us append · 526.28 us 1k-verify</li>
-                  <li>Musl: 797,873 ops/s append · 1.49M entries/s verify</li>
-                  <li>479,818 QR/s · 85,735 pacs.008/s · 48,397 USDC/s</li>
-                  <li>k6: 12,816 reqs · 637.10 req/s · 9.55 ms p50</li>
-                </ul>
-                <p class="entry-stack">
-                  <strong>Stack:</strong> Rust (static musl + WASM), Kani CBMC, PostgreSQL 16 / Neon, Axum REST, Tonic 0.14 gRPC, Apache Kafka, Next.js 15.1.6, Proptest, OpenTelemetry, Cloud Run (<code>min=1</code>), Cloudflare Workers
-                </p>
+          <article class="bay" id="bay-d2" data-bay-group="live">
+            <div class="bay-body">
+              <h3>VeriLedger: Tamper-Evident Audit Ledger</h3>
+              <div class="bay-spec-row">
+                <span class="bay-code">BAY D2 · 6-JOB CI</span>
+                <span class="provenance-tag live">LIVE CONSOLE · STATIC-MUSL + WASM</span>
               </div>
-              <div class="featured-media">
-                <a class="preview-frame" href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live VeriLedger Tamper-Evident Audit Ledger console">
-                  <img src="./demos/og-veriledger.png?v=20261224" alt="VeriLedger static-musl Rust cryptographic Merkle audit ledger card showing Criterion 5.22 us append, 797,873 ops/s musl throughput, Kani CBMC proofs, WASM verifier, and Base-Sepolia USDC Cron" width="1200" height="630" loading="lazy" decoding="async" />
-                </a>
-              </div>
+              <p>
+                Append-only double-entry audit journal with length-framed SHA-256 Merkle verification, checked <code>i64</code> math (zero floats), PostgreSQL 16 deferred commit triggers, Kani CBMC formal proofs (+ 3 mutation kills), a <code>&lt; 350 KB</code> gzipped WebAssembly browser verifier, 10k-case Proptest, serverless Kafka outbox tail-50 re-hydrator, Peppol / EU ViDA / JP-PINT / ISO 20022 / Swiss QR-bill validation, and a live 15-minute Base-Sepolia USDC Cron.
+              </p>
+              <ul class="metric-strip" aria-label="VeriLedger signed benchmarks">
+                <li>
+                  <span class="metric-val">797,873 ops/s</span>
+                  <span class="metric-lbl">Musl Append (5.22 us)</span>
+                </li>
+                <li>
+                  <span class="metric-val">1.49M /s</span>
+                  <span class="metric-lbl">Verify · 479k QR/s</span>
+                </li>
+                <li>
+                  <span class="metric-val">637.10 req/s</span>
+                  <span class="metric-lbl">k6 Load (9.55 ms p50)</span>
+                </li>
+              </ul>
+              <a class="preview-frame" href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live VeriLedger Tamper-Evident Audit Ledger console">
+                <img src="./demos/og-veriledger.png?v=20261224" alt="VeriLedger static-musl Rust cryptographic Merkle audit ledger card showing Criterion 5.22 us append, 797,873 ops/s musl throughput, Kani CBMC proofs, WASM verifier, and Base-Sepolia USDC Cron" width="1200" height="630" fetchpriority="high" decoding="sync" />
+              </a>
+              <p class="bay-stack">
+                <strong>Stack:</strong> Rust (static musl + WASM), Kani CBMC, PostgreSQL 16 / Neon, Axum REST, Tonic 0.14 gRPC, Apache Kafka, Next.js 15.1.6, Proptest, OpenTelemetry, Cloud Run (<code>min=1</code>), Cloudflare Workers
+              </p>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="https://veriledger-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
                 <span>Launch Live Console</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="https://github.com/JPili/veriledger" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Source Code</span>
+                <span>Inspect Source</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="./notes/distributed-systems-suite.html#veriledger">
-                <span>Read Architecture Note</span>
+                <span>Architecture Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
           </article>
 
-          <article class="entry full flagship-entry">
-            <div class="featured-body">
-              <div class="entry-body">
-                <div class="entry-head">
-                  <h3>ActGuard-Infra-Chaos - Verification, OTel &amp; Cloud CI Suite</h3>
-                  <span class="entry-scope">D3 · Live console · 8-job CI</span>
+          <article class="bay bay-wide" id="bay-d3" data-bay-group="live">
+            <div class="bay-wide-body">
+              <div class="bay-body">
+                <h3>ActGuard-Infra-Chaos: Verification, OTel &amp; Cloud CI Suite</h3>
+                <div class="bay-spec-row">
+                  <span class="bay-code">BAY D3 · 8-JOB CI</span>
+                  <div class="provenance-group">
+                    <span class="provenance-tag live">LIVE TRACE CONSOLE</span>
+                    <span class="provenance-tag">CI/IAC VERIFIED</span>
+                  </div>
                 </div>
                 <p>
                   Pre-release fault verification engine, embedded <code>chDB</code> <code>Q1..Q4</code> analytics lab, Hypothesis RLVR binary grader, and live Next.js 15 W3C Trace Waterfall console on Google Cloud Run (<code>actguard-chaos-eval</code> <code>min=0</code>) and Cloudflare Workers. Pairs pure-HTTP OTLP span capture (zero <code>grpcio</code>) and signed <code>NVIDIA L4</code> open-weight RLVR inference with CI/IaC-verified 3-node <code>kind</code> Helm v3 pod-kill checks, dual-cloud GCP/AWS + <code>U4</code> 3-node OpenTofu validation, and <code>k6</code> load scripts.
                 </p>
-                <ul class="flagship-metrics" aria-label="ActGuard-Infra-Chaos signed benchmarks">
-                  <li>chDB: 69,917 spans (1.96 MiB Parquet) in 27.9 ms</li>
-                  <li>CRJ NVIDIA L4 (Qwen2.5-1.5B): 31.57 ms p50 TTFT</li>
-                  <li>L4 decode: 33.67 tok/s p50 (bfloat16)</li>
-                  <li>3-node kind Helm v3 pod-kill + GCP/AWS OpenTofu</li>
+                <ul class="metric-strip four-up" aria-label="ActGuard-Infra-Chaos signed benchmarks">
+                  <li>
+                    <span class="metric-val">27.9 ms</span>
+                    <span class="metric-lbl">chDB 69,917 Spans</span>
+                  </li>
+                  <li>
+                    <span class="metric-val">31.57 ms</span>
+                    <span class="metric-lbl">L4 Qwen2.5 TTFT</span>
+                  </li>
+                  <li>
+                    <span class="metric-val">33.67 tok/s</span>
+                    <span class="metric-lbl">L4 Decode p50</span>
+                  </li>
+                  <li>
+                    <span class="metric-val">kind + Tofu</span>
+                    <span class="metric-lbl">CI/IaC 8-Job Gate</span>
+                  </li>
                 </ul>
-                <p class="entry-stack">
+                <p class="bay-stack">
                   <strong>Stack:</strong> Python 3.12, FastAPI, Pydantic v2, chDB, Hypothesis RLVR, Cloud Run (<code>min=0</code>) &amp; CRJ NVIDIA L4, Next.js 15.1.6, OpenTelemetry, Helm v3, kind, OpenTofu 1.8+, k6, Cloudflare Workers
                 </p>
               </div>
-              <div class="featured-media">
-                <a class="preview-frame" href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard-Infra-Chaos Verification and Trace Waterfall console">
-                  <img src="./demos/og-actguard-chaos.png?v=20261224" alt="ActGuard-Infra-Chaos verification suite card showing W3C Trace Waterfall, chDB 69,917 OTel spans in 27.9 ms, NVIDIA L4 31.57 ms TTFT, and kind Helm v3 plus OpenTofu CI" width="1200" height="630" loading="lazy" decoding="async" />
-                </a>
-              </div>
+              <a class="preview-frame" href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ActGuard-Infra-Chaos Verification and Trace Waterfall console">
+                <img src="./demos/og-actguard-chaos.png?v=20261224" alt="ActGuard-Infra-Chaos verification suite card showing W3C Trace Waterfall, chDB 69,917 OTel spans in 27.9 ms, NVIDIA L4 31.57 ms TTFT, and kind Helm v3 plus OpenTofu CI" width="1200" height="630" loading="eager" decoding="sync" />
+              </a>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="https://actguard-infra-chaos-edge.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
                 <span>Launch Live Console</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="https://github.com/JPili/actguard-infra-chaos" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Source Code</span>
+                <span>Inspect Source</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="./notes/distributed-systems-suite.html#chaos-iac">
-                <span>Read Architecture Note</span>
+                <span>Architecture Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
           </article>
 
-          <article class="entry full flagship-entry">
-            <div class="featured-body">
-              <div class="entry-body">
-                <div class="entry-head">
-                  <h3>TurnBench RTC - Real-Time WebRTC &amp; Voice-AI Telemetry</h3>
-                  <span class="entry-scope">D4 · Live console · 3-job CI</span>
+          <article class="bay bay-wide" id="bay-d4" data-bay-group="live">
+            <div class="bay-wide-body">
+              <div class="bay-body">
+                <h3>TurnBench RTC: Real-Time WebRTC &amp; Voice-AI Telemetry</h3>
+                <div class="bay-spec-row">
+                  <span class="bay-code">BAY D4 · 3-JOB CI</span>
+                  <span class="provenance-tag live">LIVE CONSOLE · LIVEKIT SFU + L4 VOICE</span>
                 </div>
                 <p>
                   Real-time voice transport and WebRTC telemetry workbench pairing LiveKit Cloud Build Free SFU tokens (<code>45s</code> TTL, <code>3/hr/IP</code>, <code>25/day</code> in <code>GlobalGateDO</code> SQLite) with browser <code>pc1 &lt;-&gt; pc2</code> ICE loopback, an <code>AudioWorklet</code> barge-in interrupt probe, a <code>Bounded maxsize=80 Drop-Oldest</code> queue collapse lab, and LiveKit <code>go_away</code> room-rotation simulation under strict <code>worker-src 'self' blob:</code> CSP.
                 </p>
-                <ul class="flagship-metrics" aria-label="TurnBench RTC signed NVIDIA L4 voice benchmarks">
-                  <li>Kokoro-82M TTS (L4): 91.47 ms p50</li>
-                  <li>faster-whisper/small.en (L4): 114.75 ms p50</li>
-                  <li>Combined E2E TTS + STT: 206.38 ms p50</li>
-                  <li>Peak VRAM: 697.1 MiB · 45s TTL SFU gate</li>
+                <ul class="metric-strip four-up" aria-label="TurnBench RTC signed NVIDIA L4 voice benchmarks">
+                  <li>
+                    <span class="metric-val">91.47 ms</span>
+                    <span class="metric-lbl">Kokoro-82M TTS p50</span>
+                  </li>
+                  <li>
+                    <span class="metric-val">114.75 ms</span>
+                    <span class="metric-lbl">faster-whisper p50</span>
+                  </li>
+                  <li>
+                    <span class="metric-val">206.38 ms</span>
+                    <span class="metric-lbl">Combined E2E Voice</span>
+                  </li>
+                  <li>
+                    <span class="metric-val">697.1 MiB</span>
+                    <span class="metric-lbl">Peak VRAM · 45s TTL</span>
+                  </li>
                 </ul>
-                <p class="entry-stack">
+                <p class="bay-stack">
                   <strong>Stack:</strong> Next.js 15, TypeScript 5.7, WebRTC (<code>RTCPeerConnection</code>), <code>AudioWorklet</code>, LiveKit Cloud Build Free, Cloud Run Job NVIDIA L4 (<code>Kokoro-82M</code> + <code>faster-whisper</code>), Cloudflare Workers / DO, Vitest, Playwright
                 </p>
               </div>
-              <div class="featured-media">
-                <a class="preview-frame" href="https://turnbench-rtc.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live TurnBench RTC WebRTC and Voice-AI Telemetry console">
-                  <img src="./demos/og-turnbench-rtc.png?v=20261224" alt="TurnBench RTC architecture card showing browser pc1-to-pc2 WebRTC loopback, AudioWorklet barge-in probe, Bounded maxsize=80 Drop-Oldest queue, and NVIDIA L4 206.38 ms E2E TTS plus STT latency" width="1200" height="630" loading="lazy" decoding="async" />
-                </a>
-              </div>
+              <a class="preview-frame" href="https://turnbench-rtc.basespan.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live TurnBench RTC WebRTC and Voice-AI Telemetry console">
+                <img src="./demos/og-turnbench-rtc.png?v=20261224" alt="TurnBench RTC architecture card showing browser pc1-to-pc2 WebRTC loopback, AudioWorklet barge-in probe, Bounded maxsize=80 Drop-Oldest queue, and NVIDIA L4 206.38 ms E2E TTS plus STT latency" width="1200" height="630" loading="eager" decoding="sync" />
+              </a>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="https://turnbench-rtc.basespan.workers.dev" target="_blank" rel="noopener noreferrer">
                 <span>Launch Live Console</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
               <a href="https://github.com/JPili/turnbench-rtc" target="_blank" rel="noopener noreferrer">
-                <span>Inspect Source Code</span>
+                <span>Inspect Source</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
             </div>
           </article>
 
-          <article class="entry flagship-entry">
-            <div class="entry-body">
-              <a class="preview-frame" href="./demos/ledgercore-erp-anonymized.html" aria-label="Open anonymized 6-module B2B Order-to-Cash ERP UI mirror">
-                <img src="./demos/og-ledgercore-erp.png?v=20261214b" alt="Anonymized 6-module UI mirror of the 17-module B2B Order-to-Cash ERP showing 4-role departmental RBAC, booklet serial keys, order-date SOA aging, and reversible JSON undo controls" width="1200" height="630" loading="lazy" decoding="async" />
-              </a>
-              <div class="entry-head">
-                <h3>17-Module B2B Order-to-Cash ERP</h3>
-                <span class="entry-scope">Sole prod owner · Jul 2025 - Nov 2026</span>
+          <article class="bay" id="bay-erp" data-bay-group="erp">
+            <div class="bay-body">
+              <h3>17-Module B2B Order-to-Cash ERP</h3>
+              <div class="bay-spec-row">
+                <span class="bay-code">COMMERCIAL · 1,356 COMMITS</span>
+                <span class="provenance-tag">CONFIDENTIAL B2B · JUL 2025 - NOV 2026</span>
               </div>
               <p>
-                Sole commercial owner across requirements, data modeling, and release delivery for a 17-module PHP 8.3 and MySQL ERP (1,356 commits) serving a confidential B2B client. Governs row-locked supplier-scoped invoice and receipt serials, order-date 30/60/90-day AR/SOA aging with post-dated checks, automated Microsoft Graph SharePoint archiving (8 MiB chunks), streaming keyset backups, 4-role RBAC, and reversible JSON audit rollbacks.
+                Sole commercial owner across requirements, data modeling, and release delivery for a 17-module PHP 8.3 and MySQL ERP serving a confidential B2B client. Governs row-locked supplier-scoped invoice and receipt serials, order-date 30/60/90-day AR/SOA aging with post-dated checks, automated Microsoft Graph SharePoint archiving (8 MiB chunks), streaming keyset backups, 4-role RBAC, and reversible JSON audit rollbacks.
               </p>
-              <p class="entry-stack">
+              <a class="preview-frame" href="./demos/ledgercore-erp-anonymized.html" aria-label="Open anonymized 6-module B2B Order-to-Cash ERP UI mirror">
+                <img src="./demos/og-ledgercore-erp.png?v=20261214b" alt="Anonymized 6-module UI mirror of the 17-module B2B Order-to-Cash ERP showing 4-role departmental RBAC, booklet serial keys, order-date SOA aging, and reversible JSON undo controls" width="1200" height="630" loading="eager" decoding="sync" />
+              </a>
+              <p class="bay-stack">
                 <strong>Stack:</strong> PHP 8.3, MySQL, JavaScript, Microsoft Graph API (X.509 OAuth 2.0), PHPUnit, Jest, Playwright
               </p>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="./demos/ledgercore-erp-anonymized.html">
                 <span>Open UI Mirror (6 of 17)</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -936,23 +403,24 @@
             </div>
           </article>
 
-          <article class="entry flagship-entry">
-            <div class="entry-body">
-              <a class="preview-frame" href="https://erp-strangler-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ERP Strangler-Fig Canary Router console">
-                <img src="./demos/og-erp-strangler.png?v=20261224" alt="ERP Strangler-Fig Canary Router architecture card showing 0% to 100% PHP 8.3 to Go 1.27 traffic split, $0.01 float-drift and serial-race auto-halt, and 1-click rollback" width="1200" height="630" loading="lazy" decoding="async" />
-              </a>
-              <div class="entry-head">
-                <h3>ERP Strangler-Fig Canary Router</h3>
-                <span class="entry-scope">D5 · Live sandbox · PHP 8.3 -&gt; Go 1.27</span>
+          <article class="bay" id="bay-d5" data-bay-group="live erp">
+            <div class="bay-body">
+              <h3>ERP Strangler-Fig Canary Router</h3>
+              <div class="bay-spec-row">
+                <span class="bay-code">BAY D5 · PHP 8.3 -&gt; GO 1.27</span>
+                <span class="provenance-tag live">LIVE SANDBOX · CLOUD RUN + WORKERS</span>
               </div>
               <p>
                 Live <code>0%-&gt;100%</code> PHP 8.3 to Go 1.27 strangler-fig canary router paired with the 17-module ERP. Executes shadow-parity comparisons on tax arithmetic and booklet serial allocation, automatically halting canary traffic on <code>$0.01</code> IEEE-754 float drift or concurrent serial races with instant 1-click rollback behind Cloud Run (<code>erp-strangler-origin</code> <code>min=0</code>) and Cloudflare Workers V8 fallback.
               </p>
-              <p class="entry-stack">
+              <a class="preview-frame" href="https://erp-strangler-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live ERP Strangler-Fig Canary Router console">
+                <img src="./demos/og-erp-strangler.png?v=20261224" alt="ERP Strangler-Fig Canary Router architecture card showing 0% to 100% PHP 8.3 to Go 1.27 traffic split, $0.01 float-drift and serial-race auto-halt, and 1-click rollback" width="1200" height="630" loading="eager" decoding="sync" />
+              </a>
+              <p class="bay-stack">
                 <strong>Stack:</strong> Go 1.27, PHP 8.3, Next.js 15, TypeScript, Cloud Run (<code>min=0</code>), Cloudflare Workers / DO, Vitest, Playwright
               </p>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="https://erp-strangler-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
                 <span>Launch Live Strangler Router</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -966,34 +434,64 @@
         </div>
       </section>
 
-      <section aria-labelledby="sec-secondary">
-        <h2 id="sec-secondary">Secondary Engineering, OSS &amp; Customer-Ops Sandboxes</h2>
+      <section class="sec-block" id="sec-secondary-section" aria-labelledby="sec-secondary">
+        <div class="sec-head">
+          <h2 id="sec-secondary">Secondary Engineering, OSS &amp; Customer-Ops Sandboxes</h2>
+        </div>
         <p class="section-lead">
           Clean-room payment webhook idempotency, merged upstream open-source fixes, real-time Python audio/screen streaming, edge DNS diagnostics, and compact Cloudflare Workers customer-ops sandboxes.
         </p>
 
-        <div class="grid-two">
-          <article class="entry full">
-            <div class="featured-body">
-              <div class="entry-body">
-                <div class="entry-head">
-                  <h3>Idempotent Payment Webhook &amp; Integer-Cent Ledger</h3>
-                  <span class="entry-scope">Clean-room Python · 24/24 CI tests</span>
+        <article class="oss-ledger" aria-labelledby="oss-heading">
+          <div class="oss-head">
+            <h3 id="oss-heading">Open-Source Contributions</h3>
+            <span class="provenance-tag">2 MERGED · 2 OPEN UNDER REVIEW</span>
+          </div>
+          <ul class="oss-list">
+            <li class="oss-item">
+              <span class="pr-badge merged">Merged</span>
+              <a class="pr-link" href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">tensorpass/aiconnect#7</a>
+              <span class="oss-summary">PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix (<code>plain_text()</code>), verified with 12 PHP unit tests.</span>
+            </li>
+            <li class="oss-item">
+              <span class="pr-badge merged">Merged</span>
+              <a class="pr-link" href="https://github.com/dreamshiftdev/dreamshift/pull/3158" target="_blank" rel="noopener noreferrer">dreamshiftdev/dreamshift#3158</a>
+              <span class="oss-summary">Co-authored from <a href="https://github.com/dreamshiftdev/dreamshift/pull/2530" target="_blank" rel="noopener noreferrer">#2530</a>: Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (<code>kit/lib/inboxsync.mjs</code>).</span>
+            </li>
+            <li class="oss-item">
+              <span class="pr-badge open">Open</span>
+              <a class="pr-link" href="https://github.com/open-finance-ai/financy/pull/55" target="_blank" rel="noopener noreferrer">open-finance-ai/financy#55</a>
+              <span class="oss-summary">Optional <code>idempotencyKey</code> support and header validation on local MCP draft tools.</span>
+            </li>
+            <li class="oss-item">
+              <span class="pr-badge open">Open</span>
+              <a class="pr-link" href="https://github.com/crawl4ai-cloud/crawl4ai-sdk/pull/13" target="_blank" rel="noopener noreferrer">crawl4ai-cloud/crawl4ai-sdk#13</a>
+              <span class="oss-summary">Optional <code>Idempotency-Key</code> header support on <code>POST /tools/batch</code>.</span>
+            </li>
+          </ul>
+        </article>
+
+        <div class="bay-grid">
+          <article class="bay bay-wide">
+            <div class="bay-wide-body">
+              <div class="bay-body">
+                <h3>Idempotent Payment Webhook &amp; Integer-Cent Ledger</h3>
+                <div class="bay-spec-row">
+                  <span class="bay-code">CLEAN-ROOM PYTHON · 24/24 CI TESTS</span>
+                  <span class="provenance-tag">PYTHON 3.10-3.13 UNITTEST CI</span>
                 </div>
                 <p>
                   Dependency-free Python 3 reference preventing duplicate charges and float drift in billing pipelines. Enforces raw-body <code>HMAC-SHA256</code> with optional timestamp replay windows, strict UTF-8/JSON/<code>bool</code>-as-<code>int</code> validation, transactional <code>UNIQUE(event_id)</code> deduplication, settled/staged/dead-letter routing, outbound timeout reconciliation, and context-manager cleanup across Python 3.10-3.13 CI.
                 </p>
-                <p class="entry-stack">
+                <p class="bay-stack">
                   <strong>Stack:</strong> Python 3, SQLite, HMAC-SHA256, unittest, GitHub Actions
                 </p>
               </div>
-              <div class="featured-media">
-                <a class="preview-frame" href="./notes/idempotent-webhooks.html" aria-label="Read Idempotent Payment Webhook and Integer-Cent Ledger engineering note">
-                  <img src="./demos/og-webhook-ledger.png?v=20261214c" alt="Idempotent Payment Webhook and Integer-Cent Ledger architecture showing raw-body HMAC-SHA256 verification, SQLite UNIQUE event deduplication, integer-cent parity checks, and outbound timeout reconciliation" width="1200" height="630" loading="lazy" decoding="async" />
-                </a>
-              </div>
+              <a class="preview-frame" href="./notes/idempotent-webhooks.html" aria-label="Read Idempotent Payment Webhook and Integer-Cent Ledger engineering note">
+                <img src="./demos/og-webhook-ledger.png?v=20261214c" alt="Idempotent Payment Webhook and Integer-Cent Ledger architecture showing raw-body HMAC-SHA256 verification, SQLite UNIQUE event deduplication, integer-cent parity checks, and outbound timeout reconciliation" width="1200" height="630" loading="eager" decoding="sync" />
+              </a>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="./notes/idempotent-webhooks.html">
                 <span>Read Engineering Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1005,59 +503,21 @@
             </div>
           </article>
 
-          <article class="entry full" aria-labelledby="oss-heading">
-            <div class="entry-body">
-              <div class="entry-head">
-                <h3 id="oss-heading">Open-Source Contributions</h3>
-                <span class="entry-scope">2 merged · 2 open under review</span>
-              </div>
-              <ul class="oss-list">
-                <li class="oss-item">
-                  <span class="pr-badge merged">Merged</span>
-                  <div class="oss-detail">
-                    <a class="pr-link" href="https://github.com/tensorpass/aiconnect/pull/7" target="_blank" rel="noopener noreferrer">tensorpass/aiconnect#7</a>
-                    <span class="oss-summary">PHP 8.3 / WordPress MCP HTML-to-text block-tag spacing fix (<code>plain_text()</code>), verified with 12 PHP unit tests.</span>
-                  </div>
-                </li>
-                <li class="oss-item">
-                  <span class="pr-badge merged">Merged</span>
-                  <div class="oss-detail">
-                    <a class="pr-link" href="https://github.com/dreamshiftdev/dreamshift/pull/3158" target="_blank" rel="noopener noreferrer">dreamshiftdev/dreamshift#3158</a>
-                    <span class="oss-summary">Co-authored from <a href="https://github.com/dreamshiftdev/dreamshift/pull/2530" target="_blank" rel="noopener noreferrer">#2530</a>: Node.js Gmail reply fix keeping commas inside RFC 2047 encoded sender names as one recipient (<code>kit/lib/inboxsync.mjs</code>).</span>
-                  </div>
-                </li>
-                <li class="oss-item">
-                  <span class="pr-badge open">Open</span>
-                  <div class="oss-detail">
-                    <a class="pr-link" href="https://github.com/open-finance-ai/financy/pull/55" target="_blank" rel="noopener noreferrer">open-finance-ai/financy#55</a>
-                    <span class="oss-summary">Optional <code>idempotencyKey</code> support and header validation on local MCP draft tools.</span>
-                  </div>
-                </li>
-                <li class="oss-item">
-                  <span class="pr-badge open">Open</span>
-                  <div class="oss-detail">
-                    <a class="pr-link" href="https://github.com/crawl4ai-cloud/crawl4ai-sdk/pull/13" target="_blank" rel="noopener noreferrer">crawl4ai-cloud/crawl4ai-sdk#13</a>
-                    <span class="oss-summary">Optional <code>Idempotency-Key</code> header support on <code>POST /tools/batch</code>.</span>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="entry">
-            <div class="entry-body">
-              <div class="entry-head">
-                <h3>Real-Time Python Streaming Client</h3>
-                <span class="entry-scope">Nov 2026 - Present · 13 Pytest modules</span>
+          <article class="bay">
+            <div class="bay-body">
+              <h3>Real-Time Python Streaming Client</h3>
+              <div class="bay-spec-row">
+                <span class="bay-code">NOV 2026 - PRESENT</span>
+                <span class="provenance-tag">13 PYTEST MODULES</span>
               </div>
               <p>
                 Dual-channel 16 kHz PipeWire PCM audio and change-gated screen streaming client on the Gemini Live API. Keeps live latency and token burn bounded via drop-oldest <code>asyncio</code> queues, RMS hybrid VAD with session resumption, thumbnail diff gating, and cooldown-cached dual-model failover across 13 offline Pytest modules.
               </p>
-              <p class="entry-stack">
+              <p class="bay-stack">
                 <strong>Stack:</strong> Python 3, asyncio, httpx, Gemini Live API, Pytest
               </p>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="./notes/python-realtime-streaming.html">
                 <span>Read Engineering Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1065,20 +525,21 @@
             </div>
           </article>
 
-          <article class="entry">
-            <div class="entry-body">
-              <div class="entry-head">
-                <h3>Edge DNS &amp; Email Auth Diagnostics</h3>
-                <span class="entry-scope">Nov 2026 - Present · 71/71 + 4/4 E2E CI</span>
+          <article class="bay">
+            <div class="bay-body">
+              <h3>Edge DNS &amp; Email Auth Diagnostics</h3>
+              <div class="bay-spec-row">
+                <span class="bay-code">NOV 2026 - PRESENT</span>
+                <span class="provenance-tag">71/71 LOCAL + 4/4 LIVE E2E CI</span>
               </div>
               <p>
-                Wave-batched recursive DNS-over-HTTPS diagnostics worker (300s edge cache) auditing SPF lookup budgets, MX, DMARC alignment, and TLS/MTA-STS policies across 44 sender platforms. Pairs <code>mta-sts.*</code> host isolation, Cache API rate limiting, and bot filtering with Playwright-gated 3-tier CI/CD (71/71 local + 4/4 live E2E).
+                Wave-batched recursive DNS-over-HTTPS diagnostics worker (300s edge cache) auditing SPF lookup budgets, MX, DMARC alignment, and TLS/MTA-STS policies across 44 sender platforms. Pairs <code>mta-sts.*</code> host isolation, Cache API rate limiting, and bot filtering with Playwright-gated 3-tier CI/CD.
               </p>
-              <p class="entry-stack">
+              <p class="bay-stack">
                 <strong>Stack:</strong> Cloudflare Workers, JavaScript, DNS-over-HTTPS, Cache API, GitHub Actions, Playwright
               </p>
             </div>
-            <div class="entry-links">
+            <div class="bay-links">
               <a href="./notes/edge-dns-engine.html">
                 <span>Read Engineering Note</span>
                 <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1086,24 +547,25 @@
             </div>
           </article>
 
-          <div class="grid-three" aria-label="Customer-ops Gemini Workers sandboxes">
-            <article class="entry compact">
-              <div class="entry-body">
-                <a class="preview-frame" href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Store E-Commerce AI Supervisor sandbox">
-                  <img src="./demos/og-ecom-orchestrator.png?v=20261214c" alt="Multi-Store E-Commerce AI Supervisor sandbox showing single-use HMAC-SHA256 write approvals and HTTP 429 retry recovery" width="1200" height="630" loading="lazy" decoding="async" />
-                </a>
-                <div class="entry-head">
-                  <h3>E-Com AI Supervisor</h3>
-                  <span class="entry-scope">35/35 smoke</span>
+          <div class="bench-strip" aria-label="Customer-ops Gemini Workers sandboxes">
+            <article class="bench-cell">
+              <div class="bay-body">
+                <h3>E-Com AI Supervisor</h3>
+                <div class="bay-spec-row">
+                  <span class="bay-code">35/35 SMOKE</span>
+                  <span class="provenance-tag live">SANDBOX</span>
                 </div>
                 <p>
                   Workers read/write orchestrator gating store mutations behind single-use HMAC-SHA256 approvals and HTTP 429 backoff.
                 </p>
-                <p class="entry-stack">
+                <a class="preview-frame" href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Store E-Commerce AI Supervisor sandbox">
+                  <img src="./demos/og-ecom-orchestrator.png?v=20261214c" alt="Multi-Store E-Commerce AI Supervisor sandbox showing single-use HMAC-SHA256 write approvals and HTTP 429 retry recovery" width="1200" height="630" loading="eager" decoding="sync" />
+                </a>
+                <p class="bay-stack">
                   <strong>Stack:</strong> Workers, JS, Gemini Flash, HMAC
                 </p>
               </div>
-              <div class="entry-links">
+              <div class="bay-links">
                 <a href="https://ecom-agent-orchestrator-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
                   <span>Sandbox</span>
                   <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1115,23 +577,24 @@
               </div>
             </article>
 
-            <article class="entry compact">
-              <div class="entry-body">
-                <a class="preview-frame" href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Channel AI Lead-Ops Agent sandbox">
-                  <img src="./demos/og-meridian-ops.png" alt="Meridian multi-channel AI lead dispatch console with pre-LLM TCPA opt-out and prompt-injection gates" width="1200" height="630" loading="lazy" decoding="async" />
-                </a>
-                <div class="entry-head">
-                  <h3>AI Lead-Ops Agent</h3>
-                  <span class="entry-scope">9/9 suites</span>
+            <article class="bench-cell">
+              <div class="bay-body">
+                <h3>AI Lead-Ops Agent</h3>
+                <div class="bay-spec-row">
+                  <span class="bay-code">9/9 SUITES</span>
+                  <span class="provenance-tag live">SANDBOX</span>
                 </div>
                 <p>
                   Workers lead qualification agent with deterministic pre-LLM TCPA opt-out, injection gates, and Flash failover.
                 </p>
-                <p class="entry-stack">
+                <a class="preview-frame" href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live Multi-Channel AI Lead-Ops Agent sandbox">
+                  <img src="./demos/og-meridian-ops.png" alt="Meridian multi-channel AI lead dispatch console with pre-LLM TCPA opt-out and prompt-injection gates" width="1200" height="630" loading="eager" decoding="sync" />
+                </a>
+                <p class="bay-stack">
                   <strong>Stack:</strong> Workers, JS, Gemini Flash, JSON
                 </p>
               </div>
-              <div class="entry-links">
+              <div class="bay-links">
                 <a href="https://ai-lead-ops-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
                   <span>Sandbox</span>
                   <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1143,23 +606,24 @@
               </div>
             </article>
 
-            <article class="entry compact">
-              <div class="entry-body">
-                <a class="preview-frame" href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live E-Commerce AI Support and Order Triage sandbox">
-                  <img src="./demos/og-ai-triage.png" alt="Northwind Roasters AI support and order triage desk showing anti-leakage order lookup and structured webhook JSON output" width="1200" height="630" loading="lazy" decoding="async" />
-                </a>
-                <div class="entry-head">
-                  <h3>E-Com Order Triage</h3>
-                  <span class="entry-scope">11/11 groups</span>
+            <article class="bench-cell">
+              <div class="bay-body">
+                <h3>E-Com Order Triage</h3>
+                <div class="bay-spec-row">
+                  <span class="bay-code">11/11 GROUPS</span>
+                  <span class="provenance-tag live">SANDBOX</span>
                 </div>
                 <p>
                   Workers order support desk pairing pre-LLM injection refusals, anti-leakage lookup, and webhook JSON output.
                 </p>
-                <p class="entry-stack">
+                <a class="preview-frame" href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer" aria-label="Open live E-Commerce AI Support and Order Triage sandbox">
+                  <img src="./demos/og-ai-triage.png" alt="Northwind Roasters AI support and order triage desk showing anti-leakage order lookup and structured webhook JSON output" width="1200" height="630" loading="eager" decoding="sync" />
+                </a>
+                <p class="bay-stack">
                   <strong>Stack:</strong> Workers, JS, Gemini Flash, JSON
                 </p>
               </div>
-              <div class="entry-links">
+              <div class="bay-links">
                 <a href="https://ecom-ai-triage-demo.statutorytelemetry.workers.dev" target="_blank" rel="noopener noreferrer">
                   <span>Sandbox</span>
                   <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1174,18 +638,20 @@
         </div>
       </section>
 
-      <section aria-labelledby="sec-stack">
-        <h2 id="sec-stack">Core Capabilities &amp; Technical Stack</h2>
-        <div class="stack-list">
-          <div class="stack-box">
+      <section class="sec-block" id="sec-stack-section" aria-labelledby="sec-stack">
+        <div class="sec-head">
+          <h2 id="sec-stack">Core Capabilities &amp; Technical Stack</h2>
+        </div>
+        <div class="stack-matrix">
+          <div class="stack-col">
             <h3>Control Planes, Guardrails &amp; Real-Time Voice</h3>
             <p>Fail-closed approval gateways, SQL four-eyes RBAC, stop-ship crash quarantine, Model Context Protocol (MCP) guards, <code>wazero</code> WASI &amp; Firecracker KVM sandboxing, Temporal workflow replay, WebRTC (<code>pc1 &lt;-&gt; pc2</code>), <code>AudioWorklet</code>, LiveKit SFU, NVIDIA L4 GPU inference (<code>Kokoro-82M</code>, <code>faster-whisper</code>, <code>Qwen2.5</code>), and Gemini API (Live and Flash failover)</p>
           </div>
-          <div class="stack-box">
+          <div class="stack-col">
             <h3>Systems Languages, B2B ERP &amp; Edge APIs</h3>
             <p>Go 1.27 (ConnectRPC, pgx/v5), Rust (static musl, Axum, Tonic gRPC, <code>wasm-bindgen</code>), TypeScript 5.7 / Next.js 15 / React 19, Python 3.12 (FastAPI, Pydantic v2, asyncio, httpx), PHP 8.3 &amp; MySQL (17-module Order-to-Cash ERP + PHP-to-Go strangler routing), Cloudflare Workers &amp; Durable Objects, Google Cloud Run, Microsoft Graph API (X.509 OAuth 2.0), OIDC, and DNS-over-HTTPS</p>
           </div>
-          <div class="stack-box">
+          <div class="stack-col">
             <h3>Ledgers, Formal Verification &amp; Cloud/CI</h3>
             <p>PostgreSQL 16 / Neon, SQLite, <code>chDB</code> / ClickHouse Parquet analytics, SHA-256 Merkle ledgers, Kani CBMC formal proofs, TLA+ &amp; Proptest, Peppol / EU ViDA / JP-PINT / ISO 20022 / Swiss QR-bill / Base-Sepolia USDC checks, Apache Kafka, OpenTelemetry, CI/IaC-verified Helm v3 / <code>kind</code> / OpenTofu / <code>k6</code>, Playwright, Vitest, Pytest, PHPUnit, Jest</p>
           </div>
@@ -1193,9 +659,13 @@
       </section>
     </main>
 
-    <footer>
-      <span>AI Systems, Solutions &amp; Product Deployment Engineering · Direct end-to-end delivery for full-time teams, salaried EOR, retainers, or scoped starter sprints.</span>
-      <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+    <footer class="plate-foot">
+      <span>AI Systems, Solutions &amp; Product Deployment Engineering · Full-time remote, salaried EOR, and scoped B2B engagements.</span>
+      <div class="foot-links">
+        <a href="./resume.html">Resume (Web)</a>
+        <a href="./Joshua_Pili_Resume.pdf" target="_blank" rel="noopener noreferrer">1-Page PDF</a>
+        <a href="mailto:joshua@statutorytelemetry.com">joshua@statutorytelemetry.com</a>
+      </div>
     </footer>
   </div>
 </body>

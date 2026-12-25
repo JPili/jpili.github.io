@@ -6,7 +6,7 @@
   <title>Idempotent Webhooks &amp; Integer-Cent Ledgers | Engineering Note | Joshua Pili</title>
   <meta name="description" content="Engineering note on payment webhook and billing ledger invariants in Python 3: raw-body constant-time HMAC and replay-window verification, transactional UNIQUE(event_id) deduplication, settled allowlists, integer-cent checks, and timeout reconciliation across 24 CI tests." />
   <link rel="canonical" href="https://jpili.github.io/notes/idempotent-webhooks.html" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5132'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='700' fill='%23FFFFFF'%3EJP%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231B1D1F'/%3E%3Crect x='0' y='27' width='32' height='5' fill='%23B83808'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='sans-serif' font-size='13.5' font-weight='700' fill='%23F3F2EE'%3EJP%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jpili.github.io/notes/idempotent-webhooks.html" />
   <meta property="og:title" content="Idempotent Webhooks &amp; Integer-Cent Ledgers | Engineering Note | Joshua Pili" />
@@ -29,7 +29,7 @@
     "mainEntityOfPage": "https://jpili.github.io/notes/idempotent-webhooks.html",
     "image": "https://jpili.github.io/demos/og-webhook-ledger.png?v=20261214c",
     "datePublished": "2026-12-09",
-    "dateModified": "2026-12-18",
+    "dateModified": "2026-12-25",
     "inLanguage": "en",
     "author": {
       "@type": "Person",
@@ -39,261 +39,28 @@
     "keywords": ["Python 3", "SQLite", "HMAC-SHA256", "Idempotent Webhooks", "Integer-Cent Ledger", "unittest", "GitHub Actions"]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #faf9f5;
-      --surface: #ffffff;
-      --surface-tint: #f4f2ec;
-      --ink: #131a17;
-      --muted: #4a5550;
-      --border: #dfdcd3;
-      --border-strong: #c4c0b4;
-      --accent: #0f5132;
-      --accent-hover: #0a3b24;
-      --display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    ::selection { background: rgba(15, 81, 50, 0.16); color: var(--ink); }
-    html {
-      font-size: 16px;
-      scrollbar-color: var(--border-strong) var(--bg);
-      scrollbar-width: thin;
-    }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.62;
-      font-variant-numeric: tabular-nums;
-      -webkit-font-smoothing: antialiased;
-      caret-color: var(--accent);
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      text-underline-offset: 3px;
-      text-decoration-thickness: 1.5px;
-    }
-    a:hover { color: var(--accent-hover); text-decoration: underline; }
-    a:not(.skip-link) {
-      border-radius: 4px;
-    }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 12px;
-      left: 16px;
-      z-index: 100;
-      padding: 10px 16px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 0.875rem;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(19, 26, 23, 0.18);
-      clip-path: inset(50%);
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .skip-link:focus,
-    .skip-link:focus-visible {
-      clip-path: none;
-      width: auto;
-      height: auto;
-      overflow: visible;
-      color: #ffffff;
-      text-decoration: none;
-    }
-    .skip-link:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
-      text-decoration: none;
-    }
-    main:focus { outline: none; }
-
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 36px 20px 68px;
-    }
-
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 36px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .nav-link:hover { color: var(--accent); }
-
-    .nav-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .article-sheet {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 38px 40px 42px;
-      box-shadow: 0 1px 2px rgba(19, 26, 23, 0.04), 0 8px 24px rgba(19, 26, 23, 0.03);
-    }
-
-    header.note-head {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 22px;
-      margin-bottom: 26px;
-    }
-
-    h1 {
-      font-family: var(--display);
-      font-size: clamp(1.75rem, 3.8vw, 2.2rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-      margin: 0 0 10px;
-      color: var(--ink);
-    }
-
-    .note-meta {
-      font-size: 0.875rem;
-      color: var(--muted);
-      margin: 0 0 14px;
-      line-height: 1.5;
-    }
-
-    .note-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    h2 {
-      font-family: var(--display);
-      font-size: 1.18rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      text-wrap: balance;
-      color: var(--ink);
-      margin: 30px 0 10px;
-    }
-    h2:first-of-type { margin-top: 0; }
-
-    p {
-      margin: 0 0 14px;
-      font-size: 0.975rem;
-      color: var(--muted);
-      max-width: 66ch;
-    }
-
-    p strong { color: var(--ink); font-weight: 600; }
-
-    code {
-      font-family: var(--mono);
-      font-size: 0.84em;
-      padding: 0.1em 0.38em;
-      border-radius: 4px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      overflow-wrap: anywhere;
-    }
-
-    pre {
-      margin: 14px 0 18px;
-      padding: 14px 16px;
-      border-radius: 8px;
-      background: var(--surface-tint);
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 0.8125rem;
-      line-height: 1.55;
-      color: var(--ink);
-    }
-    pre code {
-      padding: 0;
-      border: none;
-      background: transparent;
-      font-size: inherit;
-      overflow-wrap: normal;
-    }
-
-    footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-    footer .foot-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-weight: 600;
-    }
-
-    @media screen and (max-width: 47.5em) {
-      .wrap { padding: 20px 14px 48px; }
-      .article-sheet { padding: 24px 20px 28px; border-radius: 12px; }
-      .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
-      footer .foot-links { gap: 4px 16px; }
-    }
-
-    @media screen and (pointer: coarse) {
-      .nav-link, .note-actions a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
-    }
-
-    @media print {
-      @page { margin: 0.55in; }
-      body { background: #ffffff; }
-      .wrap { max-width: 100%; padding: 0; }
-      .skip-link, .top-nav, footer { display: none !important; }
-      .article-sheet { border: none; box-shadow: none; padding: 0; }
-      h1, h2 { break-after: avoid; page-break-after: avoid; }
-      pre { break-inside: avoid; white-space: pre-wrap; overflow-wrap: anywhere; }
-      a { color: var(--ink); }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/plate.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="wrap">
+
+  <nav class="sys-bar" aria-label="Engineering note index">
+    <div class="sys-bar-inner">
+      <div class="sys-rail">
+        <a class="sys-brand" href="../">JPILI // NOTE N3</a>
+        <a class="sys-rail-link" href="../">PORTFOLIO</a>
+        <a class="sys-rail-link" href="./distributed-systems-suite.html">PREV: SUITE</a>
+        <a class="sys-rail-link" href="./python-realtime-streaming.html">NEXT: STREAMING</a>
+        <a class="sys-rail-link" href="../resume.html">R1 RESUME</a>
+      </div>
+      <div class="sys-status">
+        <span class="sys-dot" aria-hidden="true"></span>
+        <span>24/24 UNITTEST CI</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="plate-narrow">
     <nav class="top-nav" aria-label="Note navigation">
       <a class="nav-link" href="../">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -306,36 +73,36 @@
     </nav>
 
     <main id="main-content" tabindex="-1">
-      <article class="article-sheet">
-      <header class="note-head">
-        <h1>Idempotent Payment Webhooks &amp; Integer-Cent Ledgers</h1>
-        <p class="note-meta">
-          Clean-Room Python 3 Code Sample · SQLite · HMAC-SHA256 · 24/24 unittest CI (Python 3.10-3.13)
+      <article class="sheet article-sheet">
+        <header class="note-head">
+          <h1>Idempotent Payment Webhooks &amp; Integer-Cent Ledgers</h1>
+          <p class="note-meta">
+            Clean-Room Python 3 Code Sample · SQLite · HMAC-SHA256 · 24/24 unittest CI (Python 3.10-3.13)
+          </p>
+          <div class="note-actions">
+            <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">Inspect full source and tests on GitHub</a>
+          </div>
+        </header>
+
+        <h2>Two Ways Billing Webhooks Corrupt Ledgers</h2>
+        <p>
+          Payment gateways guarantee at-least-once delivery, not exactly-once. Inbound handlers double-book revenue when they parse JSON before verifying raw signatures, run a racy <code>SELECT</code> before <code>INSERT</code>, mix open invoices with settled events, or store money as floats. On the outbound side, blindly retrying an API write after a socket timeout creates duplicate charges when the remote server actually committed before dropping the response.
         </p>
-        <div class="note-actions">
-          <a href="https://github.com/JPili/idempotent-webhook-ledger" target="_blank" rel="noopener noreferrer">Inspect full source and tests on GitHub</a>
-        </div>
-      </header>
+        <p>
+          <code>idempotent-webhook-ledger</code> is a small stdlib Python 3 reference implementing both halves so anyone can read the constraints and run the test suite locally without external dependencies.
+        </p>
 
-      <h2>Two Ways Billing Webhooks Corrupt Ledgers</h2>
-      <p>
-        Payment gateways guarantee at-least-once delivery, not exactly-once. Inbound handlers double-book revenue when they parse JSON before verifying raw signatures, run a racy <code>SELECT</code> before <code>INSERT</code>, mix open invoices with settled events, or store money as floats. On the outbound side, blindly retrying an API write after a socket timeout creates duplicate charges when the remote server actually committed before dropping the response.
-      </p>
-      <p>
-        <code>idempotent-webhook-ledger</code> is a small stdlib Python 3 reference implementing both halves so anyone can read the constraints and run the test suite locally without external dependencies.
-      </p>
-
-      <h2>How <code>src/webhook_ledger.py</code> Enforces Idempotency</h2>
-      <p>
-        <strong>Raw-body HMAC and replay window before parsing:</strong> <code>verify_raw_signature()</code> digests exact raw request <code>bytes</code> with <code>HMAC-SHA256</code> and checks via <code>hmac.compare_digest()</code> before <code>json.loads()</code> runs. Passing <code>require_timestamp=True</code> to <code>handle_webhook()</code> enforces signed timestamped headers (<code>t=&lt;ts&gt;,v1=&lt;hex&gt;</code> via <code>sign_timestamped_body()</code> and <code>verify_timestamped_signature()</code>) and raises <code>ReplayWindowError</code> outside the configured tolerance window (default +/-300 seconds).
-      </p>
-      <p>
-        <strong>Strict payload and integer-cent guards:</strong> Before any SQL write, verified payloads must decode as strict UTF-8 JSON objects with non-empty string <code>id</code> and <code>type</code> fields (<code>PayloadValidationError</code>). Because Python treats <code>bool</code> as a subclass of <code>int</code>, all amount checks explicitly reject booleans and floats (and negative amounts on webhook and double-entry inputs) with <code>BalanceError</code>, and <code>validate_double_entry()</code> / <code>validate_batch_total()</code> enforce exact minor-unit parity.
-      </p>
-      <p>
-        <strong>Database-enforced deduplication and event isolation:</strong> <code>ledger_entries</code> declares <code>event_id TEXT PRIMARY KEY</code>. Inside a transaction, settled events run <code>INSERT OR IGNORE</code> (PostgreSQL equivalent: <code>INSERT ... ON CONFLICT (event_id) DO NOTHING</code>) and inspect <code>cur.rowcount == 0</code> to skip retries atomically:
-      </p>
-      <pre><code>SETTLED_EVENT_SIGNS = {
+        <h2>How <code>src/webhook_ledger.py</code> Enforces Idempotency</h2>
+        <p>
+          <strong>Raw-body HMAC and replay window before parsing:</strong> <code>verify_raw_signature()</code> digests exact raw request <code>bytes</code> with <code>HMAC-SHA256</code> and checks via <code>hmac.compare_digest()</code> before <code>json.loads()</code> runs. Passing <code>require_timestamp=True</code> to <code>handle_webhook()</code> enforces signed timestamped headers (<code>t=&lt;ts&gt;,v1=&lt;hex&gt;</code> via <code>sign_timestamped_body()</code> and <code>verify_timestamped_signature()</code>) and raises <code>ReplayWindowError</code> outside the configured tolerance window (default +/-300 seconds).
+        </p>
+        <p>
+          <strong>Strict payload and integer-cent guards:</strong> Before any SQL write, verified payloads must decode as strict UTF-8 JSON objects with non-empty string <code>id</code> and <code>type</code> fields (<code>PayloadValidationError</code>). Because Python treats <code>bool</code> as a subclass of <code>int</code>, all amount checks explicitly reject booleans and floats (and negative amounts on webhook and double-entry inputs) with <code>BalanceError</code>, and <code>validate_double_entry()</code> / <code>validate_batch_total()</code> enforce exact minor-unit parity.
+        </p>
+        <p>
+          <strong>Database-enforced deduplication and event isolation:</strong> <code>ledger_entries</code> declares <code>event_id TEXT PRIMARY KEY</code>. Inside a transaction, settled events run <code>INSERT OR IGNORE</code> (PostgreSQL equivalent: <code>INSERT ... ON CONFLICT (event_id) DO NOTHING</code>) and inspect <code>cur.rowcount == 0</code> to skip retries atomically:
+        </p>
+        <pre tabindex="0" role="region" aria-label="SQLite atomic deduplication for settled webhook events"><code>SETTLED_EVENT_SIGNS = {
     "invoice.settled": +1,
     "credit_note.issued": -1,
 }
@@ -349,21 +116,21 @@ if cur.rowcount == 0:
     return WebhookOutcome(
         event_id, event_type, EventDisposition.DUPLICATE_SKIPPED
     )</code></pre>
-      <p>
-        Only explicitly allowlisted settled events change ledger balances; <code>invoice.open</code> rows sit in <code>staged_events</code> (also deduplicated via <code>UNIQUE(event_id)</code>), and unrecognized types store their raw JSON in <code>dead_letter_events</code> instead of failing silently.
-      </p>
-      <p>
-        <strong>Timeout reconciliation and lifecycle cleanup:</strong> <code>execute_idempotent_remote_write()</code> claims each new outbound key atomically as <code>IN_FLIGHT</code> via <code>INSERT OR IGNORE</code>. If <code>create_fn</code> raises <code>TimeoutError</code>, state transitions to <code>NEEDS_RECONCILIATION</code> and immediately queries <code>lookup_fn(idem_key)</code> (catching lookup exceptions safely); if <code>create_fn</code> returns an invalid ID, the key is marked <code>NEEDS_RECONCILIATION</code> and raises <code>ValueError</code>; and any subsequent or concurrent call for an existing <code>IN_FLIGHT</code> or <code>NEEDS_RECONCILIATION</code> key reconciles via <code>lookup_fn</code> without re-invoking <code>create_fn</code>. <code>IdempotentWebhookLedger</code> implements idempotent <code>close()</code> and context-manager (<code>with</code>) support, verified by 24 stdlib unit tests on Python 3.10-3.13 CI.
-      </p>
+        <p>
+          Only explicitly allowlisted settled events change ledger balances; <code>invoice.open</code> rows sit in <code>staged_events</code> (also deduplicated via <code>UNIQUE(event_id)</code>), and unrecognized types store their raw JSON in <code>dead_letter_events</code> instead of failing silently.
+        </p>
+        <p>
+          <strong>Timeout reconciliation and lifecycle cleanup:</strong> <code>execute_idempotent_remote_write()</code> claims each new outbound key atomically as <code>IN_FLIGHT</code> via <code>INSERT OR IGNORE</code>. If <code>create_fn</code> raises <code>TimeoutError</code>, state transitions to <code>NEEDS_RECONCILIATION</code> and immediately queries <code>lookup_fn(idem_key)</code> (catching lookup exceptions safely); if <code>create_fn</code> returns an invalid ID, the key is marked <code>NEEDS_RECONCILIATION</code> and raises <code>ValueError</code>; and any subsequent or concurrent call for an existing <code>IN_FLIGHT</code> or <code>NEEDS_RECONCILIATION</code> key reconciles via <code>lookup_fn</code> without re-invoking <code>create_fn</code>. <code>IdempotentWebhookLedger</code> implements idempotent <code>close()</code> and context-manager (<code>with</code>) support, verified by 24 stdlib unit tests on Python 3.10-3.13 CI.
+        </p>
 
-      <h2>Moving From the SQLite Sample to Postgres</h2>
-      <p>
-        SQLite keeps the public repo self-contained for local review, and timestamped replay-window protection is already implemented in <code>src/webhook_ledger.py</code>. Multi-worker production still needs three additions: PostgreSQL with <code>INSERT ... ON CONFLICT (event_id) DO NOTHING</code>, connection pooling, and row-level locking on account balance aggregates; an explicit ISO-4217 currency column alongside minor-unit amounts for multi-currency ledgers; and operational alerting plus replay runbooks on <code>dead_letter_events</code> and stuck <code>NEEDS_RECONCILIATION</code> rows.
-      </p>
+        <h2>Moving From the SQLite Sample to Postgres</h2>
+        <p>
+          SQLite keeps the public repo self-contained for local review, and timestamped replay-window protection is already implemented in <code>src/webhook_ledger.py</code>. Multi-worker production still needs three additions: PostgreSQL with <code>INSERT ... ON CONFLICT (event_id) DO NOTHING</code>, connection pooling, and row-level locking on account balance aggregates; an explicit ISO-4217 currency column alongside minor-unit amounts for multi-currency ledgers; and operational alerting plus replay runbooks on <code>dead_letter_events</code> and stuck <code>NEEDS_RECONCILIATION</code> rows.
+        </p>
       </article>
     </main>
 
-    <footer>
+    <footer class="plate-foot">
       <div class="foot-links">
         <a href="../">Portfolio</a>
         <a href="./distributed-systems-suite.html">Prev: AI Governance &amp; Audit Suite</a>

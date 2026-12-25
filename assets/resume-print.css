@@ -1,0 +1,224 @@
+@page {
+  margin: 0.44in 0.45in;
+  size: letter portrait;
+}
+
+:root {
+  --font-sans: "Archivo", "Noto Sans", "Liberation Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Chivo Mono", "Noto Sans Mono", "Liberation Mono", Consolas, Menlo, monospace;
+  --ink: #111315;
+  --muted: #2d3135;
+  --rule: #9a9c9e;
+  --rule-strong: #111315;
+  --signal: #111315;
+}
+
+body {
+  background: #ffffff;
+  color: #111315;
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  line-height: 1.35;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0;
+}
+
+.plate-narrow {
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.skip-link,
+.sys-bar,
+.top-nav,
+footer.plate-foot {
+  display: none !important;
+}
+
+.sheet {
+  background: #ffffff;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+header.resume-head {
+  border-bottom: 1.2pt solid #111315;
+  padding-bottom: 6pt;
+  margin-bottom: 9.5pt;
+}
+
+header.resume-head h1 {
+  font-size: 19pt;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 2pt;
+  color: #111315;
+}
+
+.headline {
+  font-size: 9.4pt;
+  font-weight: 700;
+  color: #111315;
+  margin: 0 0 3.5pt;
+  line-height: 1.24;
+}
+
+.contact-row {
+  font-size: 8.5pt;
+  line-height: 1.28;
+  gap: 2pt 6pt;
+  margin: 0 0 2pt;
+  color: #2d3135;
+}
+
+.contact-row a {
+  font-weight: 700;
+  color: #111315;
+}
+
+.links-row {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  line-height: 1.28;
+  gap: 2pt 6pt;
+  margin: 2pt 0 0;
+  color: #2d3135;
+}
+
+.links-row a {
+  font-weight: 500;
+  color: #111315;
+}
+
+.sheet section {
+  margin-top: 10.5pt;
+}
+
+.sheet section:first-of-type {
+  margin-top: 0;
+}
+
+.sheet h2 {
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #111315;
+  border-bottom: 0.7pt solid #77797c;
+  padding-bottom: 2.2pt;
+  margin: 0 0 5.5pt;
+}
+
+.summary {
+  font-size: 9.05pt;
+  line-height: 1.36;
+  max-width: none;
+  color: #111315;
+}
+
+.skills-grid {
+  gap: 4pt;
+}
+
+.notes-grid {
+  gap: 4.2pt;
+}
+
+.skill-row,
+.note-row {
+  font-size: 8.85pt;
+  line-height: 1.35;
+  max-width: none;
+  color: #2d3135;
+}
+
+.skill-row strong,
+.note-row strong {
+  color: #111315;
+  font-weight: 700;
+}
+
+.role {
+  margin-bottom: 10.5pt;
+  break-inside: avoid;
+}
+
+.role:last-child {
+  margin-bottom: 0;
+}
+
+.role-head {
+  justify-content: flex-start;
+  margin-bottom: 4.5pt;
+  gap: 4pt 5pt;
+}
+
+.role-date-sep {
+  display: inline;
+  color: #77797c;
+}
+
+.role-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #111315;
+}
+
+.role-org {
+  font-weight: 400;
+  color: #2d3135;
+}
+
+.role-dates {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 8.5pt;
+  font-weight: 400;
+  color: #2d3135;
+}
+
+ul.bullets {
+  list-style: none;
+  padding-left: 9.8pt;
+  gap: 5pt;
+}
+
+ul.bullets li {
+  font-size: 8.95pt;
+  line-height: 1.35;
+  max-width: none;
+  color: #2d3135;
+  text-indent: -9.8pt;
+}
+
+ul.bullets li::before {
+  content: "\2022 ";
+  display: inline-block;
+  width: 9.8pt;
+  text-indent: 0;
+  color: #111315;
+  font-weight: 700;
+}
+
+ul.bullets li strong {
+  color: #111315;
+  font-weight: 700;
+}
+
+.proof-links {
+  font-weight: 700;
+}
+
+.proof-links .sep {
+  color: #2d3135;
+}
+
+a {
+  color: #111315;
+  text-decoration: none;
+}

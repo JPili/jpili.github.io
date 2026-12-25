@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T12:22:00Z",
+  "title": "Design System: jpili.github.io Metrology Specification Plate",
+  "extensions": {
+    "colorMeta": {
+      "signal-orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "oklch(52.6% 0.1717 37.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0864 37.0)",
+          "oklch(27.0% 0.1425 37.0)",
+          "oklch(39.0% 0.1717 37.0)",
+          "oklch(51.0% 0.1717 37.0)",
+          "oklch(63.0% 0.1717 37.0)",
+          "oklch(75.0% 0.1545 37.0)",
+          "oklch(86.0% 0.1036 37.0)",
+          "oklch(95.0% 0.0466 37.0)"
+        ]
+      },
+      "signal-orange-deep": {
+        "role": "primary",
+        "displayName": "Signal Orange Deep",
+        "canonical": "oklch(44.6% 0.1476 36.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0743 36.9)",
+          "oklch(27.0% 0.1225 36.9)",
+          "oklch(39.0% 0.1476 36.9)",
+          "oklch(51.0% 0.1476 36.9)",
+          "oklch(63.0% 0.1476 36.9)",
+          "oklch(75.0% 0.1328 36.9)",
+          "oklch(86.0% 0.0891 36.9)",
+          "oklch(95.0% 0.0401 36.9)"
+        ]
+      },
+      "rail-signal-amber": {
+        "role": "primary",
+        "displayName": "Rail Signal Amber",
+        "canonical": "oklch(68.2% 0.1637 41.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0823 41.1)",
+          "oklch(27.0% 0.1358 41.1)",
+          "oklch(39.0% 0.1637 41.1)",
+          "oklch(51.0% 0.1637 41.1)",
+          "oklch(63.0% 0.1637 41.1)",
+          "oklch(75.0% 0.1472 41.1)",
+          "oklch(86.0% 0.0988 41.1)",
+          "oklch(95.0% 0.0444 41.1)"
+        ]
+      },
+      "verified-bg": {
+        "role": "secondary",
+        "displayName": "Verified Mint Surface",
+        "canonical": "oklch(95.1% 0.0141 162.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0071 162.5)",
+          "oklch(27.0% 0.0117 162.5)",
+          "oklch(39.0% 0.0141 162.5)",
+          "oklch(51.0% 0.0141 162.5)",
+          "oklch(63.0% 0.0141 162.5)",
+          "oklch(75.0% 0.0127 162.5)",
+          "oklch(86.0% 0.0085 162.5)",
+          "oklch(95.0% 0.0038 162.5)"
+        ]
+      },
+      "verified-ink": {
+        "role": "secondary",
+        "displayName": "Verified Forest Ink",
+        "canonical": "oklch(41.9% 0.0888 158.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0447 158.4)",
+          "oklch(27.0% 0.0737 158.4)",
+          "oklch(39.0% 0.0888 158.4)",
+          "oklch(51.0% 0.0888 158.4)",
+          "oklch(63.0% 0.0888 158.4)",
+          "oklch(75.0% 0.0799 158.4)",
+          "oklch(86.0% 0.0536 158.4)",
+          "oklch(95.0% 0.0241 158.4)"
+        ]
+      },
+      "verified-rule": {
+        "role": "secondary",
+        "displayName": "Verified Mint Rule",
+        "canonical": "oklch(79.5% 0.0527 160.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0265 160.9)",
+          "oklch(27.0% 0.0437 160.9)",
+          "oklch(39.0% 0.0527 160.9)",
+          "oklch(51.0% 0.0527 160.9)",
+          "oklch(63.0% 0.0527 160.9)",
+          "oklch(75.0% 0.0474 160.9)",
+          "oklch(86.0% 0.0318 160.9)",
+          "oklch(95.0% 0.0143 160.9)"
+        ]
+      },
+      "open-review-bg": {
+        "role": "tertiary",
+        "displayName": "Open Review Amber Surface",
+        "canonical": "oklch(96.0% 0.0253 86.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0127 86.9)",
+          "oklch(27.0% 0.0210 86.9)",
+          "oklch(39.0% 0.0253 86.9)",
+          "oklch(51.0% 0.0253 86.9)",
+          "oklch(63.0% 0.0253 86.9)",
+          "oklch(75.0% 0.0227 86.9)",
+          "oklch(86.0% 0.0152 86.9)",
+          "oklch(95.0% 0.0069 86.9)"
+        ]
+      },
+      "open-review-ink": {
+        "role": "tertiary",
+        "displayName": "Open Review Umber Ink",
+        "canonical": "oklch(42.4% 0.0876 72.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0441 72.3)",
+          "oklch(27.0% 0.0727 72.3)",
+          "oklch(39.0% 0.0876 72.3)",
+          "oklch(51.0% 0.0876 72.3)",
+          "oklch(63.0% 0.0876 72.3)",
+          "oklch(75.0% 0.0788 72.3)",
+          "oklch(86.0% 0.0528 72.3)",
+          "oklch(95.0% 0.0238 72.3)"
+        ]
+      },
+      "open-review-rule": {
+        "role": "tertiary",
+        "displayName": "Open Review Amber Rule",
+        "canonical": "oklch(81.1% 0.0824 86.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0415 86.0)",
+          "oklch(27.0% 0.0684 86.0)",
+          "oklch(39.0% 0.0824 86.0)",
+          "oklch(51.0% 0.0824 86.0)",
+          "oklch(63.0% 0.0824 86.0)",
+          "oklch(75.0% 0.0742 86.0)",
+          "oklch(86.0% 0.0497 86.0)",
+          "oklch(95.0% 0.0224 86.0)"
+        ]
+      },
+      "pebble-chassis": {
+        "role": "neutral",
+        "displayName": "Pebble Chassis",
+        "canonical": "oklch(91.8% 0.0027 106.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0014 106.5)",
+          "oklch(27.0% 0.0022 106.5)",
+          "oklch(39.0% 0.0027 106.5)",
+          "oklch(51.0% 0.0027 106.5)",
+          "oklch(63.0% 0.0027 106.5)",
+          "oklch(75.0% 0.0024 106.5)",
+          "oklch(86.0% 0.0016 106.5)",
+          "oklch(95.0% 0.0007 106.5)"
+        ]
+      },
+      "calibration-well": {
+        "role": "neutral",
+        "displayName": "Calibration Well",
+        "canonical": "oklch(96.1% 0.0054 95.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0027 95.1)",
+          "oklch(27.0% 0.0045 95.1)",
+          "oklch(39.0% 0.0054 95.1)",
+          "oklch(51.0% 0.0054 95.1)",
+          "oklch(63.0% 0.0054 95.1)",
+          "oklch(75.0% 0.0049 95.1)",
+          "oklch(86.0% 0.0033 95.1)",
+          "oklch(95.0% 0.0015 95.1)"
+        ]
+      },
+      "recessed-well": {
+        "role": "neutral",
+        "displayName": "Recessed Well",
+        "canonical": "oklch(93.9% 0.0068 97.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0034 97.4)",
+          "oklch(27.0% 0.0056 97.4)",
+          "oklch(39.0% 0.0068 97.4)",
+          "oklch(51.0% 0.0068 97.4)",
+          "oklch(63.0% 0.0068 97.4)",
+          "oklch(75.0% 0.0061 97.4)",
+          "oklch(86.0% 0.0041 97.4)",
+          "oklch(95.0% 0.0018 97.4)"
+        ]
+      },
+      "anodized-graphite": {
+        "role": "neutral",
+        "displayName": "Anodized Graphite",
+        "canonical": "oklch(22.9% 0.0049 248.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0025 248.0)",
+          "oklch(27.0% 0.0041 248.0)",
+          "oklch(39.0% 0.0049 248.0)",
+          "oklch(51.0% 0.0049 248.0)",
+          "oklch(63.0% 0.0049 248.0)",
+          "oklch(75.0% 0.0044 248.0)",
+          "oklch(86.0% 0.0030 248.0)",
+          "oklch(95.0% 0.0013 248.0)"
+        ]
+      },
+      "rail-muted": {
+        "role": "neutral",
+        "displayName": "Rail Muted Silver",
+        "canonical": "oklch(82.3% 0.0128 91.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0065 91.5)",
+          "oklch(27.0% 0.0106 91.5)",
+          "oklch(39.0% 0.0128 91.5)",
+          "oklch(51.0% 0.0128 91.5)",
+          "oklch(63.0% 0.0128 91.5)",
+          "oklch(75.0% 0.0115 91.5)",
+          "oklch(86.0% 0.0077 91.5)",
+          "oklch(95.0% 0.0035 91.5)"
+        ]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "oklch(20.3% 0.0051 248.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0025 248.1)",
+          "oklch(27.0% 0.0042 248.1)",
+          "oklch(39.0% 0.0051 248.1)",
+          "oklch(51.0% 0.0051 248.1)",
+          "oklch(63.0% 0.0051 248.1)",
+          "oklch(75.0% 0.0046 248.1)",
+          "oklch(86.0% 0.0031 248.1)",
+          "oklch(95.0% 0.0014 248.1)"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "oklch(41.1% 0.0085 248.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0043 248.0)",
+          "oklch(27.0% 0.0070 248.0)",
+          "oklch(39.0% 0.0085 248.0)",
+          "oklch(51.0% 0.0085 248.0)",
+          "oklch(63.0% 0.0085 248.0)",
+          "oklch(75.0% 0.0076 248.0)",
+          "oklch(86.0% 0.0051 248.0)",
+          "oklch(95.0% 0.0023 248.0)"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "oklch(77.9% 0.0114 95.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0057 95.2)",
+          "oklch(27.0% 0.0094 95.2)",
+          "oklch(39.0% 0.0114 95.2)",
+          "oklch(51.0% 0.0114 95.2)",
+          "oklch(63.0% 0.0114 95.2)",
+          "oklch(75.0% 0.0102 95.2)",
+          "oklch(86.0% 0.0069 95.2)",
+          "oklch(95.0% 0.0031 95.2)"
+        ]
+      },
+      "hairline-soft": {
+        "role": "neutral",
+        "displayName": "Hairline Soft",
+        "canonical": "oklch(83.5% 0.0112 95.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0056 95.2)",
+          "oklch(27.0% 0.0093 95.2)",
+          "oklch(39.0% 0.0112 95.2)",
+          "oklch(51.0% 0.0112 95.2)",
+          "oklch(63.0% 0.0112 95.2)",
+          "oklch(75.0% 0.0101 95.2)",
+          "oklch(86.0% 0.0068 95.2)",
+          "oklch(95.0% 0.0030 95.2)"
+        ]
+      },
+      "signal-ink": {
+        "role": "neutral",
+        "displayName": "Signal Ink",
+        "canonical": "oklch(100.0% 0 0)",
+        "tonalRamp": [
+          "oklch(16.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(86.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name plate on the portfolio opening header with balanced wrapping."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page-level h1 headings on the web resume, engineering notes, and 404 recovery sheet."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headers, verification bay headings, ledger titles, and article subheadings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Narrative prose and architectural summaries constrained to 66ch-74ch reading measures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Address rail indices, bay codes, provenance tags, uppercase metric keys, table headers, and filter chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "well-resting",
+        "value": "0 1px 2px rgba(21, 23, 25, 0.05)",
+        "purpose": "Subtle ambient seating under calibration wells, hero plates, ledgers, and document sheets."
+      },
+      {
+        "name": "frame-hover",
+        "value": "0 3px 10px rgba(21, 23, 25, 0.1)",
+        "purpose": "Tactile lift when hovering clickable 1200x630 console preview frames."
+      },
+      {
+        "name": "skip-link",
+        "value": "0 4px 12px rgba(21, 23, 25, 0.22)",
+        "purpose": "Floating shadow under the keyboard skip-to-content link when focused."
+      },
+      {
+        "name": "bay-target",
+        "value": "0 0 0 1px #b83808",
+        "purpose": "Instant registration highlight applied alongside a signal border when targeting a bay anchor."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-detent",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Mechanical detent easing for button fills, rail underlines, bay borders, and link arrows."
+      },
+      {
+        "name": "duration-detent",
+        "value": "140ms",
+        "purpose": "Calibrated response duration for hover, focus, and filter chip state transitions."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none; scroll-behavior: auto",
+        "purpose": "Disables state transitions, arrow translations, and smooth scrolling under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet-stack",
+        "value": "58em"
+      },
+      {
+        "name": "mobile-compact",
+        "value": "47.5em"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Single primary call to action per header surface for opening the canonical resume or returning to the portfolio.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Resume (Web)</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; min-height: 40px; border-radius: var(--radius, 2px); font-family: var(--font-sans, \"Archivo\", sans-serif); font-size: 0.86rem; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid var(--rule-strong, #1b1d1f); background: var(--well, #f3f2ee); color: var(--ink, #151719); transition: background 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-primary { background: var(--signal, #b83808); border-color: var(--signal, #b83808); color: #ffffff; } .ds-btn-primary:hover { background: var(--signal-deep, #942a03); border-color: var(--signal-deep, #942a03); color: #ffffff; } .ds-btn-primary:focus-visible { outline: 2px solid var(--signal, #b83808); outline-offset: 2px; } .ds-btn-primary:active { background: var(--signal-deep, #942a03); }"
+    },
+    {
+      "name": "Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline action button with inline SVG icon for downloading the 1-page PDF resume, printing, or initiating email contact.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg><span>Download 1-Page PDF</span></a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; min-height: 40px; border-radius: var(--radius, 2px); font-family: var(--font-sans, \"Archivo\", sans-serif); font-size: 0.86rem; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid var(--rule-strong, #1b1d1f); background: var(--well, #f3f2ee); color: var(--ink, #151719); transition: background 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-secondary:hover { background: var(--chassis, #e4e4e2); border-color: var(--ink, #151719); color: var(--ink, #151719); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--signal, #b83808); outline-offset: 2px; } .ds-btn-secondary:active { background: var(--well-alt, #ecebe6); }"
+    },
+    {
+      "name": "Anodized Address Rail",
+      "kind": "nav",
+      "refersTo": "address-rail",
+      "description": "Full-bleed dark monospace navigation strip anchoring numbered bay jump links and live runtime status.",
+      "html": "<nav class=\"ds-sys-bar\" aria-label=\"System bay index\"><div class=\"ds-sys-bar-inner\"><div class=\"ds-sys-rail\"><a class=\"ds-sys-brand\" href=\"#\">JPILI // SYS-INDEX</a><a class=\"ds-sys-rail-link\" href=\"#bay-d1\">D1</a><a class=\"ds-sys-rail-link\" href=\"#bay-d2\">D2</a><a class=\"ds-sys-rail-link\" href=\"#bay-d3\">D3</a><a class=\"ds-sys-rail-link\" href=\"#resume\">R1 RESUME</a></div><div class=\"ds-sys-status\"><span class=\"ds-sys-dot\" aria-hidden=\"true\"></span><span>5 CONSOLES LIVE · ZERO-PII</span></div></div></nav>",
+      "css": ".ds-sys-bar { background: var(--bar, #1b1d1f); color: var(--bar-ink, #f3f2ee); border-bottom: 3px solid var(--signal, #b83808); font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.78rem; } .ds-sys-bar-inner { max-width: 1320px; margin: 0 auto; padding: 0 28px; min-height: 46px; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 14px; } .ds-sys-rail { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; overflow-x: auto; } .ds-sys-brand { color: var(--bar-ink, #f3f2ee); font-weight: 700; letter-spacing: 0.04em; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; } .ds-sys-brand:hover { color: var(--bar-signal, #ea7040); } .ds-sys-brand:focus-visible { outline: 2px solid var(--bar-signal, #ea7040); outline-offset: 2px; } .ds-sys-rail-link { color: var(--bar-muted, #c8c5bc); font-weight: 500; letter-spacing: 0.02em; display: inline-flex; align-items: center; min-height: 40px; padding: 0 2px; border-bottom: 2px solid transparent; text-decoration: none; white-space: nowrap; transition: color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1); } .ds-sys-rail-link:hover, .ds-sys-rail-link:focus-visible { color: var(--bar-ink, #f3f2ee); border-bottom-color: var(--bar-signal, #ea7040); } .ds-sys-rail-link:focus-visible { outline: 2px solid var(--bar-signal, #ea7040); outline-offset: 2px; } .ds-sys-status { display: inline-flex; align-items: center; gap: 8px; color: var(--bar-muted, #c8c5bc); letter-spacing: 0.03em; white-space: nowrap; } .ds-sys-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bar-signal, #ea7040); flex-shrink: 0; }"
+    },
+    {
+      "name": "Scope Filter Chip Bar",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Segmented monospace filter chips toggling instrument bay visibility by live console or commercial ERP scope.",
+      "html": "<div class=\"ds-filter-bar\" role=\"group\" aria-label=\"Filter verification bays\"><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"true\">All Bays (6)</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">Live Consoles (5)</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">Commercial ERP (2)</button><span class=\"ds-filter-status\">Showing 6 of 6 bays</span></div>",
+      "css": ".ds-filter-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; } .ds-filter-btn { appearance: none; font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em; padding: 6px 11px; min-height: 36px; border-radius: var(--radius, 2px); border: 1px solid var(--rule, #b9b7af); background: var(--well, #f3f2ee); color: var(--ink, #151719); cursor: pointer; transition: background 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1); } .ds-filter-btn:hover { border-color: var(--ink, #151719); background: var(--well-alt, #ecebe6); } .ds-filter-btn[aria-pressed=\"true\"] { background: var(--bar, #1b1d1f); border-color: var(--bar, #1b1d1f); color: var(--bar-ink, #f3f2ee); } .ds-filter-btn:focus-visible { outline: 2px solid var(--signal, #b83808); outline-offset: 2px; } .ds-filter-status { font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.74rem; color: var(--muted, #474b4f); margin-left: 4px; }"
+    },
+    {
+      "name": "Provenance & Status Tags",
+      "kind": "chip",
+      "refersTo": "provenance-tag",
+      "description": "Compact monospace specification tickets distinguishing live consoles, CI/IaC gates, merged PRs, and open PRs.",
+      "html": "<div class=\"ds-tag-row\"><span class=\"ds-provenance-tag ds-provenance-live\">LIVE CONSOLE · CLOUD RUN + WORKERS</span><span class=\"ds-provenance-tag\">CI/IAC VERIFIED</span><span class=\"ds-pr-badge ds-pr-merged\">MERGED</span><span class=\"ds-pr-badge ds-pr-open\">OPEN</span></div>",
+      "css": ".ds-tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ds-provenance-tag, .ds-pr-badge { display: inline-flex; align-items: center; justify-content: center; padding: 2px 7px; border-radius: var(--radius, 2px); font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.71rem; font-weight: 600; letter-spacing: 0.02em; background: var(--well-alt, #ecebe6); border: 1px solid var(--rule, #b9b7af); color: var(--ink, #151719); text-transform: uppercase; } .ds-provenance-live, .ds-pr-merged { background: var(--merged-bg, #e7f2ec); border-color: var(--merged-rule, #9fc7b1); color: var(--merged-ink, #125b3a); } .ds-pr-open { background: var(--open-bg, #f9f1df); border-color: var(--open-rule, #d9be83); color: var(--open-ink, #6b4506); }"
+    },
+    {
+      "name": "Instrument Bay Card",
+      "kind": "card",
+      "refersTo": "instrument-bay",
+      "description": "Primary system verification plate combining a spec row, concise summary, hairline-divided metric strip, and arrow action links.",
+      "html": "<article class=\"ds-bay\"><div class=\"ds-bay-body\"><h3>ActGuard: AI Action Control Plane</h3><div class=\"ds-bay-spec-row\"><span class=\"ds-bay-code\">BAY D1 · 6-JOB CI</span><span class=\"ds-provenance-tag ds-provenance-live\">LIVE CONSOLE · CLOUD RUN + WORKERS</span></div><p>Fail-closed approval gateway governing AI agent tool calls, MCP requests, and test-mode webhooks.</p><ul class=\"ds-metric-strip\"><li><span class=\"ds-metric-val\">1,900.68 req/s</span><span class=\"ds-metric-lbl\">k6 Load (3.47 ms p50)</span></li><li><span class=\"ds-metric-val\">0.1612 ms</span><span class=\"ds-metric-lbl\">wazero vs 243.23 ms KVM</span></li><li><span class=\"ds-metric-val\">2.51M ops/s</span><span class=\"ds-metric-lbl\">MemStore 398 ns dedup</span></li></ul></div><div class=\"ds-bay-links\"><a href=\"#\"><span>Launch Live Console</span><svg class=\"ds-link-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></a></div></article>",
+      "css": ".ds-bay { background: var(--well, #f3f2ee); border: 1px solid var(--rule, #b9b7af); border-radius: var(--radius, 2px); box-shadow: 0 1px 2px rgba(21, 23, 25, 0.05); padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; font-family: var(--font-sans, \"Archivo\", sans-serif); transition: border-color 140ms cubic-bezier(0.2, 0, 0, 1); } .ds-bay:hover { border-color: var(--rule-strong, #1b1d1f); } .ds-bay-body { display: flex; flex-direction: column; gap: 10px; } .ds-bay h3 { margin: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.24; letter-spacing: -0.015em; color: var(--ink, #151719); } .ds-bay-spec-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule-soft, #cbc9c1); font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.74rem; } .ds-bay-code { color: var(--signal, #b83808); font-weight: 700; letter-spacing: 0.03em; } .ds-bay p { margin: 0; font-size: 0.905rem; line-height: 1.5; color: var(--muted, #474b4f); } .ds-metric-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule, #b9b7af); border-bottom: 1px solid var(--rule, #b9b7af); background: var(--well-alt, #ecebe6); margin: 2px 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; } .ds-metric-strip li { padding: 9px 10px; border-right: 1px solid var(--rule-soft, #cbc9c1); display: flex; flex-direction: column; gap: 2px; } .ds-metric-strip li:last-child { border-right: none; } .ds-metric-val { font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.875rem; font-weight: 600; color: var(--ink, #151719); } .ds-metric-lbl { font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.6875rem; color: var(--muted, #474b4f); text-transform: uppercase; letter-spacing: 0.03em; } .ds-bay-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-top: 11px; border-top: 1px solid var(--rule-soft, #cbc9c1); font-size: 0.86rem; font-weight: 600; } .ds-bay-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; color: var(--signal, #b83808); text-decoration: none; } .ds-bay-links a:hover { color: var(--signal-deep, #942a03); text-decoration: underline; } .ds-bay-links a:focus-visible { outline: 2px solid var(--signal, #b83808); outline-offset: 2px; } .ds-link-arrow { width: 14px; height: 14px; transition: transform 140ms cubic-bezier(0.2, 0, 0, 1); } .ds-bay-links a:hover .ds-link-arrow { transform: translateX(2px); }"
+    },
+    {
+      "name": "Hero Metadata Ledger",
+      "kind": "custom",
+      "refersTo": "instrument-bay",
+      "description": "Recessed right-hand hero specification ledger displaying work authorization, timezone overlap, and direct contact links.",
+      "html": "<div class=\"ds-ledger\"><div class=\"ds-ledger-rows\"><div class=\"ds-ledger-row\"><span class=\"ds-ledger-key\">Work Auth</span><span class=\"ds-ledger-val\">Spanish (EU) &amp; PH Citizen (Switzerland &amp; EU authorized)</span></div><div class=\"ds-ledger-row\"><span class=\"ds-ledger-key\">Overlap</span><span class=\"ds-ledger-val\">APAC (UTC+8), EU CET (08:00-17:00), UK GMT, US EST</span></div><div class=\"ds-ledger-row\"><span class=\"ds-ledger-key\">Direct</span><span class=\"ds-ledger-val\"><a href=\"mailto:joshua@statutorytelemetry.com\">joshua@statutorytelemetry.com</a></span></div></div></div>",
+      "css": ".ds-ledger { background: var(--well-alt, #ecebe6); border: 1px solid var(--rule, #b9b7af); border-radius: var(--radius, 2px); padding: 18px 22px; font-family: var(--font-sans, \"Archivo\", sans-serif); } .ds-ledger-rows { display: grid; gap: 7px; } .ds-ledger-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 10px; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--rule-soft, #cbc9c1); font-size: 0.815rem; line-height: 1.4; } .ds-ledger-row:last-child { padding-bottom: 0; border-bottom: none; } .ds-ledger-key { font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: var(--muted, #474b4f); text-transform: uppercase; } .ds-ledger-val { color: var(--ink, #151719); font-weight: 500; } .ds-ledger-val a { color: var(--signal, #b83808); font-weight: 600; text-decoration: none; } .ds-ledger-val a:hover { color: var(--signal-deep, #942a03); text-decoration: underline; } .ds-ledger-val a:focus-visible { outline: 2px solid var(--signal, #b83808); outline-offset: 2px; }"
+    },
+    {
+      "name": "Document Sheet & Scope Table",
+      "kind": "card",
+      "refersTo": "document-sheet",
+      "description": "Narrow reading surface for the web resume and technical notes with ruled headings, inline code spans, and scope comparison tables.",
+      "html": "<article class=\"ds-sheet\"><h2>Verification Scope</h2><p>Runtime checks validate <code>GET /api/snapshot</code> boundaries without waking idle databases.</p><table class=\"ds-scope-table\"><thead><tr><th>Layer</th><th>Live Runtime</th><th>CI / IaC Verified</th></tr></thead><tbody><tr><td><strong>ActGuard</strong></td><td>Workers + Neon PG16</td><td>50-goroutine -race + TLA+</td></tr></tbody></table></article>",
+      "css": ".ds-sheet { background: var(--well, #f3f2ee); border: 1px solid var(--rule, #b9b7af); border-radius: var(--radius, 2px); padding: 28px 32px; box-shadow: 0 1px 2px rgba(21, 23, 25, 0.05); font-family: var(--font-sans, \"Archivo\", sans-serif); } .ds-sheet h2 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink, #151719); margin: 0 0 10px; border-bottom: 1px solid var(--rule-soft, #cbc9c1); padding-bottom: 5px; } .ds-sheet p { margin: 0 0 14px; font-size: 0.95rem; color: var(--muted, #474b4f); line-height: 1.6; max-width: 68ch; } .ds-sheet code { font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.835em; padding: 0.08em 0.36em; border-radius: var(--radius, 2px); background: var(--well-alt, #ecebe6); border: 1px solid var(--rule-soft, #cbc9c1); color: var(--ink, #151719); } .ds-scope-table { width: 100%; border-collapse: collapse; border: 1px solid var(--rule, #b9b7af); background: var(--well, #f3f2ee); font-size: 0.875rem; text-align: left; } .ds-scope-table th, .ds-scope-table td { padding: 10px 12px; border-bottom: 1px solid var(--rule-soft, #cbc9c1); border-right: 1px solid var(--rule-soft, #cbc9c1); } .ds-scope-table th:last-child, .ds-scope-table td:last-child { border-right: none; } .ds-scope-table tr:last-child td { border-bottom: none; } .ds-scope-table th { background: var(--well-alt, #ecebe6); color: var(--ink, #151719); font-family: var(--font-mono, \"Chivo Mono\", monospace); font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; } .ds-scope-table td { color: var(--muted, #474b4f); } .ds-scope-table td strong { color: var(--ink, #151719); font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Precision Metrology Plate",
+    "overview": "This system treats an engineer's public portfolio, resume, and technical notes as calibrated test equipment rather than marketing slides. A matte aluminum chassis grounds recessed instrument wells, hairline metric strips, and an anodized graphite address rail so evaluators scan runtime provenance, benchmark tables, and source links in seconds.\n\nSurfaces rely on tonal step changes and crisp structural hairlines instead of soft card blurs, decorative gradients, or floating drop shadows. In the shipped implementation, the outer chassis settled on a slightly cooler gray (`colors.pebble-chassis`) paired with the compact top address rail (`components.address-rail`) so the split specification header and opening verification bays fit cleanly above the fold. Every page compiles zero-build HTML and CSS with full keyboard focus rings and high-contrast monochrome print stylesheets.",
+    "keyCharacteristics": [
+      "Industrial geometric sans headings paired with strictly tabular monospace indices and metrics.",
+      "Matte aluminum chassis separating bright calibration wells from recessed specification strips.",
+      "International safety orange reserved exclusively for primary actions, bay codes, active role titles, and focus detents.",
+      "Explicit provenance tags separating live runtime consoles from CI/IaC verification and open-source review state.",
+      "Print-first document parity collapsing screen chrome into clean white paper sheets on demand."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Signal Rule",
+        "body": "Safety orange appears only on primary actions, active role titles, bay identifiers, text links, focus rings, and the rail accent edge, keeping total chromatic coverage tight so interactive detents never compete with benchmark data.",
+        "section": "colors"
+      },
+      {
+        "name": "The Monochrome Print Parity Rule",
+        "body": "When `@media print` engages, chassis tints, status badges, and signal accents collapse onto `colors.signal-ink` paper with dark monochrome ink so printed portfolios and resumes stay crisp in any grayscale ATS parser.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Calibration Rule",
+        "body": "Numeric benchmarks, dates, commit counts, and ledger readouts always inherit `tabular-nums` so vertical columns and inline figures align without horizontal jitter; code blocks and printed resume text disable typographic ligatures (`font-variant-ligatures: none`) to preserve exact symbol fidelity.",
+        "section": "typography"
+      },
+      {
+        "name": "The Divided Plate Rule",
+        "body": "Related multi-part comparisons such as metric strips, customer-ops sandboxes, and the 3-column stack matrix live inside one shared outer frame divided by internal vertical `1px` rules instead of stacking nested cards inside cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tonal Well Rule",
+        "body": "Depth comes primarily from stepping between `colors.pebble-chassis`, `colors.calibration-well`, and `colors.recessed-well` separated by hairline borders rather than heavy elevation blurs.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Crisp Chamfer Rule",
+        "body": "All rectangular plates and interactive controls retain `rounded.plate` corners; never introduce pill buttons, large card radii, or unclipped variable-aspect preview thumbnails.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep `colors.signal-orange` strictly limited to primary actions, active role titles, bay codes, text links, focus rings, and the rail accent rule.",
+      "Do pair every claimed capability bay with an explicit provenance tag (`LIVE CONSOLE` vs `CI/IAC VERIFIED` or `MERGED` vs `OPEN`) and `tabular-nums` alignment on all numeric metrics.",
+      "Do use `rounded.plate` uniformly across rectangular containers, controls, and frames, and enforce `aspect-ratio: 1200 / 630` on all preview thumbnails.",
+      "Do verify every interactive control maintains a `44px` minimum height below `47.5em` and on coarse pointers, with `2px` solid signal `:focus-visible` outlines.",
+      "Do preserve clean `@media print` monochrome behavior on both the portfolio grid and the 1-page letter-portrait resume sheet."
+    ],
+    "donts": [
+      "Don't introduce nested cards inside cards; use unified divided containers (metric strips, benchmark strips, stack matrices) with `1px` internal rules.",
+      "Don't add unrequested eyebrow kickers, decorative gradients, marketing hero illustrations, or floating ambient blur shadows to resting containers.",
+      "Don't substitute system fonts, icon-font libraries, or external SVG sprite sheets for local `Archivo` / `Chivo Mono` font faces and inline SVGs.",
+      "Don't ship unverified metrics, client names, tracking pixels, or status badges without clear contrast against their background surface."
+    ]
+  }
+}
