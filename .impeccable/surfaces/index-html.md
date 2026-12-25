@@ -13,7 +13,7 @@ related_targets: ["resume.html","404.html","notes/distributed-systems-suite.html
 - **Excluded boundaries (untouched):** `demos/**`, `notes/wholesale-erp.html`, `Joshua_Pili_Resume.pdf`, `robots.txt`, `.nojekyll`, `.github/SECURITY.md`
 
 ## Audience, Job, Action & Constraints
-- **Primary audience:** Hiring managers, engineering leads, and staff/principal engineers evaluating Joshua Pili (`AI Systems, Solutions & Product Deployment Engineer`) in 2 to 5 minutes for full-time remote or salaried EOR roles (APAC, EU CET, UK GMT, US EST overlap; Spanish EU & PH citizen, work-authorized in Switzerland and the EU, no sponsorship required).
+- **Primary audience:** Hiring managers, engineering leads, and staff/principal engineers evaluating Joshua Pili (`AI Systems, Solutions & Product Deployment Engineer`) in 2 to 5 minutes for full-time remote or salaried EOR roles (APAC, EU CET, UK GMT, US EST overlap; Spanish EU & PH citizen, right to work in Switzerland and the EU).
 - **Secondary audience:** Technical founders and operations leaders evaluating scoped B2B sprints.
 - **Core actions:** Launch live zero-PII verification consoles (`D1`–`D5`), inspect public GitHub repositories and architecture notes, open/print `resume.html` or download `Joshua_Pili_Resume.pdf`, and email `joshua@statutorytelemetry.com`.
 - **Constraints:** Zero-build static HTML/CSS (`./` vs `../` relative paths), WCAG 2.1 AA, `@media print` on `index.html` and 1-page B&W `@media print` on `resume.html`, `</body>` intact for `.impeccable/live/config.json`, strict `PRODUCT.md` truthfulness and public-repo OPSEC.

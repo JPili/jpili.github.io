@@ -8,7 +8,7 @@ web
 
 ## Users
 
-- **Primary users:** Hiring managers, engineering leads, and staff/principal engineers evaluating Joshua Pili for full-time remote or salaried EOR engineering roles (across APAC, EU CET, UK GMT, and US EST overlap, including Switzerland and the EU where Spanish EU citizenship requires no sponsorship).
+- **Primary users:** Hiring managers, engineering leads, and staff/principal engineers evaluating Joshua Pili for full-time remote or salaried EOR engineering roles (across APAC, EU CET, UK GMT, and US EST overlap, including Switzerland and the EU where Spanish EU citizenship grants the right to work).
   - **Situation and job:** Reviewing a candidate link from an application, GitHub profile, LinkedIn profile, or technical referral in 2 to 5 minutes to verify engineering depth, inspect live running systems and source code, read architecture trade-offs, and download or print an ATS-clean 1-page resume.
 - **Secondary users:** Technical founders and operations leaders evaluating Joshua Pili for scoped B2B engineering sprints or retainers.
   - **Situation and job:** Checking end-to-end delivery evidence (production ERP ownership, fail-closed AI guardrails, idempotent billing/audit systems) and initiating direct email contact.
@@ -45,7 +45,7 @@ Success means an evaluator can move quickly from top-level positioning to verifi
 ### Isolation and Public Truthfulness Constraints
 - Live consoles on `basespan.workers.dev` (`ActGuard`, `VeriLedger`, `ActGuard-Infra-Chaos`, `TurnBench RTC`) remain neutral evaluation consoles and do not link back to `jpili.github.io` or freelance surfaces.
 - Prior commercial ERP delivery (`Jul 2025 - Nov 2026`, `1,356` commits, 17-module PHP 8.3 and MySQL order-to-cash ERP) must remain strictly anonymized as `Confidential B2B Client` with zero client names, domains, or unverified revenue/record claims.
-- State work authorization precisely: Spanish (EU) and Philippine citizen, work-authorized in Switzerland and the EU with no sponsorship required (avoid imprecise citizenship or visa shorthand).
+- State work authorization precisely: Spanish (EU) and Philippine citizen, right to work in Switzerland and the EU (avoid imprecise citizenship or visa shorthand).
 - State language fluency honestly (native-fluent English; do not claim spoken Spanish or German fluency), and never add unverified degree claims, fabricated employment spans, unbenchmarked latency figures, or unbacked stack items.
 
 ## Brand Commitments

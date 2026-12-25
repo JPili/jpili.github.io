@@ -4,7 +4,7 @@
 
 Source repository for **[jpili.github.io][portfolio]**, a zero-build static portfolio site hosted on GitHub Pages (`.nojekyll` + `index.html`).
 
-**AI Systems, Solutions & Product Deployment Engineer** · Open to **Full-Time Remote, Salaried EOR & B2B** · Manila, Philippines (UTC+8 · Spanish (EU) & PH Citizen, work-authorized in Switzerland & the EU; no sponsorship)
+**AI Systems, Solutions & Product Deployment Engineer** · Open to **Full-Time Remote, Salaried EOR & B2B** · Manila, Philippines (UTC+8 · Spanish (EU) & PH Citizen · Right to work in Switzerland & the EU)
 
 Turns complex operational, compliance, and reconciliation rules into fail-closed production systems verified by formal proofs, signed benchmarks, and reversible rollbacks.
 
